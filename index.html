@@ -505,6 +505,30 @@ html[lang=ar] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans 
 [dir=rtl] .hero::after{right:auto;left:-60px} [dir=rtl] .hero::before{right:auto;left:40px}
 [dir=rtl] .toast{direction:rtl}
 
+/* ---------- v10: compact sign-off & results ---------- */
+.techblock{margin-bottom:12px}
+.tb-sum{display:flex;align-items:center;gap:10px;background:#F3F7FC;border:1px solid #D7E2F0;border-radius:10px;padding:10px 12px}
+.tb-ic{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
+.tb-tx{flex:1;display:flex;flex-direction:column;min-width:0}
+.tb-tx b{font-size:14.5px;color:var(--navy)} .tb-tx small{font-size:12px;color:var(--muted)}
+.techblock .numbox{margin:8px 0 0;padding:6px 10px;font-size:12.5px;background:none;border:0}
+.tb-done{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.tb-done .numbox{margin:0}
+.ghost.dark.small{padding:7px 16px;font-weight:700}
+.grid.sigs{grid-template-columns:1fr 1fr;gap:10px}
+.grid.sigs .flabel{font-size:12px}
+.sigs .sigbox canvas{height:96px}
+.sigs .field input{min-height:36px;padding:7px 10px;font-size:13.5px}
+@media (max-width:520px){.grid.sigs{grid-template-columns:1fr 1fr}.sigs .sigbox canvas{height:88px}}
+.status-grid.compact,.status-grid.compact.three{display:flex;flex-wrap:wrap;gap:6px}
+.status-grid.compact .scard{flex:1 1 auto;flex-direction:row;align-items:center;gap:7px;padding:8px 11px;border-width:1.5px;min-width:0}
+.status-grid.compact .scard > span:last-child{display:none}
+.status-grid.compact .scard b{font-size:13px;white-space:nowrap}
+.status-grid.compact .scard .dot{width:10px;height:10px;flex:none}
+.suggest-line{font-size:12px;margin-top:6px}
+.sigs .field > .field{margin-top:6px}
+#sec-result textarea{min-height:52px}
+
 </style>
 </head>
 <body>
@@ -1358,6 +1382,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const fy = H - 7.5;
       fill(C.red); doc.rect(0, H - 2.2, W, 2.2, 'F');
       doc.setDrawColor(...C.line); doc.setLineWidth(0.2); doc.line(M, fy - 3.2, W - M, fy - 3.2);
+      line1 = 'Results recorded at the time of the visit. Not checked = not verified.';
       const lw = CW - 44; const l2 = `${HC.COMPANY}   |   ${line2}`;
       txt(line1, M, fy - 0.4, { fs: fit(line1, lw, 5.5), c: C.muted }); txt(l2, M, fy + 2.4, { fs: fit(l2, lw, 5.5), c: C.muted });
       txt('Rheem', W - M, fy - 0.2, { fs: 8, b: true, c: C.red, al: 'right' });
@@ -1723,6 +1748,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     "Setpoint": "درجة الضبط",
     "Outlet": "المخرج",
     "Maximum 8 units per report": "الحد الأقصى 8 وحدات لكل تقرير",
+    "Sign-off": "الاعتماد والتوقيع", "Done": "تم", "Witness / client name (optional)": "اسم الشاهد / العميل (اختياري)", "Client representative name": "اسم ممثل العميل",
+    "Customer name (if different)": "اسم العميل (إن كان مختلفاً)", "Comments for the customer (optional)": "تعليقات للعميل (اختياري)", "Please complete: Technician name, Technician ID": "يرجى إكمال: اسم الفني، رقم الفني",
+    "Name": "الاسم", "Name (if different)": "الاسم (إن كان مختلفاً)", "Auto from checks – tap to change.": "تلقائي من الفحوصات – اضغط للتغيير.", "Auto from the worst unit – tap to change.": "تلقائي حسب أسوأ وحدة – اضغط للتغيير.",
     // ---- install popup & language ----
     'Install the Rheem app': 'ثبّت تطبيق Rheem', 'Opens full screen from your home screen and works without signal.': 'يفتح بملء الشاشة من الشاشة الرئيسية ويعمل بدون إنترنت.', 'Install': 'تثبيت', 'Not now': 'ليس الآن', 'Install app': 'تثبيت التطبيق',
     'To install on iPhone:': 'للتثبيت على iPhone:', 'Tap the Share button': 'اضغط زر المشاركة', 'Choose “Add to Home Screen”': 'اختر «إضافة إلى الشاشة الرئيسية»', 'Tap “Add”': 'اضغط «إضافة»',
@@ -2003,27 +2031,47 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     return c;
   };
   // Sign-off card with numbering, technician (shared profile), witness and two signatures
+  // Compact technician block: one summary line once details are saved; "Change" opens the fields
+  HC.techBlock = (input, prefix, getNo, extra = [], onChange) => {
+    const box = el('div', { class: 'techblock' });
+    const nb = HC.numberBox(prefix, getNo);
+    let editing = !(HC.T.tech_name && HC.T.tech_id);
+    const render = () => {
+      box.innerHTML = '';
+      if (!editing) {
+        box.append(el('div', { class: 'tb-sum' },
+          el('span', { class: 'tb-ic', html: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>' }),
+          el('span', { class: 'tb-tx' }, el('b', { class: 'notr' }, HC.T.tech_name), el('small', {}, ['ID ' + HC.T.tech_id, HC.T.tech_company].filter(Boolean).join(' · '))),
+          el('button', { type: 'button', class: 'linkbtn', onclick: () => { editing = true; render(); } }, 'Change')), nb);
+      } else {
+        box.append(el('div', { class: 'grid' },
+          input('t', 'tech_name', 'Technician name', { req: true }), input('t', 'tech_id', 'Technician ID', { req: true, ph: 'Used in report numbers' }),
+          input('t', 'tech_company', 'Company'), input('t', 'tech_mobile', 'Mobile', { type: 'tel' }),
+          extra.map(([k2, l2]) => input('t', k2, l2))),
+          el('div', { class: 'tb-done' }, nb, el('button', { type: 'button', class: 'ghost dark small', onclick: () => { if (!(HC.T.tech_name && HC.T.tech_id)) return HC.toast('Please complete: Technician name, Technician ID'); editing = false; HC.saveTech(); render(); if (onChange) onChange(); } }, 'Done')));
+      }
+      nb._render();
+    };
+    render();
+    box._nb = nb;
+    return box;
+  };
   HC.signoffCard = (ctx, n, prefix, o = {}) => {
     const { f } = ctx;
-    ctx.numBox = HC.numberBox(prefix, () => ctx.S.report_no);
-    return HC.card('sign', n, o.title || 'Technician & Sign-off', [
+    const tb = HC.techBlock(f.input, prefix, () => ctx.S.report_no, o.extra || []);
+    ctx.numBox = tb._nb;
+    return HC.card('sign', n, o.title || 'Sign-off', [
       o.before || null,
-      el('div', { class: 'sub' }, o.techLabel || 'Technician'),
-      el('p', { class: 'hint' }, 'Technician details are remembered on this phone.'),
-      ctx.numBox,
-      el('div', { class: 'grid' },
-        f.input('t', 'tech_name', 'Technician name', { req: true }), f.input('t', 'tech_id', 'Technician ID', { req: true, ph: 'Used in report numbers' }),
-        f.input('t', 'tech_company', 'Company'), f.input('t', 'tech_mobile', 'Mobile', { type: 'tel' }),
-        (o.extra || []).map(([k2, l2]) => f.input('t', k2, l2))),
-      el('div', { class: 'grid', style: 'margin-top:12px' }, f.input('s', 'wit_name', o.witLabel || 'Witnessed by (client / contractor)'), f.input('s', 'wit_company', 'Witness company')),
-      el('div', { class: 'grid', style: 'margin-top:14px' },
+      tb,
+      el('div', { class: 'grid sigs' },
         HC.sigPad('Technician signature', () => ctx.sigs.tech, v => { ctx.sigs.tech = v; ctx.save(); }, ctx.sigInits),
-        HC.sigPad('Witness signature', () => ctx.sigs.wit, v => { ctx.sigs.wit = v; ctx.save(); }, ctx.sigInits))
+        el('div', { class: 'field' }, HC.sigPad(o.witLabel || 'Witness signature', () => ctx.sigs.wit, v => { ctx.sigs.wit = v; ctx.save(); }, ctx.sigInits),
+          f.input('s', 'wit_name', '', { ph: 'Name' })))
     ]);
   };
   // Result card: options {key:{t,d,c}}
   HC.resultCard = (ctx, n, title, opts, extra) => {
-    const g = el('div', { class: 'status-grid ' + (Object.keys(opts).length === 3 ? 'three' : '') });
+    const g = el('div', { class: 'status-grid compact ' + (Object.keys(opts).length === 3 ? 'three' : '') });
     Object.entries(opts).forEach(([v, r]) => g.append(el('button', { type: 'button', class: 'scard rs', 'data-v': v, style: `color:rgb(${r.c.join(',')})`, onclick: () => { ctx.S.result = ctx.S.result === v ? '' : v; ctx.save(); ctx.refresh(); } },
       el('span', { class: 'dot', style: `background:rgb(${r.c.join(',')})` }), el('b', {}, r.t), el('span', {}, r.d))));
     return HC.card('result', n, title, [g, el('p', { class: 'suggest-line', 'data-resline': '1' }), extra || null]);
@@ -2032,7 +2080,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     const r = S.result || auto;
     $$('.scard.rs', root).forEach(b => b.classList.toggle('on', b.dataset.v === r));
     const line = $('[data-resline]', root);
-    if (line) { line.innerHTML = ''; if (S.result && S.result !== auto) line.append('Set manually. From checks: ', el('b', {}, opts[auto].t), ' ', el('button', { type: 'button', class: 'linkbtn', onclick: () => { S.result = ''; if (HC.current) { HC.current.ctx.save(); HC.current.refresh(); } } }, 'Use automatic')); else line.textContent = 'Set automatically from the checks and readings. Tap a card to override.'; }
+    if (line) { line.innerHTML = ''; if (S.result && S.result !== auto) line.append('Set manually. From checks: ', el('b', {}, opts[auto].t), ' ', el('button', { type: 'button', class: 'linkbtn', onclick: () => { S.result = ''; if (HC.current) { HC.current.ctx.save(); HC.current.refresh(); } } }, 'Use automatic')); else line.textContent = 'Auto from checks – tap to change.'; }
     return r;
   };
 
@@ -2472,7 +2520,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     ], el('span', { class: 'sum', id: 'unitCount' })));
 
     // 3. Result
-    const sg = el('div', { class: 'status-grid' });
+    const sg = el('div', { class: 'status-grid compact' });
     Object.entries(STATUS).forEach(([v, s]) => sg.append(el('button', { type: 'button', class: 'scard', 'data-v': v, onclick: () => { S.overall = S.overall === v ? '' : v; save(); refresh(); } },
       el('span', { class: 'dot' }), el('b', {}, s.t), el('span', {}, s.d))));
     app.append(card('result', ++n, 'Overall Condition', [
@@ -2481,22 +2529,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       el('div', { class: 'sub' }, 'Recommended actions'),
       multiChips('recs', RECS),
       el('div', { class: 'grid', style: 'margin-top:12px' },
-        input('s', 'comments', 'Other comments', { type: 'textarea', cls: 'full', ph: 'Summary for the customer (optional)' }),
+        input('s', 'comments', '', { cls: 'full', ph: 'Comments for the customer (optional)' }),
         chips('s', 'next_visit', 'Next service', ['Immediately', '1 week', '1 month', '3 months', '6 months'], { cls: 'full' }))
     ]));
 
     // 4. Technician
-    app.append(card('tech', ++n, 'Technician & Sign-off', [
-      el('p', { class: 'hint' }, 'Technician details are remembered on this phone for the next report.'),
-      (numBox = HC.numberBox('GEN', () => S.report_no)),
-      el('div', { class: 'grid' },
-        input('t', 'tech_name', 'Technician name', { req: true }),
-        input('t', 'tech_id', 'Technician ID', { req: true, ph: 'Used in report numbers' }),
-        input('t', 'tech_company', 'Company'),
-        input('t', 'tech_mobile', 'Technician mobile', { type: 'tel' })),
-      el('div', { class: 'grid', style: 'margin-top:14px' },
+    const tb = HC.techBlock(input, 'GEN', () => S.report_no);
+    numBox = tb._nb;
+    app.append(card('tech', ++n, 'Sign-off', [
+      tb,
+      el('div', { class: 'grid sigs' },
         sigPad('tech', 'Technician signature'),
-        el('div', { class: 'field' }, input('s', 'cust_sign_name', 'Customer name (sign-off)', { ph: 'Leave blank to use customer name' }), sigPad('cust', 'Customer signature')))
+        el('div', { class: 'field' }, sigPad('cust', 'Customer signature'), input('s', 'cust_sign_name', '', { ph: 'Name (if different)' })))
     ]));
 
     refresh();
@@ -2732,7 +2776,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (line) {
       line.innerHTML = '';
       if (S.overall && S.overall !== overallAuto()) line.append('Set manually. From units: ', el('b', {}, STATUS[overallAuto()].t), ' ', el('button', { type: 'button', class: 'linkbtn', onclick: () => { S.overall = ''; save(); refresh(); } }, 'Use automatic'));
-      else line.textContent = 'Set automatically from the worst unit. Tap a card to override.';
+      else line.textContent = 'Auto from the worst unit – tap to change.';
     }
     const chip = $('#suggestChip'); chip.className = 'status-chip ' + ov; chip.textContent = STATUS[ov].t;
     const t = totals();
@@ -3052,7 +3096,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     const fy = H - 7.5;
     fill(C.red); doc.rect(0, H - 2.2, W, 2.2, 'F');
     doc.setDrawColor(...C.line); doc.setLineWidth(0.2); doc.line(M, fy - 3.2, W - M, fy - 3.2);
-    const fl1 = 'Condition observed at the time of inspection; not a warranty of future performance. OK = within normal limits, Attn = attention advised, Fault = repair required.';
+    const fl1 = 'Condition at time of inspection; not a warranty of future performance.';
     const fl2 = `${HC.COMPANY}   |   ${S.units.length} unit(s) - ${t.att} attention - ${t.bad} faulty   |   Generated ${fmtDate(todayISO())} ${nowHM()}`;
     txt(fl1, M, fy - 0.4, { fs: fit(fl1, CW - 44, 5.5), c: C.muted });
     txt(fl2, M, fy + 2.4, { fs: fit(fl2, CW - 44, 5.5), c: C.muted });
