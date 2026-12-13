@@ -1381,10 +1381,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     { id: 'vrfinst', prefix: 'VPC', title: 'VRF Installation & Pre-commissioning', desc: 'Clearances, piping, insulation, wiring, AHU kits, pressure test & vacuum – multiple systems', icon: '<path fill="currentColor" d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>' },
     { id: 'vrf', prefix: 'VRF', title: 'VRF Commissioning', desc: 'Testing operation parameters – master & slaves, indoor unit readings – multiple systems', icon: '<path fill="currentColor" d="M4 4h16v6H4V4zm2 2v2h2V6H6zm4 0v2h8V6h-8zM4 14h7v6H4v-6zm9 0h7v6h-7v-6zm-7 2v2h3v-2H6zm9 0v2h3v-2h-3zM11 10h2v4h-2z"/>' },
     { id: 'odin', prefix: 'ODN', title: 'ODIN Hybrid Heat Pump', desc: 'Pre-commissioning & commissioning sheet – installation, piping, drain, modes & currents', icon: '<path fill="currentColor" d="M12 2c-1.1 0-2 .9-2 2v9.3A4 4 0 0 0 12 21a4 4 0 0 0 2-7.7V4c0-1.1-.9-2-2-2zm0 2c.06 0 0 0 0 0v10.4l.5.3A2 2 0 1 1 10 16.4c0-.7.4-1.4 1-1.7l.5-.3V4h.5zM16 5h4v2h-4V5zm0 4h4v2h-4V9z"/>' },
+    { id: 'cwh', prefix: 'CWH', title: 'Commercial Water Heater (Calorifier)', desc: '', icon: '<path fill="currentColor" d="M8 2h8a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H8zm4 3c1.5 2 3 3.6 3 5.5a3 3 0 0 1-6 0C9 10.6 10.5 9 12 7z"/>' },
     { id: 'chp', prefix: 'CHP', title: 'Commercial Heat Pump Pre-commissioning', desc: '', icon: '<path fill="currentColor" d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 15a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-10a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>' },
     { id: 'chc', prefix: 'CHC', title: 'Commercial Heat Pump Commissioning', desc: '', icon: '<path fill="currentColor" d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.92 6-4.72 7.28L13 17v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2C5.95 2.5 2 6.77 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5V2zM6.5 12l3-5v3H12l-3 5v-3H6.5z"/>' }
   ];
-  const HOME_GROUPS = [['Air conditioning', ['general']], ['VRF systems', ['vrfinst', 'vrf']], ['Water heating', ['odin']], ['Commercial heat pumps', ['chp', 'chc']]];
+  const HOME_GROUPS = [['Air conditioning', ['general']], ['VRF systems', ['vrfinst', 'vrf']], ['Water heating', ['odin', 'cwh']], ['Commercial heat pumps', ['chp', 'chc']]];
   function renderHome() {
     const app = $('#app'); app.innerHTML = '';
     const T = HC.T, nQ = readQ().length, drive = driveOn();
@@ -1637,6 +1638,91 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     'Baghdad': 'بغداد', 'Erbil': 'أربيل', 'Basra': 'البصرة', 'Sulaymaniyah': 'السليمانية', 'Duhok': 'دهوك', 'Mosul': 'الموصل', 'Kirkuk': 'كركوك', 'Najaf': 'النجف', 'Karbala': 'كربلاء',
     // ---- examples / placeholders ----
     'e.g. Villa 27': 'مثال: فيلا 27', 'e.g. Master bedroom': 'مثال: غرفة النوم الرئيسية', 'e.g. Kitchen loft': 'مثال: علّية المطبخ', 'e.g. 2016': 'مثال: 2016', 'e.g. 2.0': 'مثال: 2.0', 'e.g. 550': 'مثال: 550', 'e.g. R410A': 'مثال: R410A', 'e.g. Dubai Marina': 'مثال: دبي مارينا', 'Room / area': 'الغرفة / المنطقة', 'Address': 'العنوان', 'Item': 'البند', 'Parameter': 'المعيار',
+    // ---- commercial water heater ----
+    "Commercial Water Heater (Calorifier)": "سخان مياه تجاري (كالوريفاير)",
+    "Pre-commissioning / commissioning checklist": "قائمة فحص ما قبل التشغيل / التشغيل",
+    "Calorifiers / Water Heaters": "خزانات التسخين / سخانات المياه",
+    "+ Add calorifier": "+ إضافة خزان تسخين",
+    "Checks start as “Not checked” – tap to cycle Pass → Fail → N/A, or use “Mark rest as Pass”. Duplicate a unit to copy its nameplate and pipe sizes.": "تبدأ الفحوصات كـ «لم يُفحص» – اضغط للتبديل: مطابق ← غير مطابق ← لا ينطبق، أو استخدم «تحديد الباقي كمطابق». انسخ الوحدة لنسخ بيانات اللوحة وأقطار الأنابيب.",
+    "Unit & nameplate": "الوحدة ولوحة البيانات",
+    "Location / plant room": "الموقع / غرفة المعدات",
+    "e.g. Basement plant room": "مثال: غرفة المعدات في القبو",
+    "e.g. EVR 1000": "مثال: EVR 1000",
+    "Storage capacity (litres)": "سعة التخزين (لتر)",
+    "Heating capacity (kW)": "قدرة التسخين (كيلوواط)",
+    "Nameplate voltage (V)": "جهد لوحة البيانات (فولت)",
+    "Quick capacity (L)": "سعة سريعة (لتر)",
+    "Supply": "التغذية",
+    "3-phase": "ثلاثي الطور",
+    "1-phase": "أحادي الطور",
+    "No. of heating elements": "عدد عناصر التسخين",
+    "Rated current per element (A)": "التيار المقنن لكل عنصر (أمبير)",
+    "From nameplate – used to check readings ±10%": "من لوحة البيانات – لمقارنة القراءات ±10%",
+    "Pipework": "الأنابيب",
+    "Cold inlet size": "قطر مدخل المياه الباردة",
+    "Hot outlet size": "قطر مخرج المياه الساخنة",
+    "e.g. DN40 / 1½\"": "مثال: DN40 / 1½\"",
+    "Inlet water pressure (bar)": "ضغط المياه الداخلة (بار)",
+    "Recirculation (return) line": "خط إعادة التدوير (الراجع)",
+    "Recirculation pipe size": "قطر أنبوب إعادة التدوير",
+    "e.g. DN20 / ¾\"": "مثال: DN20 / ¾\"",
+    "Voltage L1–L2 (V)": "الجهد L1–L2 (فولت)",
+    "Voltage L2–L3 (V)": "الجهد L2–L3 (فولت)",
+    "Voltage L3–L1 (V)": "الجهد L3–L1 (فولت)",
+    "Unit levelled, service clearances maintained": "الوحدة مستوية ومسافات الصيانة محفوظة",
+    "All piping & connections checked for leaks": "فحص جميع الأنابيب والتوصيلات من التسريب",
+    "Isolation valves fitted and open": "صمامات العزل مركبة ومفتوحة",
+    "Cold inlet: NRV, strainer & PRV (if mains pressure is above rating)": "مدخل المياه الباردة: صمام عدم رجوع ومصفاة وصمام تخفيض ضغط (إذا كان ضغط الشبكة أعلى من المقنن)",
+    "Expansion vessel fitted & pre-charged": "خزان التمدد مركب ومشحون مسبقاً",
+    "T&P relief valve discharge piped unrestricted to floor drain (no reducers / plugs)": "تصريف صمام الأمان T&P موصول بدون عوائق إلى صرف الأرضية (بدون مخفضات / سدادات)",
+    "Dielectric unions fitted (copper to steel)": "تركيب وصلات عازلة (نحاس إلى حديد)",
+    "Drain valve fitted & accessible": "صمام التصريف مركب ويسهل الوصول إليه",
+    "Pipe insulation complete": "عزل الأنابيب مكتمل",
+    "Tank full & air purged before power is applied": "الخزان ممتلئ وتم تفريغ الهواء قبل توصيل الكهرباء",
+    "Field wiring copper, rated min. 75 °C": "أسلاك التوصيل نحاسية ومقننة لـ 75 °م على الأقل",
+    "Earthing & isolator / disconnect installed": "التأريض ومفتاح العزل مركبان",
+    "Branch circuit / breaker sized min. 125% of rated current": "الدائرة / القاطع بمقاس لا يقل عن 125% من التيار المقنن",
+    "Supply voltage, phase & frequency match nameplate": "الجهد والطور والتردد مطابقة للوحة البيانات",
+    "Electrical terminations tightened": "شد التوصيلات الكهربائية",
+    "Recirculation pump & NRV on return installed (if recirculation)": "مضخة إعادة التدوير وصمام عدم الرجوع على الراجع مركبة (عند وجود إعادة تدوير)",
+    "Thermostat setting (°C)": "ضبط الثرموستات (°م)",
+    "Total current L1 (A)": "التيار الكلي L1 (أمبير)",
+    "Total current L2 (A)": "التيار الكلي L2 (أمبير)",
+    "Total current L3 (A)": "التيار الكلي L3 (أمبير)",
+    "Heating element currents": "تيارات عناصر التسخين",
+    "Copy Element 1 to empty": "نسخ قيمة العنصر 1 للفارغ",
+    "Enter Element 1 first": "أدخل قيمة العنصر 1 أولاً",
+    "Inlet water temp (°C)": "حرارة المياه الداخلة (°م)",
+    "Outlet water temp (°C)": "حرارة المياه الخارجة (°م)",
+    "Time to reach setpoint (min)": "زمن الوصول لدرجة الضبط (دقيقة)",
+    "Gauge temperature (°C)": "حرارة المقياس (°م)",
+    "Gauge pressure (bar)": "ضغط المقياس (بار)",
+    "Fault / error codes": "رموز الأعطال",
+    "T&P relief valve tested with test lever": "اختبار صمام الأمان T&P بذراع الاختبار",
+    "Thermostat programmed to required setpoint": "برمجة الثرموستات على الدرجة المطلوبة",
+    "High-limit (safety) thermostat tested": "اختبار ثرموستات الحد الأعلى (الأمان)",
+    "Control panel – display, indicators, contactors OK": "لوحة التحكم – الشاشة والمؤشرات والكونتاكتورات سليمة",
+    "All heating elements energising": "جميع عناصر التسخين تعمل",
+    "Outlet water reaches setpoint": "المياه الخارجة تصل لدرجة الضبط",
+    "Temperature & pressure gauge readings normal": "قراءات مقياس الحرارة والضغط طبيعية",
+    "No leaks / abnormal noise with unit in operation": "لا تسريبات / ضوضاء غير طبيعية أثناء التشغيل",
+    "Recirculation pump running correctly (if fitted)": "مضخة إعادة التدوير تعمل بشكل صحيح (إن وجدت)",
+    "Customer trained & documents handed over": "تم تدريب العميل وتسليم المستندات",
+    "Outstanding actions required from the installer": "الإجراءات المطلوبة من المُركّب",
+    "Client representative": "ممثل العميل",
+    "Accepted": "مقبول",
+    "Conditional pass": "قبول مشروط",
+    "Conditional": "مشروط",
+    "Rejected": "مرفوض",
+    "Commissioned & handed over": "تم التشغيل والتسليم",
+    "Installer actions outstanding": "إجراءات معلّقة على المُركّب",
+    "Element open": "العنصر مفصول",
+    "Below setpoint": "أقل من الضبط",
+    "Below 55 °C": "أقل من 55 °م",
+    "Above 65 °C": "أعلى من 65 °م",
+    "Setpoint": "درجة الضبط",
+    "Outlet": "المخرج",
+    "Maximum 8 units per report": "الحد الأقصى 8 وحدات لكل تقرير",
     // ---- install popup & language ----
     'Install the Rheem app': 'ثبّت تطبيق Rheem', 'Opens full screen from your home screen and works without signal.': 'يفتح بملء الشاشة من الشاشة الرئيسية ويعمل بدون إنترنت.', 'Install': 'تثبيت', 'Not now': 'ليس الآن', 'Install app': 'تثبيت التطبيق',
     'To install on iPhone:': 'للتثبيت على iPhone:', 'Tap the Share button': 'اضغط زر المشاركة', 'Choose “Add to Home Screen”': 'اختر «إضافة إلى الشاشة الرئيسية»', 'Tap “Add”': 'اضغط «إضافة»',
@@ -1654,7 +1740,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     [/^([\d,]+) parts · [Uu]pdated (.+)$/, m => `${m[1]} قطعة · آخر تحديث ${m[2]}`], [/^([\d,]+) parts$/, m => `${m[1]} قطعة`], [/^([\d,]+) match(es)?$/, m => `${m[1]} نتيجة`], [/^Show more \(([\d,]+) more\)$/, m => `عرض المزيد (${m[1]})`],
     [/^(\d+) pending – retry$/, m => `${m[1]} بانتظار الرفع – إعادة`], [/^(\d+) waiting to upload$/, m => `${m[1]} بانتظار الرفع`], [/^Catalogue updated – ([\d,]+) parts$/, m => `تم تحديث الدليل – ${m[1]} قطعة`],
     [/^SYS (\d+)$/, m => `نظام ${m[1]}`], [/^UNIT (\d+)$/, m => `وحدة ${m[1]}`], [/^AC (\d+)$/, m => `تكييف ${m[1]}`], [/^WH (\d+)$/, m => `سخان ${m[1]}`], [/^HP (\d+)$/, m => `مضخة ${m[1]}`], [/^IDU (\d+)$/, m => `داخلية ${m[1]}`],
-    [/^System (\d+)$/, m => `النظام ${m[1]}`], [/^Compressor (\d+)$/, m => `الضاغط ${m[1]}`], [/^Unit (\d+)$/, m => `الوحدة ${m[1]}`], [/^Stage (\d+)$/, m => `المرحلة ${m[1]}`],
+    [/^System (\d+)$/, m => `النظام ${m[1]}`], [/^Compressor (\d+)$/, m => `الضاغط ${m[1]}`], [/^Element (\d+) current \(A\)$/, m => `تيار العنصر ${m[1]} (أمبير)`], [/^E(\d)$/, m => `ع${m[1]}`], [/^CAL (\d+)$/, m => `خزان ${m[1]}`], [/^Unit (\d+)$/, m => `الوحدة ${m[1]}`], [/^Stage (\d+)$/, m => `المرحلة ${m[1]}`],
     [/^Indoor units – operation parameters \((\d+)\)$/, m => `الوحدات الداخلية – معايير التشغيل (${m[1]})`], [/^Master \+ (\d+) slave\(s\)$/, m => `رئيسية + ${m[1]} تابعة`],
     [/^Auto: (.+) \(overridden\)$/, m => `تلقائي: ${tr(m[1])} (تم التغيير يدوياً)`], [/^Please complete: (.+)$/, m => `يرجى إكمال: ${m[1].split(', ').map(tr).join('، ')}`],
     [/^Could not generate PDF: (.+)$/, m => `تعذّر إنشاء PDF: ${m[1]}`], [/^Drive error: (.+)$/, m => `خطأ في Drive: ${tr(m[1])}`], [/^Copied (.+)$/, m => `تم نسخ ${m[1]}`],
@@ -3830,6 +3916,223 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         meta: { customer: S.project, role: S.client || '', property: S.site, units: S.units.map(u => `Unit ${u.unit_no} ${u.model || ''} ${u.serial || ''}`.trim()).join('; '), overall: RESULT[r].t, att: 0, bad: S.units.reduce((a, u) => a + tally(u).bad, 0) } };
     },
     draft: S => S.project || ''
+  });
+})();
+
+</script>
+<script>
+/* Commercial Water Heater (Calorifier) – Pre-commissioning / Commissioning checklist (e.g. Rheem EVR) – multiple units */
+(function () {
+  'use strict';
+  const { $, $$, el, num } = HC;
+  const PRE = [
+    ['level', 'Unit levelled, service clearances maintained'],
+    ['leak', 'All piping & connections checked for leaks'],
+    ['valves', 'Isolation valves fitted and open'],
+    ['inlet', 'Cold inlet: NRV, strainer & PRV (if mains pressure is above rating)'],
+    ['expansion', 'Expansion vessel fitted & pre-charged'],
+    ['tp_pipe', 'T&P relief valve discharge piped unrestricted to floor drain (no reducers / plugs)'],
+    ['dielectric', 'Dielectric unions fitted (copper to steel)'],
+    ['drain_v', 'Drain valve fitted & accessible'],
+    ['insul', 'Pipe insulation complete'],
+    ['full', 'Tank full & air purged before power is applied'],
+    ['wire', 'Field wiring copper, rated min. 75 °C'],
+    ['earth', 'Earthing & isolator / disconnect installed'],
+    ['breaker', 'Branch circuit / breaker sized min. 125% of rated current'],
+    ['supply', 'Supply voltage, phase & frequency match nameplate'],
+    ['term', 'Electrical terminations tightened'],
+    ['recirc_ok', 'Recirculation pump & NRV on return installed (if recirculation)']];
+  const COMM = [
+    ['tp_test', 'T&P relief valve tested with test lever'],
+    ['tstat', 'Thermostat programmed to required setpoint'],
+    ['hilimit', 'High-limit (safety) thermostat tested'],
+    ['panel', 'Control panel – display, indicators, contactors OK'],
+    ['elements', 'All heating elements energising'],
+    ['reach', 'Outlet water reaches setpoint'],
+    ['gauge', 'Temperature & pressure gauge readings normal'],
+    ['run_ok', 'No leaks / abnormal noise with unit in operation'],
+    ['recirc_run', 'Recirculation pump running correctly (if fitted)'],
+    ['handover', 'Customer trained & documents handed over']];
+  const RES_PRE = {
+    ready: { t: 'Ready for commissioning', s: 'Ready', d: 'All pre-commissioning checks passed', c: [30, 142, 62] },
+    remarks: { t: 'Ready with remarks', s: 'Remarks', d: 'Minor items to close', c: [214, 148, 10] },
+    notready: { t: 'Not ready', s: 'Not ready', d: 'Rectify before commissioning', c: [217, 24, 43] }
+  };
+  const RES_COMM = {
+    ready: { t: 'Accepted', s: 'Accepted', d: 'Commissioned & handed over', c: [30, 142, 62] },
+    remarks: { t: 'Conditional pass', s: 'Conditional', d: 'Installer actions outstanding', c: [214, 148, 10] },
+    notready: { t: 'Rejected', s: 'Rejected', d: 'Re-visit required', c: [217, 24, 43] }
+  };
+  const RANK = { ready: 0, remarks: 1, notready: 2 };
+  const both = S => S.stage !== 'pre';
+  const RES = S => both(S) ? RES_COMM : RES_PRE;
+  const CAPS = ['300', '500', '1000', '1500', '2000', '3000'];
+  const newUnit = from => Object.assign({
+    id: HC.uid(), loc: '', model: '', serial: '', cap: '', kw: '', vnom: '400', phase: '3-phase', nel: '3', el_rated: '',
+    pipe_in: '', pipe_out: '', pipe_recirc: '', recirc: '', c: {}, v12: '', v23: '', v31: '', i1: '', i2: '', i3: '',
+    e1: '', e2: '', e3: '', e4: '', e5: '', e6: '', setp: '', t_in: '', t_out: '', heat_min: '', g_temp: '', g_bar: '', p_in: '', err: '', notes: ''
+  }, from ? { model: from.model, cap: from.cap, kw: from.kw, vnom: from.vnom, phase: from.phase, nel: from.nel, el_rated: from.el_rated, pipe_in: from.pipe_in, pipe_out: from.pipe_out, pipe_recirc: from.pipe_recirc, recirc: from.recirc, setp: from.setp } : {});
+
+  const evV = (u, k) => { const v = num(u[k]), n = num(u.vnom) || 400; if (v == null) return null; return Math.abs(v - n) / n * 100 <= 10 ? { k: 'ok', t: 'OK' } : { k: 'bad', t: v < n ? 'Low' : 'High' }; };
+  const evEl = (u, i) => {
+    const v = num(u['e' + i]); if (v == null) return null;
+    if (v <= 0.2) return { k: 'bad', t: 'Element open' };
+    const r = num(u.el_rated); if (!r) return { k: 'info', t: 'Recorded' };
+    const d = (v - r) / r * 100; return Math.abs(d) <= 10 ? { k: 'ok', t: 'OK' } : { k: 'att', t: d < 0 ? 'Low' : 'High' };
+  };
+  const evOut = u => { const t = num(u.t_out); if (t == null) return null; if (t > 70) return { k: 'bad', t: 'Scald risk' }; const sp = num(u.setp); if (sp && t < sp - 5) return { k: 'att', t: 'Below setpoint' }; return t >= 50 ? { k: 'ok', t: 'OK' } : { k: 'att', t: 'Low' }; };
+  const evSet = u => { const t = num(u.setp); if (t == null) return null; return t < 55 ? { k: 'att', t: 'Below 55 °C' } : t > 65 ? { k: 'att', t: 'Above 65 °C' } : { k: 'ok', t: 'OK' }; };
+  const hasErr = u => u.err && !/^\s*(none|nil|no|-)?\s*$/i.test(u.err);
+  const preItems = u => PRE.filter(([k]) => k !== 'recirc_ok' || u.recirc !== 'No');
+  const commItems = u => COMM.filter(([k]) => k !== 'recirc_run' || u.recirc !== 'No');
+  function tallyOf(u, keys, evs, extraBad) {
+    let ok = 0, att = 0, bad = 0, unset = 0;
+    keys.forEach(([k]) => { const v = (u.c || {})[k]; if (!v) unset++; else if (v === 'ok') ok++; else if (v === 'bad') bad++; });
+    evs.forEach(r => { if (r) { if (r.k === 'ok') ok++; else if (r.k === 'att') att++; else if (r.k === 'bad') bad++; } });
+    if (extraBad) bad++;
+    return { ok, att, bad, unset };
+  }
+  const preTally = u => tallyOf(u, preItems(u), [evV(u, 'v12'), evV(u, 'v23'), evV(u, 'v31')]);
+  const commTally = u => tallyOf(u, commItems(u), [1, 2, 3, 4, 5, 6].slice(0, +u.nel || 0).map(i => evEl(u, i)).concat([evOut(u), evSet(u)]), hasErr(u));
+  const statusOf = t => t.bad ? 'notready' : (t.att || t.unset) ? 'remarks' : 'ready';
+  const preStatus = u => statusOf(preTally(u));
+  const commStatus = u => statusOf(commTally(u));
+  const unitAuto = (S, u) => { const p = preStatus(u); if (!both(S)) return p; const c = commStatus(u); return RANK[c] > RANK[p] ? c : p; };
+  const overallAuto = S => S.units.reduce((w, u) => RANK[unitAuto(S, u)] > RANK[w] ? unitAuto(S, u) : w, 'ready');
+
+  function unitCard(ctx, u, i) {
+    const { f, S } = ctx; const id = u.id;
+    const group = (title, items) => el('div', { class: 'cgroup', style: 'margin-top:10px' },
+      el('div', { class: 'glabel gflex' }, title, f.markAll(id, items.map(c => c[0]))), el('div', { class: 'cgrid' }, items.map(([k, l]) => f.check(id, k, l))));
+    const elBox = el('div', { class: 'grid g3c' });
+    for (let n = 1; n <= (+u.nel || 0); n++) elBox.append(f.input(id, 'e' + n, `Element ${n} current (A)`, { num: true }));
+    const body = el('div', { class: 'ubody' },
+      el('div', { class: 'stage-h' }, 'Unit & nameplate'),
+      el('div', { class: 'grid' },
+        f.input(id, 'loc', 'Location / plant room', { ph: 'e.g. Basement plant room' }), f.input(id, 'model', 'Model', { ph: 'e.g. EVR 1000' }), f.input(id, 'serial', 'Serial no.'),
+        f.input(id, 'cap', 'Storage capacity (litres)', { num: true }), f.input(id, 'kw', 'Heating capacity (kW)', { num: true }), f.input(id, 'vnom', 'Nameplate voltage (V)', { num: true })),
+      el('div', { class: 'grid', style: 'margin-top:8px' },
+        f.chips(id, 'cap', 'Quick capacity (L)', CAPS, { mirror: true }), f.chips(id, 'phase', 'Supply', ['3-phase', '1-phase']),
+        f.chips(id, 'nel', 'No. of heating elements', ['1', '2', '3', '4', '5', '6'], { req: true, rebuild: true }),
+        f.input(id, 'el_rated', 'Rated current per element (A)', { num: true, hint: 'From nameplate – used to check readings ±10%' })),
+      el('div', { class: 'stage-h', style: 'margin-top:14px' }, 'Pipework'),
+      el('div', { class: 'grid g3' }, f.input(id, 'pipe_in', 'Cold inlet size', { ph: 'e.g. DN40 / 1½"' }), f.input(id, 'pipe_out', 'Hot outlet size', { ph: 'e.g. DN40 / 1½"' }), f.input(id, 'p_in', 'Inlet water pressure (bar)', { num: true })),
+      el('div', { class: 'grid', style: 'margin-top:8px' }, f.chips(id, 'recirc', 'Recirculation (return) line', ['Yes', 'No'], { rebuild: true }), u.recirc === 'Yes' ? f.input(id, 'pipe_recirc', 'Recirculation pipe size', { ph: 'e.g. DN20 / ¾"' }) : null),
+      el('div', { class: 'stage-h', style: 'margin-top:14px' }, 'Pre-commissioning'),
+      el('div', { class: 'grid g3c' }, f.input(id, 'v12', 'Voltage L1–L2 (V)', { num: true }), f.input(id, 'v23', 'Voltage L2–L3 (V)', { num: true }), f.input(id, 'v31', 'Voltage L3–L1 (V)', { num: true })),
+      HC.live('wv-' + id),
+      group('Installation checks', preItems(u)),
+      both(S) ? el('div', { class: 'stagebox' },
+        el('div', { class: 'stage-h' }, 'Commissioning'),
+        el('div', { class: 'grid g4c' }, f.input(id, 'setp', 'Thermostat setting (°C)', { num: true, ph: '60' }), f.input(id, 'i1', 'Total current L1 (A)', { num: true }), f.input(id, 'i2', 'Total current L2 (A)', { num: true }), f.input(id, 'i3', 'Total current L3 (A)', { num: true })),
+        el('div', { class: 'glabel gflex', style: 'margin-top:12px' }, 'Heating element currents',
+          el('button', { type: 'button', class: 'linkbtn', onclick: () => { const v = u.e1; if (!v) return HC.toast('Enter Element 1 first'); for (let n = 2; n <= (+u.nel || 0); n++) if (!u['e' + n]) u['e' + n] = v; ctx.save(); ctx.rebuild(); } }, 'Copy Element 1 to empty')),
+        elBox, HC.live('we-' + id),
+        el('div', { class: 'grid g4c', style: 'margin-top:10px' },
+          f.input(id, 't_in', 'Inlet water temp (°C)', { num: true }), f.input(id, 't_out', 'Outlet water temp (°C)', { num: true }),
+          f.input(id, 'heat_min', 'Time to reach setpoint (min)', { num: true }), f.input(id, 'g_temp', 'Gauge temperature (°C)', { num: true }),
+          f.input(id, 'g_bar', 'Gauge pressure (bar)', { num: true }), f.input(id, 'err', 'Fault / error codes', { ph: 'None' })),
+        HC.live('wt-' + id),
+        group('Commissioning checks', commItems(u))) : null,
+      el('div', { class: 'grid', style: 'margin-top:10px' }, f.input(id, 'notes', 'Outstanding actions required from the installer', { cls: 'full', type: 'textarea', rows: 2 })),
+      el('div', { class: 'sub' }, 'Photos'), HC.photoBox(ctx.photos, id, () => ctx.save()));
+    const head = el('div', { class: 'uhead' },
+      el('span', { class: 'ubadge wh' }, `CAL ${i + 1}`), el('span', { class: 'utitle', 'data-wt': id }), el('span', { class: 'status-chip', 'data-ws': id }),
+      el('button', { type: 'button', class: 'icon-sm', title: 'Duplicate unit', onclick: e => { e.stopPropagation(); add(ctx, u); }, html: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>' }),
+      el('button', { type: 'button', class: 'icon-sm', title: 'Remove unit', onclick: e => { e.stopPropagation(); if (S.units.length === 1) return HC.toast('At least one unit is needed'); if (confirm('Remove this unit?')) { S.units = S.units.filter(x => x !== u); delete ctx.photos[id]; ctx.save(); ctx.rebuild(); } }, html: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>' }));
+    const box = el('div', { class: 'unit' + (u._c ? ' collapsed' : '') }, head, body);
+    head.addEventListener('click', () => { u._c = !u._c; box.classList.toggle('collapsed', u._c); ctx.save(); });
+    return box;
+  }
+  function add(ctx, from) { const S = ctx.S; if (S.units.length >= 8) return HC.toast('Maximum 8 units per report'); S.units.forEach(x => { x._c = true; }); S.units.push(newUnit(from)); ctx.save(); ctx.rebuild(); }
+
+  HC.module({
+    id: 'cwh', prefix: 'CWH', title: 'Commercial Water Heater (Calorifier)', sub: 'Pre-commissioning / commissioning checklist', lsKey: 'rheem-hc-cwh', folder: 'Commercial Water Heater',
+    defaults: () => ({ report_no: '', date: HC.todayISO(), time: HC.nowHM(), geo: null, stage: 'both', units: [newUnit()] }),
+    fix: S => { if (!S.stage) S.stage = 'both'; },
+    find: (S, sc) => S.units.find(u => u.id === sc),
+    required: [['s|project', 'Project name'], ['s|site', 'Site / building'], ['t|tech_name', 'Technician name'], ['t|tech_id', 'Technician ID']],
+    build(ctx, app) {
+      const S = ctx.S, f = ctx.f;
+      app.append(HC.projectCard(ctx, 1, 'Project & Site', [['project', 'Project name', { req: true }], ['client', 'Client / owner'], ['contractor', 'Contractor'], ['consultant', 'Consultant'], ['site', 'Site / building', { req: true }]]));
+      app.append(HC.card('units', 2, 'Calorifiers / Water Heaters', [
+        f.chips('s', 'stage', 'Sheet type', [['pre', 'Pre-commissioning only'], ['both', 'Pre-commissioning + Commissioning']], { req: true, rebuild: true, cls: 'full' }),
+        el('p', { class: 'hint', style: 'margin-top:10px' }, 'Checks start as “Not checked” – tap to cycle Pass → Fail → N/A, or use “Mark rest as Pass”. Duplicate a unit to copy its nameplate and pipe sizes.'),
+        el('div', {}, S.units.map((u, i) => unitCard(ctx, u, i))),
+        el('div', { class: 'addbar' }, el('button', { type: 'button', class: 'add-btn', onclick: () => add(ctx) }, '+ Add calorifier'))
+      ], el('span', { class: 'sum', 'data-wc': '1' })));
+      app.append(HC.resultCard(ctx, 3, 'Overall Result', RES(S), el('div', { class: 'grid', style: 'margin-top:12px' }, f.input('s', 'remarks', 'Comments', { type: 'textarea', cls: 'full', rows: 2 }))));
+      app.append(HC.signoffCard(ctx, 4, 'CWH', { witLabel: 'Client representative' }));
+    },
+    refresh(ctx, app) {
+      const S = ctx.S, R = RES(S);
+      S.units.forEach(u => {
+        const t = $(`[data-wt="${u.id}"]`, app); if (t) t.textContent = [u.loc, u.model, u.cap && u.cap + ' L', u.kw && u.kw + ' kW'].filter(Boolean).join(' · ') || 'Calorifier';
+        const st = $(`[data-ws="${u.id}"]`, app); if (st) { const r = unitAuto(S, u); st.className = 'status-chip ' + (r === 'ready' ? 'sat' : r === 'remarks' ? 'maint' : 'crit'); st.textContent = R[r].s; }
+        HC.setLive(app, 'wv-' + u.id, [['v12', 'L1–L2'], ['v23', 'L2–L3'], ['v31', 'L3–L1']].map(([k, l]) => ({ l, r: evV(u, k) })));
+        HC.setLive(app, 'we-' + u.id, [1, 2, 3, 4, 5, 6].slice(0, +u.nel || 0).map(n => ({ l: 'E' + n, r: evEl(u, n) })));
+        HC.setLive(app, 'wt-' + u.id, [{ l: 'Setpoint', r: evSet(u) }, { l: 'Outlet', r: evOut(u) }]);
+      });
+      const c = $('[data-wc]', app); if (c) c.textContent = `${S.units.length} unit${S.units.length > 1 ? 's' : ''}`;
+      HC.syncResult(app, S, overallAuto(S), R);
+    },
+    status(ctx) {
+      const S = ctx.S, R = RES(S), r = S.result || overallAuto(S);
+      const t = S.units.reduce((a, u) => { const p = preTally(u), q = both(S) ? commTally(u) : { bad: 0, unset: 0 }; a.bad += p.bad + q.bad; a.unset += p.unset + q.unset; return a; }, { bad: 0, unset: 0 });
+      return { cls: r === 'ready' ? 'sat' : r === 'remarks' ? 'maint' : 'crit', text: R[r].t, counts: `${S.units.length} unit(s) · ${t.bad} fail · ${t.unset} not checked` };
+    },
+    async pdf(ctx) {
+      const S = ctx.S, R = RES(S), logo = await HC.loadImg(window.RHEEM_LOGO), sg = await HC.sigImgs(ctx.sigs);
+      const all = []; S.units.forEach((u, i) => (ctx.photos[u.id] || []).forEach(p => all.push({ src: p.src, cap: `CAL ${i + 1}${p.cap ? ' - ' + p.cap : (u.loc ? ' - ' + u.loc : '')}` })));
+      const shown = await HC.prepPhotos(all);
+      return HC.fitPages(1, (doc, k) => {
+        const r = S.result || overallAuto(S);
+        let { K, y } = HC.pageStart(doc, k, logo, both(S) ? 'COMMERCIAL WATER HEATER - PRE-COMMISSIONING / COMMISSIONING' : 'COMMERCIAL WATER HEATER - PRE-COMMISSIONING',
+          `Calorifier - ${S.site || ''}${S.community ? ' - ' + S.community : ''} - ${HC.place(S)} - ${S.units.length} unit(s)`, S,
+          { label: both(S) ? 'COMMISSIONING STATUS' : 'PRE-COMMISSIONING STATUS', title: R[r].t, c: R[r].c, options: Object.entries(R).map(([v, x]) => ({ t: x.t, on: v === r })) },
+          [['Project', S.project], ['Client / owner', S.client], ['Contractor', S.contractor], ['Consultant', S.consultant], ['Site / building', S.site], ['Community / Area', S.community], ['City, Country', HC.place(S)], ['Technician', HC.T.tech_name]]);
+        const us = S.units;
+        const row = (label, fn) => ({ type: 'row', label, cells: us.map(fn) });
+        const txt = v => ({ t: v || '-', k: 'text' });
+        const val = (v, un, ev) => v === '' || v == null ? { t: '-', k: 'none' } : { t: `${v}${un ? ' ' + un : ''}`, k: ev ? ev.k : 'info' };
+        const heads = us.map((u, i) => [`CAL ${i + 1}`, u.loc || u.model, [u.cap && u.cap + ' L', u.kw && u.kw + ' kW'].filter(Boolean).join(' / ')]);
+        const chk = (u, kk, list) => list(u).some(x => x[0] === kk) ? HC.checkLabel(u, kk) : { t: 'N/A', k: 'na' };
+        const preRows = [row('Model', u => txt(u.model)), row('Serial no.', u => txt(u.serial)), row('Capacity / heating', u => txt([u.cap && u.cap + ' L', u.kw && u.kw + ' kW'].filter(Boolean).join(' / '))),
+          row('Nameplate supply', u => txt(`${u.vnom || '-'} V ${u.phase || ''}`)), row('Heating elements / rated A', u => txt(`${u.nel || '-'}${u.el_rated ? ' x ' + u.el_rated + ' A' : ''}`)),
+          row('Cold inlet / hot outlet size', u => txt([u.pipe_in, u.pipe_out].filter(Boolean).join(' / '))), row('Recirculation (pipe size)', u => txt(u.recirc ? u.recirc + (u.recirc === 'Yes' && u.pipe_recirc ? ' (' + u.pipe_recirc + ')' : '') : '')),
+          row('Inlet water pressure', u => val(u.p_in, 'bar')),
+          row('Voltage L1-L2', u => val(u.v12, 'V', evV(u, 'v12'))), row('Voltage L2-L3', u => val(u.v23, 'V', evV(u, 'v23'))), row('Voltage L3-L1', u => val(u.v31, 'V', evV(u, 'v31'))),
+          { type: 'group', label: 'Installation checks' }, ...PRE.map(([kk, l]) => row(l, u => chk(u, kk, preItems))),
+          { type: 'cond', label: 'PRE-COMMISSIONING', cells: us.map(u => ({ t: RES_PRE[preStatus(u)].s, c: RES_PRE[preStatus(u)].c })) }];
+        y = K.matrix(y, `Pre-commissioning - calorifiers (${us.length})`, heads, preRows);
+        if (both(S)) {
+          const maxEl = Math.max(...us.map(u => +u.nel || 0));
+          const cRows = [{ type: 'group', label: 'Electrical' }, row('Thermostat setting', u => val(u.setp, '°C', evSet(u))),
+            row('Total current L1 / L2 / L3', u => txt([u.i1, u.i2, u.i3].some(Boolean) ? `${u.i1 || '-'} / ${u.i2 || '-'} / ${u.i3 || '-'} A` : '')),
+            ...[1, 2, 3, 4, 5, 6].slice(0, maxEl).map(n => row(`Heating element ${n} current`, u => n > (+u.nel || 0) ? { t: 'N/A', k: 'na' } : val(u['e' + n], 'A', evEl(u, n)))),
+            { type: 'group', label: 'Water' }, row('Inlet water temp', u => val(u.t_in, '°C')), row('Outlet water temp', u => val(u.t_out, '°C', evOut(u))), row('Time to reach setpoint', u => val(u.heat_min, 'min')),
+            row('Gauge temperature / pressure', u => txt([u.g_temp && u.g_temp + ' °C', u.g_bar && u.g_bar + ' bar'].filter(Boolean).join(' / '))),
+            { type: 'group', label: 'Commissioning checks' }, ...COMM.map(([kk, l]) => row(l, u => chk(u, kk, commItems))),
+            row('Fault / error codes', u => hasErr(u) ? { t: u.err, k: 'bad' } : { t: 'None', k: 'ok' }),
+            { type: 'cond', label: 'COMMISSIONING', cells: us.map(u => ({ t: RES_COMM[commStatus(u)].s, c: RES_COMM[commStatus(u)].c })) }];
+          y = K.matrix(y, `Commissioning - calorifiers (${us.length})`, heads, cRows);
+        }
+        const notes = us.map((u, i) => u.notes ? `CAL ${i + 1}${u.loc ? ' (' + u.loc + ')' : ''}: ${u.notes}` : null).filter(Boolean); if (S.remarks) notes.push('Comments: ' + S.remarks);
+        y = K.textBlock(y, 'Outstanding actions required from the installer & comments', notes, 6);
+        y = K.photos(y, shown, all.length);
+        y = K.sign(y + 1 * k, [{ label: both(S) ? 'COMMISSIONED BY' : 'INSPECTED BY', name: HC.T.tech_name, lines: [[HC.T.tech_id && 'ID ' + HC.T.tech_id, HC.T.tech_company].filter(Boolean).join(' - '), HC.T.tech_mobile] },
+          { label: 'TECHNICIAN SIGNATURE', sig: sg.tech }, { label: 'CLIENT REPRESENTATIVE' + (S.wit_name ? ' - ' + S.wit_name : '') + (S.wit_company ? ' (' + S.wit_company + ')' : ''), sig: sg.wit }]);
+        K.footer('Checks and readings recorded at the time of pre-commissioning / commissioning. Not checked = item not verified. Supply to match nameplate (voltage, phase, frequency).', `${us.length} unit(s)   |   Generated ${HC.fmtDate(HC.todayISO())} ${HC.nowHM()}`);
+        return y;
+      });
+    },
+    names(ctx) {
+      const S = ctx.S, R = RES(S), r = S.result || overallAuto(S);
+      return { file: [S.site, S.project, S.date], drive: [S.site, S.project], summary: `${S.project || ''} - ${S.units.length} unit(s) - ${R[r].t}`,
+        meta: { customer: S.project, role: S.client || '', property: S.site, units: S.units.map(u => [u.model, u.cap && u.cap + 'L', u.serial].filter(Boolean).join(' ') || 'Calorifier').join('; '), overall: R[r].t, att: 0,
+          bad: S.units.reduce((a, u) => a + preTally(u).bad + (both(S) ? commTally(u).bad : 0), 0) } };
+    },
+    draft: S => S.project ? [S.site, S.project].filter(Boolean).join(' - ') : ''
   });
 })();
 
