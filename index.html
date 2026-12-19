@@ -420,6 +420,54 @@ body.is-login .topbar{box-shadow:none}
 .home-foot{display:flex;flex-direction:column;gap:6px;align-items:center}
 .signed{font-size:12.5px}
 
+/* ===== Brand refresh 2026 – white & fresh theme (colours/surfaces only; layouts and report PDFs unchanged) ===== */
+:root{--navy:#1B365D;--navy-2:#24477A;--bg:#F8F9FB;--cyan:#00AEEF;--teal:#40C0C0;--purple:#5F2167;--orange:#F26729;--burgundy:#76232F;
+  --grad-cool:linear-gradient(135deg,#40C0C0 0%,#00AEEF 45%,#1B365D 100%);
+  --grad-warm:linear-gradient(135deg,#5F2167 0%,#F26729 55%,#E4002B 100%);
+  --grad-multi:linear-gradient(135deg,#E4002B 0%,#5F2167 45%,#1B365D 75%,#00AEEF 100%);
+  --graph-lt:linear-gradient(rgba(27,54,93,.055) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(27,54,93,.055) 1px,transparent 1px) 0 0/16px 16px}
+html,body{background:var(--bg)}
+/* header: white with Rheem Red rule */
+.topbar{background:#fff;color:var(--navy);box-shadow:0 1px 0 #E6E9EE,0 4px 14px rgba(27,54,93,.06)}
+.topbar::after{height:3px}
+.topbar .titles h1{color:var(--navy)}
+.topbar .titles p{color:#6B7380}
+.topbar .ghost{border-color:#D3D9E1;color:var(--navy);background:#fff}
+.topbar .ghost:hover{background:#F2F5F9}
+.topbar button:not(.ghost),.topbar a{color:var(--navy)}
+.chips a{color:var(--navy);background:#F2F5F9;border-color:#E1E6ED}
+.chips a:hover{background:#E8EEF6;color:var(--navy)}
+/* home hero: white graph paper + confidence-dot headline */
+.hero{background:var(--graph-lt),#fff;color:var(--navy);border-bottom:1px solid #EEF1F5}
+.hero::after{right:-70px;top:-80px;width:260px;height:260px;background:radial-gradient(circle at 35% 35%,rgba(0,174,239,.22),rgba(64,192,192,.10) 45%,rgba(255,255,255,0) 70%)}
+.hero::before{right:60px;bottom:-110px;width:200px;height:200px;background:radial-gradient(circle at 50% 50%,rgba(228,0,43,.10),rgba(255,255,255,0) 70%)}
+.hero h2{color:var(--navy);font-weight:800;line-height:1.1}
+.hero h2 .hero-intro{display:block;font-size:.62em;font-weight:700;color:#4A5568;margin-bottom:2px}
+.hero h2 .hero-impact{font-size:1.18em;text-transform:lowercase;letter-spacing:-.3px}
+.hero h2 .cdot{display:inline-block;width:.3em;height:.3em;border-radius:50%;background:var(--red);margin-left:.05em}
+.hero p{color:#5E6672}
+.stat{box-shadow:0 4px 16px rgba(27,54,93,.07)}
+.stat-ic{background:#EEF6FB;color:#0077A8}
+/* section headings: navy with engineering-emphasis red underline */
+.tgroup h3{color:var(--navy)!important;letter-spacing:.06em}
+.tgroup h3::after{background:linear-gradient(90deg,var(--red) 0 34px,#E6E9EE 34px)!important;height:2px!important}
+/* tiles: white, icon in temperature gradient by product category */
+.tile{border-color:#E8EBF0;box-shadow:0 1px 2px rgba(27,54,93,.04)}
+.tile:hover{border-color:#C9D6E6;box-shadow:0 10px 24px rgba(27,54,93,.09)}
+.tile-ic{background:var(--grad-cool);box-shadow:0 4px 12px rgba(0,174,239,.25)}
+.tile-ic.red{background:var(--red);box-shadow:0 4px 12px rgba(228,0,43,.28)}
+.tg-water-heating .tile-ic,.tg-commercial-heat-pumps .tile-ic{background:var(--grad-warm);box-shadow:0 4px 12px rgba(242,103,41,.28)}
+.tile-tx b{color:var(--navy)}
+/* report screens: same layout, lighter chrome */
+.card{border-color:#E8EBF0;box-shadow:0 1px 2px rgba(27,54,93,.04),0 6px 18px rgba(27,54,93,.04)}
+.card-head h2{color:var(--navy)}
+.seg button.on,.opts button.on.k-info{background:var(--navy);border-color:var(--navy)}
+/* sign-in and language screens: light */
+.lang-pick{background:var(--graph-lt),linear-gradient(160deg,#FFFFFF 0%,#F2F7FB 100%)}
+.lang-card,.login-card{box-shadow:0 18px 44px rgba(27,54,93,.14)}
+.login-card{border-top-color:var(--red)}
+.login-wrap{background:transparent}
+
 /* ---------- Spare parts & cart v2 – Rheem brand toolkit 2026 (applies to .p-* / .c-* only) ---------- */
 .p-wrap{--rb-red:#E4002B;--rb-blue:#1B365D;--rb-cyan:#00AEEF;--rb-yellow:#FFC62B;--rb-green:#789D4A;--rb-gray:#8A8C8E;--rb-dgray:#515254;--rb-black:#111821;
   --graph:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/14px 14px;
@@ -597,6 +645,55 @@ button.p-chip:not(.fam):hover{border-color:var(--rb-blue);color:var(--rb-blue)}
 .m-row .p-add{padding:7px 10px;font-size:12.5px;min-height:34px}
 .m-row .p-add span{display:none}
 .p-printframe{position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0}
+/* ---- white & fresh refresh for parts screens ---- */
+.p-wrap{--graph:linear-gradient(rgba(27,54,93,.055) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(27,54,93,.055) 1px,transparent 1px) 0 0/16px 16px}
+.p-hero{background:var(--graph),#fff;color:var(--rb-blue);border:1px solid #E8EBF0;box-shadow:0 1px 2px rgba(27,54,93,.04)}
+.p-hero::after{background:radial-gradient(circle at 35% 35%,rgba(0,174,239,.20),rgba(64,192,192,.08) 45%,rgba(255,255,255,0) 70%)}
+.p-kicker{color:#0089C2}
+.p-hero h2{color:var(--rb-blue)}
+.p-intro{color:#4A5568}
+.p-hero-sub{color:#5E6672}
+.p-cartbtn{color:var(--rb-blue);background:#fff;border-color:#D3D9E1}
+.p-cartbtn .n{background:#EEF2F7;color:var(--rb-blue)}
+.p-bar{background:rgba(248,249,251,.96);backdrop-filter:blur(6px)}
+.p-tabs{background:#EEF2F7}
+.m-head{background:#fff;color:var(--rb-blue);border-bottom:2px solid #EEF1F5;position:relative}
+.m-head::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad-cool,#00AEEF)}
+.m-head.warm::before{background:var(--grad-warm,#E4002B)}
+.m-head small{color:#0089C2}
+.m-head span{color:#6B7380}
+.m-hbtn button{border-color:#D3D9E1;background:#fff;color:var(--rb-blue)}
+.m-hbtn button:hover{background:#F2F5F9}
+.m-hbtn .m-x{color:#8A8C8E;background:none}
+.c-total{background:#fff;color:var(--rb-blue);border:1px solid #E8EBF0;border-bottom:3px solid var(--red)}
+.c-total small{color:#6B7380}
+/* model sections (replaces the model-code dropdown) */
+.ms-wrap{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.ms-sec{background:#fff;border:1px solid #E8EBF0;border-radius:14px;overflow:hidden}
+.ms-head{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;padding:12px 14px;cursor:pointer;text-align:left;color:var(--rb-blue)}
+.ms-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:none;background:var(--grad-cool,#00AEEF)}
+.ms-sec.warm .ms-ic{background:var(--grad-warm,#E4002B)}
+.ms-sec.acc .ms-ic{background:linear-gradient(135deg,#8A8C8E,#515254)}
+.ms-head b{font-size:16px;flex:1}
+.ms-head small{color:#6B7380;font-size:12px;font-weight:600}
+.ms-chev{color:#9AA3AE;transition:transform .2s}
+.ms-sec.open .ms-chev{transform:rotate(90deg)}
+.ms-body{padding:0 14px 14px;display:none}
+.ms-sec.open .ms-body{display:block}
+.ms-grp{margin-top:8px}
+.ms-grp h4{margin:6px 0 8px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#515254;display:flex;align-items:center;gap:8px}
+.ms-grp h4::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--red) 0 22px,#EEF1F5 22px)}
+.ms-fams{display:flex;flex-wrap:wrap;gap:6px}
+.ms-fam{display:inline-flex;align-items:center;gap:6px;border:1px solid #D3D9E1;background:#fff;color:var(--rb-blue);border-radius:9px;padding:7px 10px;font-weight:800;font-size:13px;cursor:pointer}
+.ms-fam small{font-weight:600;color:#8A8C8E;font-size:11px}
+.ms-fam.on{background:var(--rb-blue);border-color:var(--rb-blue);color:#fff}
+.ms-fam.on small{color:#C9D4E6}
+.ms-models{margin-top:10px;padding:10px;border-radius:10px;background:#F6F8FB;border:1px dashed #D3D9E1}
+.ms-models .m-famlist{margin-top:0}
+.ms-lead{margin:14px 2px 0;font-size:12.5px;font-weight:700;color:#515254;text-transform:uppercase;letter-spacing:.06em}
+.p-wrap [hidden]{display:none!important}
+.ms-tt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ms-tt b{font-size:16px}
 /* ---------- v8: country / city ---------- */
 .locfield{display:contents}
 .field[hidden]{display:none!important}
@@ -1571,7 +1668,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       el('span', { class: 'stat-tx' }, el('small', {}, label), el('b', {}, value)));
     app.append(el('div', { class: 'home' },
       el('section', { class: 'hero' },
-        el('div', { class: 'hero-tx' }, el('h2', {}, 'Partner Portal'), el('p', {}, HC.session && HC.session.company ? `Welcome, ${HC.session.company}. Spare parts, inspection & commissioning reports.` : 'Spare parts, inspection & commissioning reports for Rheem air conditioning and water heating.'))),
+        el('div', { class: 'hero-tx' }, el('h2', {}, el('span', { class: 'hero-intro' }, 'Rheem partner portal'), el('span', { class: 'hero-impact' }, 'ready', el('i', { class: 'cdot' }))), el('p', {}, HC.session && HC.session.company ? `Welcome, ${HC.session.company}. Spare parts, inspection & commissioning reports.` : 'Spare parts, inspection & commissioning reports for Rheem air conditioning and water heating.'))),
       el('div', { class: 'stats' },
         HC.session ? stat('<path fill="currentColor" d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>', 'Company', HC.session.company || '-', '') : null,
         stat('<path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>', 'Technician', T.tech_name ? `${T.tech_name}${T.tech_id ? ' · ' + T.tech_id : ''}` : 'Set in any report', T.tech_name ? '' : 'muted'),
@@ -1581,7 +1678,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           el('span', { class: 'tile-ic red', html: '<svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M21 16.5V7.5a1 1 0 0 0-.5-.87l-8-4.6a1 1 0 0 0-1 0l-8 4.6a1 1 0 0 0-.5.87v9a1 1 0 0 0 .5.87l8 4.6a1 1 0 0 0 1 0l8-4.6a1 1 0 0 0 .5-.87zM12 4.15L18.04 7.6 12 11.05 5.96 7.6 12 4.15zM5 9.33l6 3.45v6.9l-6-3.45v-6.9zm8 10.35v-6.9l6-3.45v6.9l-6 3.45z"/></svg>' }),
           el('span', { class: 'tile-tx' }, el('b', {}, 'Spare Parts Catalogue'), el('span', { class: 'tile-meta' }, el('small', { id: 'partsMeta' }, 'Search by part or model no. · stock · parts cart'))),
           el('span', { class: 'tile-go', html: '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M9 6l6 6-6 6-1.4-1.4L12.2 12 7.6 7.4z"/></svg>' })))),
-      HOME_GROUPS.map(([h, ids]) => el('section', { class: 'tgroup' }, el('h3', {}, h), el('div', { class: 'tiles' }, ids.map(id => tile(HOME_CARDS.find(c => c.id === id)))))),
+      HOME_GROUPS.map(([h, ids]) => el('section', { class: 'tgroup tg-' + h.toLowerCase().replace(/[^a-z]+/g, '-') }, el('h3', {}, h), el('div', { class: 'tiles' }, ids.map(id => tile(HOME_CARDS.find(c => c.id === id)))))),
       el('footer', { class: 'home-foot' }, el('span', {}, 'Reports are saved on this phone', drive ? ' and uploaded to Google Drive automatically.' : '.'),
         HC.installAvailable && HC.installAvailable() ? el('button', { type: 'button', class: 'install-link', onclick: () => HC.installPrompt() }, el('span', { html: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 18H7V5h10v14zm-5-1l4-4h-3V8h-2v6H8l4 4z"/></svg>' }), 'Install app') : null,
         el('span', { class: 'corp' }, el('b', {}, 'Rheem'), ' · ', HC.COMPANY, ' · ', el('a', { href: 'mailto:' + HC.CONTACT }, HC.CONTACT)),
@@ -1788,6 +1885,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     'Setting stage 1 (°C)': 'الضبط – المرحلة 1 (°م)', 'Setting stage 2 (°C)': 'الضبط – المرحلة 2 (°م)', 'Differential stage 1 (°C)': 'الفرق – المرحلة 1 (°م)', 'Differential stage 2 (°C)': 'الفرق – المرحلة 2 (°م)', 'Tick for approval': 'ضع علامة للاعتماد',
     'Thermostat cycle off': 'فصل الثرموستات', 'Thermostat cycle on': 'تشغيل الثرموستات', 'Flow switch on': 'مفتاح التدفق يعمل', 'Flow switch off': 'مفتاح التدفق مفصول', 'Electrical connections, suction & discharge valves re-tightened': 'إعادة شد التوصيلات الكهربائية وصمامات السحب والطرد',
     // ---- parts ----
+    'Air Conditioning': 'التكييف', 'Accessories': 'الملحقات', 'Water Heating': 'تسخين المياه', 'Ducted Split': 'سبليت مخفي (دكت)', 'Package Units': 'وحدات باكج', 'Wall Split': 'سبليت جداري', 'Cassette': 'كاسيت', 'VRF': 'VRF', 'Other AC': 'تكييف آخر',
+    'Thermostats & controls': 'الثرموستات وأجهزة التحكم', 'Heat pump water heaters': 'سخانات المضخة الحرارية', 'Solar': 'الطاقة الشمسية', 'Or browse by product type:': 'أو تصفح حسب نوع المنتج:',
+    'Rheem partner portal': 'بوابة شركاء Rheem',
     'Search parts': 'بحث عن القطع', 'Parts by model': 'القطع حسب الموديل', 'Model number, e.g. RIAL 18 or SAVR-H250': 'رقم الموديل، مثل RIAL 18 أو SAVR-H250', 'Or browse by model code…': 'أو تصفح حسب رمز الموديل…',
     'No model found – check the model number on the unit’s data plate.': 'لم يتم العثور على الموديل – تحقق من رقم الموديل على لوحة بيانات الوحدة.', 'Clear all': 'مسح الكل', 'Prices': 'الأسعار', 'Stock': 'المخزون', 'PDF parts list': 'قائمة القطع PDF', 'Print': 'طباعة',
     'Full parts list for this model': 'قائمة القطع الكاملة لهذا الموديل', 'Select one or more models to see their full parts lists.': 'اختر موديلاً أو أكثر لعرض قوائم القطع الكاملة.', 'Preparing PDF…': 'جارٍ إعداد PDF…',
@@ -1916,6 +2016,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   };
   // pattern rules for text containing numbers / names
   const R = [
+    [/^(\d+) codes? · (\d+) models?$/, m => `${m[1]} رمز · ${m[2]} موديل`],
     [/^(\d+) per unit$/, m => `${m[1]} لكل وحدة`],
     [/^(\d+) models? selected$/, m => `تم اختيار ${m[1]} موديل`], [/^PDF – all (\d+) models$/, m => `PDF – كل الموديلات (${m[1]})`], [/^Select all (\d+)$/, m => `اختيار الكل (${m[1]})`], [/^(\d+) more – type more of the model number$/, m => `${m[1]} أخرى – اكتب المزيد من رقم الموديل`],
     [/^([\d,]+) models available\. Type the model number from the unit’s data plate, e\.g\. RIAL 18\.$/, m => `${m[1]} موديل متاح. اكتب رقم الموديل من لوحة بيانات الوحدة، مثل RIAL 18.`], [/^(.+) \((\d+) models\)$/, m => `${m[1]} (${m[2]} موديل)`],
@@ -4382,7 +4483,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   let data = null, items = [], byNo = {}, app = null, loading = false, offline = false;
   let models = [], byModel = {};   // models: [{name, fam, norm, parts:[{p, qty}]}]
   const LS_MODELS = 'rheem-parts-models';
-  const state = { q: '', cat: '', fam: '', stock: '', shown: PAGE, view: 'search', mq: '', mfam: '', sel: ls.get(LS_MODELS, []), withPrice: true, withStock: true };
+  const state = { q: '', cat: '', fam: '', stock: '', shown: PAGE, view: 'search', mq: '', mfam: '', msec: '', sel: ls.get(LS_MODELS, []), withPrice: true, withStock: true };
+  /* Model sections – edit this list to move a model code (family) to another section. Codes not listed go to Water Heating > Other. */
+  const SECTIONS = [
+    { t: 'Air Conditioning', k: 'cool', icon: '<path fill="currentColor" d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22z"/>',
+      groups: [['Ducted Split', ['EA14', 'EL3T', 'RAHM', 'RHLH', 'RIAL', 'RIBL', 'RIBG', 'RIRL', 'RVRL', 'RSIN-T', 'RSON-SCROLL', 'RSON-TR', 'RVAL', 'RVBL', 'RVBG', 'SADE', 'SAGL', 'SAGN', 'SBHC', 'SHLL', 'SHSL', 'SPRL', 'SSGN']],
+               ['Package Units', ['EMRHR', 'SLKL', 'SLKA', 'SSNM', 'SSPM', 'SSNJ', 'SLNL']],
+               ['Wall Split', ['RW Rotary', 'RW Inverter']], ['Cassette', ['RC Cassette']], ['VRF', ['SAVR']], ['Other AC', ['SAWL', 'RNTA']]] },
+    { t: 'Accessories', k: 'acc', icon: '<path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>', groups: [['Thermostats & controls', ['Thermostat']]] },
+    { t: 'Water Heating', k: 'warm', icon: '<path fill="currentColor" d="M12 2c-1.1 0-2 .9-2 2v9.3A4 4 0 0 0 12 21a4 4 0 0 0 2-7.7V4c0-1.1-.9-2-2-2zm0 2c.3 0 .5.2.5.5V14l.5.3a2 2 0 1 1-2 0l.5-.3V4.5c0-.3.2-.5.5-.5z"/>',
+      groups: [['Heat pump water heaters', ['ODIN', 'ODIN PLUS', 'RTHW', 'RTWW']], ['Solar', ['RHS Solar']], ['Other', ['WH', 'POU Egypt']]] }
+  ];
   // "RIAL-018TH-K" -> "rial18thk" so that "RIAL 18" finds it
   const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/(^|[^0-9])0+(?=\d)/g, '$1').trim();
   const squash = s => norm(s).replace(/ /g, '');
@@ -4403,8 +4514,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     const raw = d.parts || [], bom = d.bom || {};
     const qty = {}; Object.keys(bom).forEach(m => { const q = qty[m] = {}; String(bom[m]).split(',').forEach(x => { const [i, n] = x.split(':'); const r = raw[+i]; if (r) q[String(r[0])] = +n; }); });
     byModel = {};
-    items.forEach(p => p.modelList.forEach(m => { (byModel[m] = byModel[m] || { name: m, parts: [], famC: {} }).parts.push({ p, qty: qty[m] && qty[m][p.no] != null ? qty[m][p.no] : null }); p.famList.forEach(f => { byModel[m].famC[f] = (byModel[m].famC[f] || 0) + 1; }); }));
-    models = Object.values(byModel).map(m => { m.fam = Object.keys(m.famC).sort((a, b) => m.famC[b] - m.famC[a])[0] || m.name.split(/[-\s]/)[0]; m.norm = norm(m.name); m.sq = squash(m.name);
+    items.forEach(p => p.modelList.forEach(m => { (byModel[m] = byModel[m] || { name: m, parts: [], famC: {} }).parts.push({ p, qty: qty[m] && qty[m][p.no] != null ? qty[m][p.no] : null }); p.famList.forEach(f => { byModel[m].famC[f] = (byModel[m].famC[f] || 0) + 1 / p.famList.length; }); }));
+    // parts with a model code but no model (e.g. thermostats from the stock tracker): one "all parts" entry per code
+    const realFams = new Set(); Object.values(byModel).forEach(m => Object.keys(m.famC).forEach(f => realFams.add(f)));
+    items.forEach(p => { if (!p.modelList.length) p.famList.forEach(f => { if (realFams.has(f)) return; const n = `${f} – all parts`; (byModel[n] = byModel[n] || { name: n, parts: [], famC: { [f]: 1 }, pseudo: true }).parts.push({ p, qty: null }); }); });
+    const pickFam = m => { const sq = m.name.toUpperCase().replace(/[^A-Z0-9]/g, ''); const fs = Object.keys(m.famC);
+      const pre = fs.filter(f => sq.startsWith(f.toUpperCase().replace(/[^A-Z0-9]/g, ''))).sort((a, b) => b.length - a.length)[0];
+      return pre || fs.sort((a, b) => m.famC[b] - m.famC[a])[0] || m.name.split(/[-\s]/)[0]; };
+    models = Object.values(byModel).map(m => { m.fam = pickFam(m); m.norm = norm(m.name); m.sq = squash(m.name);
       m.parts.sort((a, b) => (a.p.cat || '').localeCompare(b.p.cat || '') || (a.p.desc || '').localeCompare(b.p.desc || '')); return m; })
       .sort((a, b) => a.name.localeCompare(b.name));
     state.sel = state.sel.filter(m => byModel[m]);
@@ -4617,10 +4734,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     return el('div', { class: 'm-pick' },
       el('div', { class: 'p-search' }, el('span', { html: ICON.search }), inp),
       el('div', { id: 'mSug', class: 'm-sug' }),
-      el('div', { class: 'p-filters' },
-        el('select', { id: 'mFam', 'aria-label': 'Model code', onchange: e => { state.mfam = e.target.value; renderModels(); } }, el('option', { value: '' }, 'Or browse by model code…'))),
-      el('div', { id: 'mFamList', class: 'm-famlist' }),
-      el('div', { id: 'mSel', class: 'm-sel' }));
+      el('div', { id: 'mSel', class: 'm-sel' }),
+      el('p', { class: 'ms-lead' }, 'Or browse by product type:'),
+      el('div', { id: 'mSecs', class: 'ms-wrap' }));
   }
   function drawSug() {
     const box = $('#mSug'); if (!box) return; box.innerHTML = '';
@@ -4634,18 +4750,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   function renderModels() {
     if (!app || !$('#pModels')) return;
     updateCartBadges();
-    const famSel = $('#mFam');
-    if (famSel && data) {
-      const fams = [...new Set(models.map(m => m.fam))].sort(), key = fams.join('|');
-      if (famSel.dataset.k !== key) { famSel.innerHTML = ''; famSel.append(el('option', { value: '' }, 'Or browse by model code…'), ...fams.map(f => el('option', { value: f }, `${f} (${models.filter(m => m.fam === f).length} models)`))); famSel.dataset.k = key; }
-      famSel.value = state.mfam;
-    }
-    const fl = $('#mFamList'); fl.innerHTML = '';
-    if (state.mfam) {
-      const ms = models.filter(m => m.fam === state.mfam);
-      fl.append(...ms.map(m => el('button', { type: 'button', class: 'm-fchip notr' + (state.sel.includes(m.name) ? ' on' : ''), onclick: () => state.sel.includes(m.name) ? removeModel(m.name) : addModel(m.name) }, m.name)),
-        el('button', { type: 'button', class: 'linkbtn', onclick: () => { ms.forEach(m => { if (!state.sel.includes(m.name)) state.sel.push(m.name); }); ls.set(LS_MODELS, state.sel); renderModels(); } }, `Select all ${ms.length}`));
-    }
+    drawSections();
     const sel = $('#mSel'); sel.innerHTML = '';
     const chosen = state.sel.map(n => byModel[n]).filter(Boolean);
     if (chosen.length) {
@@ -4664,6 +4769,41 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (!chosen.length) { out.append(el('div', { class: 'p-empty' }, 'Select one or more models to see their full parts lists.', el('br'), el('small', {}, `${models.length.toLocaleString()} models available. Type the model number from the unit’s data plate, e.g. RIAL 18.`))); return; }
     chosen.forEach(m => out.append(modelBlock(m)));
   }
+  function secOf(fam) {
+    for (const S of SECTIONS) for (const [g, fs] of S.groups) if (fs.includes(fam)) return [S.t, g];
+    return ['Water Heating', 'Other'];
+  }
+  function drawSections() {
+    const box = $('#mSecs'); if (!box) return; box.innerHTML = '';
+    if (!data) return;
+    const famModels = {}; models.forEach(m => { (famModels[m.fam] = famModels[m.fam] || []).push(m); });
+    const tree = SECTIONS.map(S => ({ S, groups: S.groups.map(([g, fs]) => [g, fs.filter(f => famModels[f])]) }));
+    Object.keys(famModels).forEach(f => { if (!SECTIONS.some(S => S.groups.some(([, fs]) => fs.includes(f)))) { const t = tree.find(x => x.S.t === 'Water Heating'); const o = t.groups.find(g => g[0] === 'Other'); o[1].push(f); } });
+    tree.forEach(({ S, groups }) => {
+      const fams = groups.flatMap(g => g[1]); if (!fams.length) return;
+      const nModels = fams.reduce((n, f) => n + famModels[f].length, 0);
+      const open = state.msec === S.t || (state.mfam && fams.includes(state.mfam));
+      const sec = el('section', { class: 'ms-sec ' + S.k + (open ? ' open' : '') },
+        el('button', { type: 'button', class: 'ms-head', 'aria-expanded': open ? 'true' : 'false', onclick: () => { state.msec = open ? '' : S.t; if (open) state.mfam = ''; drawSections(); } },
+          el('span', { class: 'ms-ic', html: `<svg viewBox="0 0 24 24" width="22" height="22">${S.icon}</svg>` }),
+          el('span', { class: 'ms-tt' }, el('b', {}, S.t), el('small', {}, `${fams.length} code${fams.length === 1 ? '' : 's'} · ${nModels} model${nModels === 1 ? '' : 's'}`)),
+          el('span', { class: 'ms-chev', html: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M9 6l6 6-6 6-1.4-1.4L12.2 12 7.6 7.4z"/></svg>' })));
+      const body = el('div', { class: 'ms-body' });
+      groups.forEach(([g, fs]) => {
+        if (!fs.length) return;
+        const grp = el('div', { class: 'ms-grp' }, el('h4', {}, g),
+          el('div', { class: 'ms-fams' }, fs.map(f => el('button', { type: 'button', class: 'ms-fam notr' + (state.mfam === f ? ' on' : ''), onclick: () => { state.mfam = state.mfam === f ? '' : f; state.msec = S.t; drawSections(); } }, f, el('small', {}, String(famModels[f].length))))));
+        if (fs.includes(state.mfam)) {
+          const ms = famModels[state.mfam].slice().sort((a, b) => a.name.localeCompare(b.name));
+          grp.append(el('div', { class: 'ms-models' }, el('div', { class: 'm-famlist' },
+            ms.map(m => el('button', { type: 'button', class: 'm-fchip notr' + (state.sel.includes(m.name) ? ' on' : ''), onclick: () => state.sel.includes(m.name) ? removeModel(m.name) : addModel(m.name) }, m.name)),
+            el('button', { type: 'button', class: 'linkbtn', onclick: () => { ms.forEach(m => { if (!state.sel.includes(m.name)) state.sel.push(m.name); }); ls.set(LS_MODELS, state.sel); renderModels(); } }, `Select all ${ms.length}`))));
+        }
+        body.append(grp);
+      });
+      sec.append(body); box.append(sec);
+    });
+  }
   function modelBlock(m) {
     const rows = el('div', { class: 'm-rows' });
     m.parts.forEach(({ p, qty }) => {
@@ -4677,7 +4817,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         el('div', { class: 'm-side' }, el('span', { class: 'p-price' + (p.price == null ? ' na' : '') }, money(p.price) || 'Price on request'), ctl)));
     });
     return el('section', { class: 'm-block' },
-      el('header', { class: 'm-head' },
+      el('header', { class: 'm-head' + (secOf(m.fam)[0] === 'Water Heating' ? ' warm' : '') },
         el('div', {}, el('small', { class: 'notr' }, m.fam), el('h3', { class: 'notr' }, m.name), el('span', {}, `${m.parts.length} parts`)),
         el('div', { class: 'm-hbtn' },
           el('button', { type: 'button', title: 'PDF parts list', onclick: () => pdfFor([m], false) }, el('span', { html: ICON.pdf }), 'PDF'),
