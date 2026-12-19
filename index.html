@@ -541,6 +541,62 @@ body.is-login .topbar{box-shadow:none}
 .c-done-ic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#EEF4E6;color:var(--rb-green)}
 .c-done h2{margin:12px 0 6px;font-size:24px;color:var(--rb-blue)}
 .c-muted{color:var(--muted);font-size:13.5px;max-width:460px;margin:8px auto 18px}
+/* parts by model */
+.p-chip{cursor:pointer}
+button.p-chip:not(.fam):hover{border-color:var(--rb-blue);color:var(--rb-blue)}
+.p-tabs{display:flex;gap:4px;margin:12px 0 0;background:#E6EAF0;border-radius:12px;padding:4px}
+.p-tabs button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;border-radius:9px;padding:10px 8px;font-weight:700;font-size:14px;color:var(--rb-dgray);cursor:pointer}
+.p-tabs button.on{background:#fff;color:var(--rb-blue);box-shadow:0 1px 3px rgba(27,54,93,.18);border-bottom:3px solid var(--rb-red)}
+.p-mbar{position:static;border-bottom:0}
+.m-sug{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.m-sug:empty{display:none}
+.m-opt{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #DCE1E8;border-radius:10px;padding:9px 12px;cursor:pointer;text-align:left}
+.m-opt:hover{border-color:var(--rb-blue)}
+.m-opt b{font:700 14px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--rb-blue)}
+.m-opt small{color:var(--muted);flex:1}
+.m-opt .m-plus{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--rb-red);color:#fff;font-weight:800}
+.m-opt.on .m-plus{background:var(--rb-green)}
+.m-none{font-size:12.5px;color:var(--muted);padding:4px 2px}
+.m-famlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.m-famlist:empty{display:none}
+.m-fchip{font:600 12px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fff;color:var(--rb-blue);border:1px solid #CDD3DC;border-radius:7px;padding:6px 9px;cursor:pointer}
+.m-fchip.on{background:var(--rb-blue);border-color:var(--rb-blue);color:#fff}
+.m-sel{margin-top:10px}
+.m-sel:empty{display:none}
+.m-selhead{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--rb-blue)}
+.m-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.m-chip{display:inline-flex;align-items:center;gap:4px;background:var(--rb-blue);color:#fff;border-radius:999px;padding:4px 4px 4px 11px;font:700 12.5px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.m-chip button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;cursor:pointer;padding:0}
+.m-chip button svg{width:14px;height:14px}
+.m-opts{display:flex;gap:14px;margin-top:10px;font-size:13px;color:var(--rb-dgray)}
+.m-opts label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.m-opts input{width:18px;height:18px;accent-color:var(--rb-blue)}
+.m-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.m-actions .primary{flex:1 1 200px;justify-content:center}
+.m-actions .ghost{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;font-weight:700}
+.m-list{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.m-block{background:#fff;border:1px solid #E3E7EE;border-radius:14px;overflow:hidden}
+.m-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--graph),var(--rb-blue);color:#fff;padding:12px 14px;border-bottom:3px solid var(--rb-red)}
+.m-head small{font-size:11px;font-weight:800;letter-spacing:.08em;color:#9FD8F2}
+.m-head h3{margin:1px 0;font:800 17px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.m-head span{font-size:12px;color:#C9D4E6}
+.m-hbtn{display:flex;gap:6px;flex:none;align-items:center}
+.m-hbtn button{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;border-radius:8px;padding:7px 10px;font-weight:700;font-size:13px;cursor:pointer}
+.m-hbtn button:hover{background:rgba(255,255,255,.22)}
+.m-hbtn .m-x{padding:6px;border:0;background:none}
+@media (max-width:420px){.m-hbtn button:not(.m-x){padding:7px 8px;font-size:12px}}
+.m-rows{display:flex;flex-direction:column}
+.m-row{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid #EEF0F3}
+.m-row:nth-child(even){background:#FAFBFC}
+.m-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.m-l1{display:flex;align-items:baseline;gap:8px}
+.m-q{font-weight:800;color:var(--rb-red);font-size:13px}
+.m-l3{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.m-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.m-side .p-ctl{margin-left:0}
+.m-row .p-add{padding:7px 10px;font-size:12.5px;min-height:34px}
+.m-row .p-add span{display:none}
+.p-printframe{position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0}
 /* ---------- v8: country / city ---------- */
 .locfield{display:contents}
 .field[hidden]{display:none!important}
@@ -1732,6 +1788,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     'Setting stage 1 (°C)': 'الضبط – المرحلة 1 (°م)', 'Setting stage 2 (°C)': 'الضبط – المرحلة 2 (°م)', 'Differential stage 1 (°C)': 'الفرق – المرحلة 1 (°م)', 'Differential stage 2 (°C)': 'الفرق – المرحلة 2 (°م)', 'Tick for approval': 'ضع علامة للاعتماد',
     'Thermostat cycle off': 'فصل الثرموستات', 'Thermostat cycle on': 'تشغيل الثرموستات', 'Flow switch on': 'مفتاح التدفق يعمل', 'Flow switch off': 'مفتاح التدفق مفصول', 'Electrical connections, suction & discharge valves re-tightened': 'إعادة شد التوصيلات الكهربائية وصمامات السحب والطرد',
     // ---- parts ----
+    'Search parts': 'بحث عن القطع', 'Parts by model': 'القطع حسب الموديل', 'Model number, e.g. RIAL 18 or SAVR-H250': 'رقم الموديل، مثل RIAL 18 أو SAVR-H250', 'Or browse by model code…': 'أو تصفح حسب رمز الموديل…',
+    'No model found – check the model number on the unit’s data plate.': 'لم يتم العثور على الموديل – تحقق من رقم الموديل على لوحة بيانات الوحدة.', 'Clear all': 'مسح الكل', 'Prices': 'الأسعار', 'Stock': 'المخزون', 'PDF parts list': 'قائمة القطع PDF', 'Print': 'طباعة',
+    'Full parts list for this model': 'قائمة القطع الكاملة لهذا الموديل', 'Select one or more models to see their full parts lists.': 'اختر موديلاً أو أكثر لعرض قوائم القطع الكاملة.', 'Preparing PDF…': 'جارٍ إعداد PDF…',
     'Search by part or model no. · stock · parts cart': 'ابحث برقم القطعة أو الموديل · المخزون · سلة القطع', 'Search · stock · parts cart': 'بحث · المخزون · سلة القطع',
     'Part no., description, model no. or model code…': 'رقم القطعة أو الوصف أو رقم الموديل أو رمز الموديل…', 'All model codes': 'جميع رموز الموديلات', 'All': 'الكل', 'In stock': 'متوفر', 'On order': 'قيد الطلب', 'In my cart': 'في سلتي', 'Clear filters': 'مسح الفلاتر',
     'Low stock': 'مخزون منخفض', 'Ask for availability': 'استفسر عن التوفر', 'More on order': 'المزيد قيد الطلب', 'Price on request': 'السعر عند الطلب', 'Recommended spare': 'قطعة غيار موصى بها', 'Also:': 'أيضاً:',
@@ -1857,6 +1916,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   };
   // pattern rules for text containing numbers / names
   const R = [
+    [/^(\d+) per unit$/, m => `${m[1]} لكل وحدة`],
+    [/^(\d+) models? selected$/, m => `تم اختيار ${m[1]} موديل`], [/^PDF – all (\d+) models$/, m => `PDF – كل الموديلات (${m[1]})`], [/^Select all (\d+)$/, m => `اختيار الكل (${m[1]})`], [/^(\d+) more – type more of the model number$/, m => `${m[1]} أخرى – اكتب المزيد من رقم الموديل`],
+    [/^([\d,]+) models available\. Type the model number from the unit’s data plate, e\.g\. RIAL 18\.$/, m => `${m[1]} موديل متاح. اكتب رقم الموديل من لوحة بيانات الوحدة، مثل RIAL 18.`], [/^(.+) \((\d+) models\)$/, m => `${m[1]} (${m[2]} موديل)`],
     [/^Added (.+) to cart$/, m => `تمت إضافة ${m[1]} إلى السلة`], [/^(\d+) items? in cart$/, m => `${m[1]} في السلة`], [/^\+(\d+) more models$/, m => `+${m[1]} موديلات أخرى`],
     [/^(\d+) lines? · (\d+) items?$/, m => `${m[1]} بند · ${m[2]} قطعة`], [/^\+ (\d+) items? price on request$/, m => `+ ${m[1]} بسعر عند الطلب`],
     [/^Rheem has received your parts request\. A copy was sent to (.+)\. We will confirm availability, price and delivery\.$/, m => `استلمت Rheem طلب القطع. أُرسلت نسخة إلى ${m[1]}. سنؤكد التوفر والسعر والتسليم.`],
@@ -4310,12 +4372,20 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     cart: '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6-1.4 2.4A2 2 0 0 0 7 17h12v-2H7.4a.25.25 0 0 1-.2-.4L8.1 13h7.5a2 2 0 0 0 1.7-1l3.6-6.5A1 1 0 0 0 20 4H5.2l-.9-2H1zm16 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>',
     box: '<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M21 16.5V7.5a1 1 0 0 0-.5-.87l-8-4.6a1 1 0 0 0-1 0l-8 4.6a1 1 0 0 0-.5.87v9a1 1 0 0 0 .5.87l8 4.6a1 1 0 0 0 1 0l8-4.6a1 1 0 0 0 .5-.87z"/></svg>',
     x: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>',
+    list: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 5h2v2H3V5zm4 0h14v2H7V5zM3 11h2v2H3v-2zm4 0h14v2H7v-2zm-4 6h2v2H3v-2zm4 0h14v2H7v-2z"/></svg>',
+    pdf: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 13h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>',
+    print: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 8H5a3 3 0 0 0-3 3v6h4v4h12v-4h4v-6a3 3 0 0 0-3-3zm-3 11H8v-5h8v5zm3-7a1 1 0 1 1 0-2 1 1 0 0 1 0 2zM18 3H6v4h12V3z"/></svg>',
     ok: '<svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>'
   };
 
   /* ---------------- data ---------------- */
   let data = null, items = [], byNo = {}, app = null, loading = false, offline = false;
-  const state = { q: '', cat: '', fam: '', stock: '', shown: PAGE };
+  let models = [], byModel = {};   // models: [{name, fam, norm, parts:[{p, qty}]}]
+  const LS_MODELS = 'rheem-parts-models';
+  const state = { q: '', cat: '', fam: '', stock: '', shown: PAGE, view: 'search', mq: '', mfam: '', sel: ls.get(LS_MODELS, []), withPrice: true, withStock: true };
+  // "RIAL-018TH-K" -> "rial18thk" so that "RIAL 18" finds it
+  const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/(^|[^0-9])0+(?=\d)/g, '$1').trim();
+  const squash = s => norm(s).replace(/ /g, '');
 
   function index(d) {
     data = d;
@@ -4329,6 +4399,15 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       byNo[o.no] = o; return o;
     });
     items.sort((a, b) => (stockRank(a) - stockRank(b)) || (!a.desc - !b.desc) || (a.nol < b.nol ? -1 : a.nol > b.nol ? 1 : 0));
+    // model index: which parts belong to which model, with qty per unit when the back end sends it (bom)
+    const raw = d.parts || [], bom = d.bom || {};
+    const qty = {}; Object.keys(bom).forEach(m => { const q = qty[m] = {}; String(bom[m]).split(',').forEach(x => { const [i, n] = x.split(':'); const r = raw[+i]; if (r) q[String(r[0])] = +n; }); });
+    byModel = {};
+    items.forEach(p => p.modelList.forEach(m => { (byModel[m] = byModel[m] || { name: m, parts: [], famC: {} }).parts.push({ p, qty: qty[m] && qty[m][p.no] != null ? qty[m][p.no] : null }); p.famList.forEach(f => { byModel[m].famC[f] = (byModel[m].famC[f] || 0) + 1; }); }));
+    models = Object.values(byModel).map(m => { m.fam = Object.keys(m.famC).sort((a, b) => m.famC[b] - m.famC[a])[0] || m.name.split(/[-\s]/)[0]; m.norm = norm(m.name); m.sq = squash(m.name);
+      m.parts.sort((a, b) => (a.p.cat || '').localeCompare(b.p.cat || '') || (a.p.desc || '').localeCompare(b.p.desc || '')); return m; })
+      .sort((a, b) => a.name.localeCompare(b.name));
+    state.sel = state.sel.filter(m => byModel[m]);
   }
   async function loadCache() { const d = await idb.get('parts'); if (d && d.parts) index(d); return !!d; }
   async function fetchFresh(manual) {
@@ -4421,7 +4500,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       wrap.append(el('span', { class: 'p-lbl' }, 'Fits:'));
       if (p.famList.length) wrap.append(...p.famList.map(f => el('button', { type: 'button', class: 'p-chip fam notr', title: 'Show all parts for this model code', onclick: () => { state.fam = f; state.shown = PAGE; syncControls(); render(); window.scrollTo(0, 0); } }, f)));
       const ms = all ? p.modelList : p.modelList.slice(0, SHOW);
-      wrap.append(...ms.map(m => el('span', { class: 'p-chip notr' }, m)));
+      wrap.append(...ms.map(m => el('button', { type: 'button', class: 'p-chip notr', title: 'Full parts list for this model', onclick: () => openModel(m) }, m)));
       if (p.modelList.length > SHOW) wrap.append(el('button', { type: 'button', class: 'linkbtn p-morem', onclick: () => draw(!all) }, all ? 'Show fewer' : `+${p.modelList.length - SHOW} more models`));
     };
     draw(false); return wrap;
@@ -4462,6 +4541,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
   function render() {
     if (!app || !$('#pList')) return;
+    if (state.view === 'model') { renderModels(); setStatus(); return; }
     setStatus(); syncControls(); updateCartBadges();
     const list = $('#pList'); list.innerHTML = '';
     if (!data) { list.append(el('div', { class: 'p-empty' }, loading ? 'Loading…' : 'Catalogue not loaded yet.')); return; }
@@ -4483,7 +4563,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           el('h2', {}, el('span', { class: 'p-intro' }, 'The right part,'), el('span', { class: 'p-impact' }, 'ready', el('i', { class: 'cdot' }))),
           el('p', { class: 'p-hero-sub' }, 'Search by part number, description, model number or model code. Add parts to your cart and send the request to Rheem.')),
         cartBtn()),
-      el('div', { class: 'p-bar' },
+      el('div', { class: 'p-tabs', role: 'tablist' },
+        el('button', { type: 'button', 'data-view': 'search', onclick: () => setView('search') }, el('span', { html: ICON.search }), 'Search parts'),
+        el('button', { type: 'button', 'data-view': 'model', onclick: () => setView('model') }, el('span', { html: ICON.list }), 'Parts by model')),
+      el('div', { class: 'p-bar p-mbar', id: 'pModelUI', hidden: true }, modelPicker()),
+      el('div', { id: 'pModels', class: 'm-list', hidden: true }),
+      el('div', { class: 'p-bar', id: 'pSearchUI' },
         el('div', { class: 'p-search' }, el('span', { html: ICON.search }), q),
         el('div', { class: 'p-filters' },
           el('select', { id: 'pCat', 'aria-label': 'Category', onchange: e => { state.cat = e.target.value; state.shown = PAGE; render(); } }, el('option', { value: '' }, 'All categories')),
@@ -4491,12 +4576,198 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           el('div', { class: 'seg small' }, [['', 'All'], ['in', 'In stock'], ['order', 'On order'], ['cart', 'In my cart']].map(([v, l]) => el('button', { type: 'button', 'data-stock': v, onclick: () => { state.stock = v; state.shown = PAGE; render(); } }, l))),
           el('button', { type: 'button', id: 'pClear', class: 'linkbtn', hidden: true, onclick: () => { Object.assign(state, { q: '', cat: '', fam: '', stock: '', shown: PAGE }); render(); } }, 'Clear filters')),
         el('div', { class: 'p-status' }, el('div', { id: 'pStatus' }), el('span', { id: 'pCount' }))),
-      el('div', { class: 'p-key' }, [['ok', 'In stock'], ['low', 'Low stock'], ['order', 'On order'], ['out', 'Out of stock'], ['ask', 'Ask for availability']].map(([k, l]) => el('span', { class: 'p-flag sm f-' + k }, l))),
+      el('div', { class: 'p-key', id: 'pKey' }, [['ok', 'In stock'], ['low', 'Low stock'], ['order', 'On order'], ['out', 'Out of stock'], ['ask', 'Ask for availability']].map(([k, l]) => el('span', { class: 'p-flag sm f-' + k }, l))),
       el('div', { id: 'pList', class: 'p-list' }),
       el('p', { class: 'p-legal' }, 'Prices in USD, excluding VAT and delivery. Stock quantities are indicative and updated by the warehouse; please confirm availability before committing to a customer.'),
       el('a', { class: 'p-fab', href: '#/cart', 'aria-label': 'Cart' }, el('span', { html: ICON.cart }), el('span', { class: 'n notr' }, '0'))));
     // the fab is also a .p-cartbtn for the badge
     $('.p-fab', app).classList.add('p-cartbtn');
+    setView(state.view, true);
+  }
+  function setView(v, quiet) {
+    state.view = v;
+    if (!app) return;
+    $$('[data-view]', app).forEach(b => { b.classList.toggle('on', b.dataset.view === v); b.setAttribute('aria-selected', b.dataset.view === v); });
+    const m = v === 'model';
+    $('#pModelUI').hidden = !m; $('#pModels').hidden = !m;
+    $('#pSearchUI').hidden = m; $('#pList').hidden = m; $('#pKey').hidden = m;
+    if (m) renderModels(); else if (!quiet) render();
+  }
+  function openModel(name) {
+    if (!state.sel.includes(name)) state.sel.push(name);
+    ls.set(LS_MODELS, state.sel);
+    setView('model'); window.scrollTo(0, 0);
+  }
+
+  /* ---------------- parts by model ---------------- */
+  function findModels(q) {
+    const toks = norm(q).split(' ').filter(Boolean); if (!toks.length) return [];
+    const sq = toks.join('');
+    return models.filter(m => toks.every(t => m.sq.includes(t)))
+      .map(m => [(m.sq.startsWith(sq) ? 4 : 0) + (m.sq.includes(sq) ? 2 : 0) + (m.fam.toLowerCase() === toks[0] ? 1 : 0), m])
+      .sort((a, b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name)).map(x => x[1]);
+  }
+  function addModel(name) { if (byModel[name] && !state.sel.includes(name)) state.sel.push(name); ls.set(LS_MODELS, state.sel); renderModels(); }
+  function removeModel(name) { state.sel = state.sel.filter(m => m !== name); ls.set(LS_MODELS, state.sel); renderModels(); }
+  function modelPicker() {
+    let t = null;
+    const inp = el('input', { type: 'search', id: 'mQ', placeholder: 'Model number, e.g. RIAL 18 or SAVR-H250', autocomplete: 'off', enterkeyhint: 'search',
+      oninput: e => { clearTimeout(t); t = setTimeout(() => { state.mq = e.target.value; drawSug(); }, 120); },
+      onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); const f = findModels(state.mq)[0]; if (f) { addModel(f.name); state.mq = ''; e.target.value = ''; drawSug(); } } } });
+    return el('div', { class: 'm-pick' },
+      el('div', { class: 'p-search' }, el('span', { html: ICON.search }), inp),
+      el('div', { id: 'mSug', class: 'm-sug' }),
+      el('div', { class: 'p-filters' },
+        el('select', { id: 'mFam', 'aria-label': 'Model code', onchange: e => { state.mfam = e.target.value; renderModels(); } }, el('option', { value: '' }, 'Or browse by model code…'))),
+      el('div', { id: 'mFamList', class: 'm-famlist' }),
+      el('div', { id: 'mSel', class: 'm-sel' }));
+  }
+  function drawSug() {
+    const box = $('#mSug'); if (!box) return; box.innerHTML = '';
+    if (!state.mq.trim()) return;
+    const res = findModels(state.mq);
+    if (!res.length) { box.append(el('div', { class: 'm-none' }, 'No model found – check the model number on the unit’s data plate.')); return; }
+    res.slice(0, 12).forEach(m => box.append(el('button', { type: 'button', class: 'm-opt' + (state.sel.includes(m.name) ? ' on' : ''), onclick: () => { addModel(m.name); state.mq = ''; $('#mQ').value = ''; drawSug(); $('#mQ').focus(); } },
+      el('b', { class: 'notr' }, m.name), el('small', {}, el('span', { class: 'notr' }, m.fam), ` · ${m.parts.length} parts`), el('span', { class: 'm-plus' }, state.sel.includes(m.name) ? '✓' : '+'))));
+    if (res.length > 12) box.append(el('div', { class: 'm-none' }, `${res.length - 12} more – type more of the model number`));
+  }
+  function renderModels() {
+    if (!app || !$('#pModels')) return;
+    updateCartBadges();
+    const famSel = $('#mFam');
+    if (famSel && data) {
+      const fams = [...new Set(models.map(m => m.fam))].sort(), key = fams.join('|');
+      if (famSel.dataset.k !== key) { famSel.innerHTML = ''; famSel.append(el('option', { value: '' }, 'Or browse by model code…'), ...fams.map(f => el('option', { value: f }, `${f} (${models.filter(m => m.fam === f).length} models)`))); famSel.dataset.k = key; }
+      famSel.value = state.mfam;
+    }
+    const fl = $('#mFamList'); fl.innerHTML = '';
+    if (state.mfam) {
+      const ms = models.filter(m => m.fam === state.mfam);
+      fl.append(...ms.map(m => el('button', { type: 'button', class: 'm-fchip notr' + (state.sel.includes(m.name) ? ' on' : ''), onclick: () => state.sel.includes(m.name) ? removeModel(m.name) : addModel(m.name) }, m.name)),
+        el('button', { type: 'button', class: 'linkbtn', onclick: () => { ms.forEach(m => { if (!state.sel.includes(m.name)) state.sel.push(m.name); }); ls.set(LS_MODELS, state.sel); renderModels(); } }, `Select all ${ms.length}`));
+    }
+    const sel = $('#mSel'); sel.innerHTML = '';
+    const chosen = state.sel.map(n => byModel[n]).filter(Boolean);
+    if (chosen.length) {
+      sel.append(el('div', { class: 'm-selhead' }, el('b', {}, `${chosen.length} model${chosen.length === 1 ? '' : 's'} selected`),
+        el('button', { type: 'button', class: 'linkbtn', onclick: () => { state.sel = []; ls.set(LS_MODELS, state.sel); renderModels(); } }, 'Clear all')),
+        el('div', { class: 'm-chips' }, chosen.map(m => el('span', { class: 'm-chip' }, el('span', { class: 'notr' }, m.name), el('button', { type: 'button', 'aria-label': 'Remove', html: ICON.x, onclick: () => removeModel(m.name) })))),
+        el('div', { class: 'm-opts' },
+          el('label', {}, el('input', { type: 'checkbox', checked: state.withPrice, onchange: e => { state.withPrice = e.target.checked; } }), 'Prices'),
+          el('label', {}, el('input', { type: 'checkbox', checked: state.withStock, onchange: e => { state.withStock = e.target.checked; } }), 'Stock')),
+        el('div', { class: 'm-actions' },
+          el('button', { type: 'button', class: 'primary', onclick: () => pdfFor(chosen, false) }, el('span', { html: ICON.pdf }), chosen.length > 1 ? `PDF – all ${chosen.length} models` : 'PDF parts list'),
+          el('button', { type: 'button', class: 'ghost dark', onclick: () => pdfFor(chosen, true) }, el('span', { html: ICON.print }), 'Print')));
+    }
+    const out = $('#pModels'); out.innerHTML = '';
+    if (!data) { out.append(el('div', { class: 'p-empty' }, loading ? 'Loading…' : 'Catalogue not loaded yet.')); return; }
+    if (!chosen.length) { out.append(el('div', { class: 'p-empty' }, 'Select one or more models to see their full parts lists.', el('br'), el('small', {}, `${models.length.toLocaleString()} models available. Type the model number from the unit’s data plate, e.g. RIAL 18.`))); return; }
+    chosen.forEach(m => out.append(modelBlock(m)));
+  }
+  function modelBlock(m) {
+    const rows = el('div', { class: 'm-rows' });
+    m.parts.forEach(({ p, qty }) => {
+      const ctl = el('div', { class: 'p-ctl' }); const draw = () => { ctl.innerHTML = ''; ctl.append(qtyCtl(p, draw)); }; draw();
+      rows.append(el('div', { class: 'm-row' },
+        el('div', { class: 'm-main' },
+          el('div', { class: 'm-l1' }, el('button', { type: 'button', class: 'p-no notr', title: 'Copy part number', onclick: () => { try { navigator.clipboard.writeText(p.no); HC.toast('Copied ' + p.no); } catch (_) { } } }, p.no),
+            el('span', { class: 'm-q' }, qty == null ? '' : `${qty} per unit`)),
+          el('div', { class: 'p-desc notr' }, p.desc || '—'),
+          el('div', { class: 'm-l3' }, p.cat ? el('span', { class: 'p-cat' }, p.cat) : null, stockFlags(p))),
+        el('div', { class: 'm-side' }, el('span', { class: 'p-price' + (p.price == null ? ' na' : '') }, money(p.price) || 'Price on request'), ctl)));
+    });
+    return el('section', { class: 'm-block' },
+      el('header', { class: 'm-head' },
+        el('div', {}, el('small', { class: 'notr' }, m.fam), el('h3', { class: 'notr' }, m.name), el('span', {}, `${m.parts.length} parts`)),
+        el('div', { class: 'm-hbtn' },
+          el('button', { type: 'button', title: 'PDF parts list', onclick: () => pdfFor([m], false) }, el('span', { html: ICON.pdf }), 'PDF'),
+          el('button', { type: 'button', title: 'Print', onclick: () => pdfFor([m], true) }, el('span', { html: ICON.print }), 'Print'),
+          el('button', { type: 'button', class: 'm-x', 'aria-label': 'Remove', html: ICON.x, onclick: () => removeModel(m.name) }))),
+      rows);
+  }
+
+  /* ---------------- PDF parts list (one model per section, new page per model) ---------------- */
+  async function pdfFor(list, print) {
+    if (!window.jspdf) return HC.toast('PDF library did not load – refresh the page and try again');
+    HC.toast('Preparing PDF…');
+    try {
+      const doc = await buildPdf(list, { price: state.withPrice, stock: state.withStock });
+      const name = list.length === 1 ? HC.fileName(['Rheem_Parts_List', list[0].name]) : HC.fileName(['Rheem_Parts_Lists', list.length + '_models']);
+      const summary = list.length === 1 ? `${list[0].name} - ${list[0].parts.length} parts` : `${list.length} models - ${list.map(m => m.name).join(', ')}`;
+      if (print && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        const url = URL.createObjectURL(doc.output('blob'));
+        const fr = el('iframe', { class: 'p-printframe', src: url, title: 'Print' });
+        fr.onload = () => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (_) { HC.showPdf(doc, name, summary, 'Rheem parts list'); } setTimeout(() => { fr.remove(); URL.revokeObjectURL(url); }, 60000); };
+        document.body.append(fr);
+      } else HC.showPdf(doc, name, summary, 'Rheem parts list');
+    } catch (e) { console.error(e); HC.toast('Could not create the PDF: ' + (e.message || e)); }
+  }
+  async function buildPdf(list, opt) {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+    const logo = await HC.loadImg(window.RHEEM_LOGO || 'rheem-mark.png');
+    const W = 210, H = 297, M = 10, CW = W - 2 * M, safe = HC.safe;
+    const C = { blue: [27, 54, 93], red: [228, 0, 43], ink: [17, 24, 33], muted: [81, 82, 84], line: [221, 225, 231], zebra: [245, 247, 250], head: [234, 240, 248], white: [255, 255, 255], sub: [201, 212, 230],
+      ok: [88, 122, 50], low: [150, 105, 0], order: [0, 128, 180], out: [81, 82, 84] };
+    const now = new Date(), dstr = `${HC.fmtDate(HC.todayISO())}, ${HC.pad(now.getHours())}:${HC.pad(now.getMinutes())}`;
+    const txt = (s, x, y, o = {}) => { doc.setFont('helvetica', o.b ? 'bold' : 'normal'); doc.setFontSize(o.fs || 8); doc.setTextColor(...(o.c || C.ink)); doc.text(safe(s), x, y, { align: o.al || 'left' }); };
+    const wrap = (s, w, fs, b) => { doc.setFont('helvetica', b ? 'bold' : 'normal'); doc.setFontSize(fs); return doc.splitTextToSize(safe(s || ''), w); };
+    // columns
+    const cols = [{ k: 'i', t: '#', w: 7 }, { k: 'no', t: 'Part no.', w: 29 }, { k: 'desc', t: 'Description', w: 0 }, { k: 'cat', t: 'Category', w: 31 }, { k: 'qty', t: 'Qty/unit', w: 13, al: 'right' }];
+    if (opt.price) cols.push({ k: 'price', t: 'Price USD', w: 19, al: 'right' });
+    if (opt.stock) cols.push({ k: 'stock', t: 'Stock', w: 24 });
+    cols.find(c => c.k === 'desc').w = CW - cols.reduce((s, c) => s + c.w, 0);
+    let x0 = M; cols.forEach(c => { c.x = x0; x0 += c.w; });
+    const stockTxt = p => { const s = stockOf(p); return { t: s.k === 'ok' || s.k === 'low' ? `${s.t} (${(p.dxb > 0 ? p.dxb : 0) + (p.ksa > 0 ? p.ksa : 0)})` : s.t, c: C[s.k] || C.muted }; };
+    let y = 0;
+    const header = (m, cont) => {
+      const hh = cont ? 13 : 24;
+      doc.setFillColor(...C.blue); doc.rect(0, 0, W, hh, 'F'); doc.setFillColor(...C.red); doc.rect(0, hh, W, 1.3, 'F');
+      const ls = cont ? 9 : 15; if (logo) doc.addImage(logo.src, 'PNG', M, (hh - ls) / 2, ls, ls);
+      const tx = M + ls + 4;
+      if (cont) { txt(`SPARE PARTS LIST - ${m.name} (continued)`, tx, hh / 2 + 1.5, { b: true, fs: 10, c: C.white }); }
+      else {
+        txt('SPARE PARTS LIST', tx, 9.5, { b: true, fs: 9, c: C.sub });
+        txt(m.name, tx, 16.5, { b: true, fs: 16, c: C.white });
+        txt(`Model code ${m.fam}  -  ${m.parts.length} parts`, tx, 21, { fs: 8, c: C.sub });
+        txt('GENERATED', W - M, 9.5, { fs: 6.5, c: C.sub, al: 'right' }); txt(dstr, W - M, 14.5, { b: true, fs: 9, c: C.white, al: 'right' });
+        txt('Genuine Rheem spare parts', W - M, 20, { fs: 7.5, c: C.sub, al: 'right' });
+      }
+      y = hh + 1.3 + 5;
+      doc.setFillColor(...C.head); doc.rect(M, y - 4.2, CW, 6.6, 'F');
+      cols.forEach(c => txt(c.t.toUpperCase(), c.al === 'right' ? c.x + c.w - 1.5 : c.x + 1.5, y, { b: true, fs: 6.6, c: C.blue, al: c.al }));
+      y += 4.2;
+    };
+    list.forEach((m, mi) => {
+      if (mi) doc.addPage();
+      header(m, false);
+      m.parts.forEach(({ p, qty }, i) => {
+        const st = opt.stock ? stockTxt(p) : null;
+        const cells = { i: [String(i + 1)], no: wrap(p.no, cols[1].w - 3, 7.6, true), desc: wrap(p.desc || '-', cols[2].w - 3, 7.6), cat: wrap(p.cat || '', cols[3].w - 3, 6.8),
+          qty: [qty == null ? '-' : String(qty)], price: [p.price == null ? 'On request' : p.price.toFixed(2)], stock: st ? wrap(st.t, 24 - 3, 6.8, true) : [''] };
+        const n = Math.max(...cols.map(c => cells[c.k].length));
+        const rh = n * 3.3 + 2.6;
+        if (y + rh > H - 18) { doc.addPage(); header(m, true); }
+        if (i % 2) { doc.setFillColor(...C.zebra); doc.rect(M, y, CW, rh, 'F'); }
+        cols.forEach(c => {
+          const o = { fs: c.k === 'cat' || c.k === 'stock' ? 6.8 : 7.6, b: c.k === 'no' || c.k === 'stock', al: c.al, c: c.k === 'stock' ? st.c : c.k === 'cat' || c.k === 'i' ? C.muted : c.k === 'no' ? C.blue : C.ink };
+          if (c.k === 'price' && p.price == null) Object.assign(o, { fs: 6.8, c: C.muted });
+          cells[c.k].forEach((ln, j) => txt(ln, c.al === 'right' ? c.x + c.w - 1.5 : c.x + 1.5, y + 3.6 + j * 3.3, o));
+        });
+        doc.setDrawColor(...C.line); doc.setLineWidth(0.2); doc.line(M, y + rh, M + CW, y + rh);
+        y += rh;
+      });
+    });
+    const pages = doc.getNumberOfPages();
+    for (let i = 1; i <= pages; i++) {
+      doc.setPage(i);
+      doc.setDrawColor(...C.red); doc.setLineWidth(0.5); doc.line(M, H - 13, M + 22, H - 13);
+      txt(`Rheem  -  ${HC.COMPANY}  -  ${HC.CONTACT}`, M, H - 9, { fs: 7, c: C.muted });
+      txt(`Page ${i} of ${pages}`, W - M, H - 9, { fs: 7, c: C.muted, al: 'right' });
+      txt((opt.price ? 'Prices in USD, excluding VAT and delivery. ' : '') + (opt.stock ? 'Stock is indicative and changes daily - please confirm availability before ordering. ' : '') + 'Qty/unit = quantity used in one unit.', M, H - 5.5, { fs: 6.2, c: C.muted });
+    }
+    doc.setProperties({ title: list.length === 1 ? `Rheem spare parts list ${list[0].name}` : `Rheem spare parts lists (${list.length} models)`, author: HC.COMPANY, creator: 'Rheem Partner Portal' });
+    return doc;
   }
 
   /* ---------------- cart screen ---------------- */
@@ -4624,7 +4895,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     async mount(c) { cartApp = c; await ensureData(); renderCart(); if (!data && HC.driveOn()) fetchFresh(false); },
     generate() { }, reset() { }, draftInfo() { return ''; }
   });
-  window.__parts = { get items() { return items; }, fetchFresh, get cart() { return cart; } };
+  window.__parts = { get items() { return items; }, get models() { return models; }, fetchFresh, get cart() { return cart; }, findModels, buildPdf };
 })();
 
 </script>
