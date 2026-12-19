@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
-  --red:#D9182B; --red-dk:#B01222;
+  --red:#E4002B; --red-dk:#B5001F;
   --navy:#093266; --navy-2:#0E3F7E;
   --gray:#999B9E; --gray-lt:#EEF0F3; --line:#DDE1E7;
   --ink:#1B1E24; --muted:#5E6570;
@@ -420,42 +420,127 @@ body.is-login .topbar{box-shadow:none}
 .home-foot{display:flex;flex-direction:column;gap:6px;align-items:center}
 .signed{font-size:12.5px}
 
-.p-wrap{padding:12px 0 10px}
-.p-bar{position:sticky;top:76px;z-index:10;background:#F4F6F9;padding:8px 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
+/* ---------- Spare parts & cart v2 – Rheem brand toolkit 2026 (applies to .p-* / .c-* only) ---------- */
+.p-wrap{--rb-red:#E4002B;--rb-blue:#1B365D;--rb-cyan:#00AEEF;--rb-yellow:#FFC62B;--rb-green:#789D4A;--rb-gray:#8A8C8E;--rb-dgray:#515254;--rb-black:#111821;
+  --graph:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/14px 14px;
+  padding:12px 0 10px}
+.cdot{display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--rb-red);margin-left:.06em;vertical-align:baseline}
+.p-hero{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;background:var(--graph),var(--rb-blue);color:#fff;border-radius:14px;padding:18px 18px 16px;overflow:hidden;margin-top:4px}
+.p-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(0,174,239,.55),rgba(95,33,103,.0) 70%);pointer-events:none}
+.p-hero-tx{position:relative;z-index:1;min-width:0}
+.p-kicker{margin:0 0 4px;font:italic 700 11.5px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#9FD8F2}
+.p-hero h2{margin:0;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.2px}
+.p-hero.sm h2{font-size:22px}
+.p-intro{display:block;font-size:.72em;font-weight:700;color:#E6ECF4}
+.p-impact{display:inline-block;font-size:1.25em;text-transform:lowercase;border-bottom:3px solid var(--rb-red);padding-bottom:1px}
+.p-hero-sub{margin:8px 0 0;font-size:13px;line-height:1.4;color:#D3DDEA;max-width:560px}
+.p-cartbtn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 12px}
+.p-cartbtn .n{min-width:20px;height:20px;border-radius:10px;background:#fff;color:var(--rb-blue);font-size:12px;display:inline-grid;place-items:center;padding:0 5px}
+.p-cartbtn.has .n{background:var(--rb-red);color:#fff}
+.p-bar{position:sticky;top:76px;z-index:10;background:#F4F6F9;padding:10px 16px;margin:0 -16px;border-bottom:1px solid var(--line)}
 @media (max-width:520px){.p-bar{top:0}}
-.p-search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #CDD3DC;border-radius:12px;padding:0 12px;color:var(--gray)}
-.p-search:focus-within{border-color:var(--navy);box-shadow:0 0 0 3px rgba(9,50,102,.12)}
+.p-search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #CDD3DC;border-radius:12px;padding:0 12px;color:var(--rb-gray)}
+.p-search:focus-within{border-color:var(--rb-blue);box-shadow:0 0 0 3px rgba(0,174,239,.18)}
 .p-search input{flex:1;border:0;outline:0;padding:13px 0;font-size:16px;background:transparent;min-width:0}
 .p-filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
-.p-filters select{border:1px solid #CDD3DC;border-radius:8px;padding:7px 10px;background:#fff;min-height:34px;max-width:100%}
+.p-filters select{flex:1 1 150px;min-width:0;border:1px solid #CDD3DC;border-radius:8px;padding:7px 10px;background:#fff;min-height:34px;max-width:100%}
+@media (max-width:520px){.p-hero{padding:14px 14px 12px}.p-hero-sub{font-size:12px;margin-top:6px}.p-hero h2{font-size:21px}.p-search input{padding:11px 0}.p-key{display:none}}
+.p-wrap .seg button.on{background:var(--rb-blue);border-color:var(--rb-blue)}
 .p-status{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
 #pStatus{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.p-off{background:#FDF3DC;color:#8A5E00;font-weight:700;border-radius:6px;padding:2px 7px}
-#pCount{font-weight:700;color:var(--navy)}
-.p-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
-.pcard{display:flex;gap:12px;background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:12px;box-shadow:0 1px 2px rgba(9,50,102,.04)}
+.p-off{background:#FFF4D6;color:#7A5700;font-weight:700;border-radius:6px;padding:2px 7px}
+#pCount{font-weight:700;color:var(--rb-blue)}
+.p-key{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+.p-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.pcard{display:flex;gap:12px;background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:12px;box-shadow:0 1px 2px rgba(27,54,93,.05)}
 .p-img{width:76px;height:76px;flex:none;border-radius:10px;overflow:hidden;background:#F2F4F8;border:1px solid var(--line);padding:0;cursor:zoom-in;display:grid;place-items:center;color:#C3C9D2}
 .p-img img{width:100%;height:100%;object-fit:cover;display:block}
-.p-img.noimg{cursor:default}
-.p-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.p-img.noimg{cursor:default;background:linear-gradient(rgba(27,54,93,.06) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(27,54,93,.06) 1px,transparent 1px) 0 0/8px 8px,#F7F8FA}
+@media (max-width:420px){.p-img{width:56px;height:56px}}
+.p-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
 .p-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.p-no{font:700 15px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--navy);background:none;border:0;padding:0;cursor:copy;text-align:left;word-break:break-all}
-.p-price{font-size:17px;font-weight:800;color:var(--ink);white-space:nowrap}
-.p-desc{font-size:14px;line-height:1.35}
-.p-models{font-size:12.5px;color:var(--muted)}
-.p-notes{font-size:12px;color:#8A5E00}
-.p-foot{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}
-.p-cat{font-size:11.5px;font-weight:700;color:var(--navy);background:#EAF0F8;border-radius:6px;padding:3px 7px}
-.p-stock{display:inline-flex;align-items:baseline;gap:5px;border-radius:7px;padding:3px 8px;font-size:12.5px;border:1px solid var(--line);background:#fff}
-.p-stock small{color:var(--muted);font-size:11px}
-.p-stock.k-ok{background:#E3F4E8;border-color:#BFE3CB}.p-stock.k-ok b{color:var(--ok)}
-.p-stock.k-att{background:#FDF3DC;border-color:#F1D9A0}.p-stock.k-att b{color:#8A5E00}
-.p-stock.k-bad{background:#FDE4E7;border-color:#F3B9C0}.p-stock.k-bad b{color:var(--red-dk)}
-.p-empty{text-align:center;color:var(--muted);padding:40px 10px;background:#fff;border-radius:12px;border:1px dashed var(--line)}
+.p-ids{display:flex;flex-direction:column;gap:1px;min-width:0}
+.p-no{font:700 15px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--rb-blue);background:none;border:0;padding:0;cursor:copy;text-align:left;word-break:break-all}
+.p-alt{font-size:11.5px;color:var(--muted);word-break:break-all}
+.p-price{font-size:17px;font-weight:800;color:var(--rb-black);white-space:nowrap}
+.p-price.na{font-size:12.5px;font-weight:700;color:var(--rb-dgray)}
+.p-desc{font-size:14.5px;line-height:1.35;font-weight:600}
+.p-tags{display:flex;gap:6px;flex-wrap:wrap}
+.p-tags:empty{display:none}
+.p-cat{font-size:11.5px;font-weight:700;color:var(--rb-blue);background:#EAF0F8;border-radius:6px;padding:3px 7px}
+.p-rec{font-size:11.5px;font-weight:700;color:#5F2167;background:#F3EAF5;border-radius:6px;padding:3px 7px}
+.p-models{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px;color:var(--muted)}
+.p-lbl{margin-right:2px}
+.p-chip{font:600 11.5px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--rb-dgray);background:#F2F4F7;border:1px solid #E3E7EE;border-radius:5px;padding:2px 6px}
+.p-chip.fam{font-family:var(--font);font-weight:800;color:#fff;background:var(--rb-blue);border-color:var(--rb-blue);cursor:pointer}
+.p-chip.fam:hover{background:#00AEEF;border-color:#00AEEF}
+.p-morem{font-size:12px}
+.p-notes{font-size:12px;color:#7A5700}
+.p-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:4px}
+.p-stockrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+/* accent flags (toolkit): solid colour, angled end, callout-length text */
+.p-flag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;padding:4px 14px 4px 8px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);color:#fff;background:var(--rb-gray);white-space:nowrap}
+.p-flag.sm{font-size:10.5px;padding:3px 12px 3px 7px}
+.p-flag.f-ok{background:var(--rb-green)}
+.p-flag.f-low{background:var(--rb-yellow);color:var(--rb-black)}
+.p-flag.f-order{background:var(--rb-cyan)}
+.p-flag.f-out{background:var(--rb-dgray)}
+.p-flag.f-ask{background:#fff;color:var(--rb-dgray);box-shadow:inset 0 0 0 1.5px #C7CBD1;clip-path:none;border-radius:4px;padding:3px 8px}
+.p-loc{display:inline-flex;align-items:baseline;gap:4px;font-size:12px}
+.p-loc small{color:var(--muted);font-size:11px}
+.p-loc b{color:var(--rb-black)}
+.p-ctl{margin-left:auto}
+.p-add{display:inline-flex;align-items:center;gap:6px;background:var(--rb-red);color:#fff;border:0;border-radius:9px;padding:8px 12px;font-weight:700;font-size:13.5px;cursor:pointer;min-height:38px}
+.p-add:hover{background:#B5001F}
+.p-add svg{width:18px;height:18px}
+.p-qty{display:inline-flex;align-items:center;border:1.5px solid var(--rb-blue);border-radius:9px;overflow:hidden;background:#fff;min-height:38px}
+.p-qty button{width:36px;height:36px;border:0;background:#F0F4F9;color:var(--rb-blue);font-size:20px;font-weight:700;cursor:pointer}
+.p-qty input{width:50px;border:0;text-align:center;font-weight:800;font-size:15px;color:var(--rb-blue);-moz-appearance:textfield;outline:0}
+.p-qty input::-webkit-inner-spin-button,.p-qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.p-empty{text-align:center;color:var(--muted);padding:36px 12px;background:#fff;border-radius:12px;border:1px dashed var(--line);line-height:1.5}
+.p-empty .c-btn{margin-top:14px}
 .p-more{margin-top:4px}
 .p-legal{font-size:11.5px;color:var(--gray);text-align:center;margin:16px 0 0}
-.p-zoom{position:fixed;inset:0;background:rgba(9,20,40,.85);z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;color:#fff;text-align:center}
+.p-zoom{position:fixed;inset:0;background:rgba(17,24,33,.85);z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;color:#fff;text-align:center}
 .p-zoom img{max-width:100%;max-height:75vh;border-radius:10px;background:#fff}
+.p-fab{position:fixed;right:16px;bottom:18px;z-index:30;display:none;align-items:center;gap:6px;background:var(--rb-red);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 16px;box-shadow:0 6px 18px rgba(228,0,43,.35)}
+.p-fab.has{display:inline-flex}
+.p-fab .n{min-width:22px;height:22px;border-radius:11px;background:#fff;color:var(--rb-red);font-size:12.5px;display:inline-grid;place-items:center;padding:0 6px}
+[dir=rtl] .p-fab{right:auto;left:16px}
+[dir=rtl] .p-flag{clip-path:polygon(0 0,100% 0,100% 100%,8px 100%);padding:4px 8px 4px 14px}
+[dir=rtl] .p-ctl{margin-left:0;margin-right:auto}
+/* cart */
+.c-lines{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.c-line{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:12px}
+.c-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.c-desc{font-size:13.5px;font-weight:600}
+.c-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.c-price{font-weight:800;font-size:15px;color:var(--rb-black)}
+.c-rm{border:0;background:none;color:var(--rb-gray);cursor:pointer;padding:2px}
+.c-rm:hover{color:var(--rb-red)}
+.c-total{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-top:10px;background:var(--rb-blue);color:#fff;border-radius:12px;padding:12px 14px;border-bottom:4px solid var(--rb-red)}
+.c-total b{font-size:20px}
+.c-total small{flex-basis:100%;color:#C9D4E6}
+.c-row{display:flex;justify-content:space-between;margin:8px 2px 0}
+.c-form{background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:14px;margin-top:14px}
+.c-form h3{margin:0 0 10px;font-size:16px;color:var(--rb-blue)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.c-grid{grid-template-columns:1fr}}
+.c-field{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);font-weight:600}
+.c-field em{color:var(--rb-red);font-style:normal}
+.c-form > .c-field{margin-top:10px}
+.c-field input,.c-field select,.c-field textarea{border:1px solid #CDD3DC;border-radius:9px;padding:10px;font-size:15px;background:#fff;color:var(--ink);font-weight:400}
+.c-field input:focus,.c-field select:focus,.c-field textarea:focus{outline:0;border-color:var(--rb-blue);box-shadow:0 0 0 3px rgba(0,174,239,.18)}
+.c-field.bad input{border-color:var(--rb-red);box-shadow:0 0 0 3px rgba(228,0,43,.12)}
+.c-msg{min-height:18px;margin:10px 0 0;font-size:13px;color:var(--muted)}
+.c-msg.err{color:#B5001F;font-weight:700}
+.c-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.c-btn{justify-content:center}
+.c-actions .primary{flex:1 1 220px}
+.c-done{text-align:center;background:#fff;border:1px solid #E3E7EE;border-radius:14px;padding:30px 18px;margin-top:8px}
+.c-done-ic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#EEF4E6;color:var(--rb-green)}
+.c-done h2{margin:12px 0 6px;font-size:24px;color:var(--rb-blue)}
+.c-muted{color:var(--muted);font-size:13.5px;max-width:460px;margin:8px auto 18px}
 /* ---------- v8: country / city ---------- */
 .locfield{display:contents}
 .field[hidden]{display:none!important}
@@ -1438,7 +1523,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       el('section', { class: 'tgroup' }, el('h3', {}, 'Spare parts'), el('div', { class: 'tiles' },
         el('a', { class: 'tile tile-parts', href: '#/parts' },
           el('span', { class: 'tile-ic red', html: '<svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M21 16.5V7.5a1 1 0 0 0-.5-.87l-8-4.6a1 1 0 0 0-1 0l-8 4.6a1 1 0 0 0-.5.87v9a1 1 0 0 0 .5.87l8 4.6a1 1 0 0 0 1 0l8-4.6a1 1 0 0 0 .5-.87zM12 4.15L18.04 7.6 12 11.05 5.96 7.6 12 4.15zM5 9.33l6 3.45v6.9l-6-3.45v-6.9zm8 10.35v-6.9l6-3.45v6.9l-6 3.45z"/></svg>' }),
-          el('span', { class: 'tile-tx' }, el('b', {}, 'Spare Parts Catalogue'), el('span', { class: 'tile-meta' }, el('small', { id: 'partsMeta' }, 'Prices (USD) & stock – Dubai and Saudi Arabia'))),
+          el('span', { class: 'tile-tx' }, el('b', {}, 'Spare Parts Catalogue'), el('span', { class: 'tile-meta' }, el('small', { id: 'partsMeta' }, 'Search by part or model no. · stock · parts cart'))),
           el('span', { class: 'tile-go', html: '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M9 6l6 6-6 6-1.4-1.4L12.2 12 7.6 7.4z"/></svg>' })))),
       HOME_GROUPS.map(([h, ids]) => el('section', { class: 'tgroup' }, el('h3', {}, h), el('div', { class: 'tiles' }, ids.map(id => tile(HOME_CARDS.find(c => c.id === id)))))),
       el('footer', { class: 'home-foot' }, el('span', {}, 'Reports are saved on this phone', drive ? ' and uploaded to Google Drive automatically.' : '.'),
@@ -1647,6 +1732,20 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     'Setting stage 1 (°C)': 'الضبط – المرحلة 1 (°م)', 'Setting stage 2 (°C)': 'الضبط – المرحلة 2 (°م)', 'Differential stage 1 (°C)': 'الفرق – المرحلة 1 (°م)', 'Differential stage 2 (°C)': 'الفرق – المرحلة 2 (°م)', 'Tick for approval': 'ضع علامة للاعتماد',
     'Thermostat cycle off': 'فصل الثرموستات', 'Thermostat cycle on': 'تشغيل الثرموستات', 'Flow switch on': 'مفتاح التدفق يعمل', 'Flow switch off': 'مفتاح التدفق مفصول', 'Electrical connections, suction & discharge valves re-tightened': 'إعادة شد التوصيلات الكهربائية وصمامات السحب والطرد',
     // ---- parts ----
+    'Search by part or model no. · stock · parts cart': 'ابحث برقم القطعة أو الموديل · المخزون · سلة القطع', 'Search · stock · parts cart': 'بحث · المخزون · سلة القطع',
+    'Part no., description, model no. or model code…': 'رقم القطعة أو الوصف أو رقم الموديل أو رمز الموديل…', 'All model codes': 'جميع رموز الموديلات', 'All': 'الكل', 'In stock': 'متوفر', 'On order': 'قيد الطلب', 'In my cart': 'في سلتي', 'Clear filters': 'مسح الفلاتر',
+    'Low stock': 'مخزون منخفض', 'Ask for availability': 'استفسر عن التوفر', 'More on order': 'المزيد قيد الطلب', 'Price on request': 'السعر عند الطلب', 'Recommended spare': 'قطعة غيار موصى بها', 'Also:': 'أيضاً:',
+    'Show fewer': 'عرض أقل', 'Show all parts for this model code': 'عرض كل القطع لرمز الموديل هذا', 'Add to cart': 'أضف إلى السلة', 'Cart': 'السلة', 'Quantity': 'الكمية', 'Less': 'أقل', 'More': 'أكثر', 'Remove': 'حذف',
+    'Genuine Rheem spare parts': 'قطع غيار Rheem الأصلية', 'The right part,': 'القطعة المناسبة،', 'ready': 'جاهزة',
+    'Search by part number, description, model number or model code. Add parts to your cart and send the request to Rheem.': 'ابحث برقم القطعة أو الوصف أو رقم الموديل أو رمز الموديل. أضف القطع إلى سلتك وأرسل الطلب إلى Rheem.',
+    'Try the model number from the unit’s data plate, a part number, or fewer words.': 'جرّب رقم الموديل من لوحة بيانات الوحدة أو رقم القطعة أو كلمات أقل.',
+    'Parts Cart': 'سلة القطع', 'Send a parts request to Rheem': 'أرسل طلب قطع إلى Rheem', 'Parts request': 'طلب قطع', 'Your cart': 'سلتك', 'Your cart is empty.': 'سلتك فارغة.', 'Browse spare parts': 'تصفح قطع الغيار',
+    'Add more parts': 'أضف قطعاً أخرى', 'Empty cart': 'تفريغ السلة', 'Remove all parts from the cart?': 'حذف كل القطع من السلة؟', 'Your details': 'بياناتك', 'Name': 'الاسم', 'Email': 'البريد الإلكتروني', 'Phone': 'الهاتف',
+    'Project / job reference': 'مرجع المشروع / العمل', 'Deliver / collect from': 'التسليم / الاستلام من', 'Select…': 'اختر…', 'Dubai warehouse – collect': 'مستودع دبي – استلام', 'Deliver in UAE': 'التوصيل داخل الإمارات', 'Other GCC country': 'دولة خليجية أخرى', 'Other': 'أخرى',
+    'Notes for Rheem': 'ملاحظات إلى Rheem', 'Send request to Rheem': 'أرسل الطلب إلى Rheem', 'Send by email app instead': 'أرسل عبر تطبيق البريد بدلاً من ذلك', 'Sending…': 'جارٍ الإرسال…',
+    'This is a request, not a confirmed order. Rheem will confirm availability, price and delivery by email.': 'هذا طلب وليس أمر شراء مؤكداً. ستؤكد Rheem التوفر والسعر والتسليم عبر البريد الإلكتروني.',
+    'Please enter your name and a valid email address.': 'يرجى إدخال اسمك وبريد إلكتروني صحيح.', 'Could not send the request.': 'تعذّر إرسال الطلب.', 'No connection. Try again, or use “Send by email app instead”.': 'لا يوجد اتصال. حاول مجدداً أو استخدم «أرسل عبر تطبيق البريد بدلاً من ذلك».',
+    'Request sent': 'تم إرسال الطلب', 'Reference': 'المرجع', 'Back to spare parts': 'العودة إلى قطع الغيار', 'Category': 'الفئة', 'Model code': 'رمز الموديل',
     'Search part no., description or model…': 'ابحث برقم القطعة أو الوصف أو الموديل…', 'All categories': 'جميع الفئات', 'All stock': 'كل المخزون', 'In stock Dubai': 'متوفر في دبي', 'In stock KSA': 'متوفر في السعودية', 'Refresh': 'تحديث', 'Updating…': 'جارٍ التحديث…', 'Offline copy': 'نسخة غير متصلة',
     'Loading catalogue…': 'جارٍ تحميل الدليل…', 'Loading…': 'جارٍ التحميل…', 'Catalogue not loaded yet.': 'لم يتم تحميل الدليل بعد.', 'No parts match your search.': 'لا توجد قطع مطابقة لبحثك.', 'Out of stock': 'غير متوفر', 'Fits:': 'يناسب:', 'Copy part number': 'نسخ رقم القطعة', 'Dubai': 'دبي', 'Saudi Arabia': 'السعودية',
     'No saved copy yet – connect to the internet to load the catalogue.': 'لا توجد نسخة محفوظة بعد – اتصل بالإنترنت لتحميل الدليل.', 'No connection – showing the saved copy': 'لا يوجد اتصال – يتم عرض النسخة المحفوظة', 'Could not load parts': 'تعذّر تحميل القطع',
@@ -1758,6 +1857,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   };
   // pattern rules for text containing numbers / names
   const R = [
+    [/^Added (.+) to cart$/, m => `تمت إضافة ${m[1]} إلى السلة`], [/^(\d+) items? in cart$/, m => `${m[1]} في السلة`], [/^\+(\d+) more models$/, m => `+${m[1]} موديلات أخرى`],
+    [/^(\d+) lines? · (\d+) items?$/, m => `${m[1]} بند · ${m[2]} قطعة`], [/^\+ (\d+) items? price on request$/, m => `+ ${m[1]} بسعر عند الطلب`],
+    [/^Rheem has received your parts request\. A copy was sent to (.+)\. We will confirm availability, price and delivery\.$/, m => `استلمت Rheem طلب القطع. أُرسلت نسخة إلى ${m[1]}. سنؤكد التوفر والسعر والتسليم.`],
     [/^(\d+) units?$|^(\d+) unit\(s\)$/, m => `${m[1] || m[2]} وحدة`], [/^(\d+) systems?$|^(\d+) system\(s\)$/, m => `${m[1] || m[2]} نظام`], [/^(\d+) IDUs?$/, m => `${m[1]} وحدة داخلية`],
     [/^(\d+) fail$/, m => `${m[1]} غير مطابق`], [/^(\d+) not checked$/, m => `${m[1]} لم يُفحص`], [/^(\d+) attention$/, m => `${m[1]} يحتاج انتباه`], [/^(\d+) faulty$/, m => `${m[1]} معطل`],
     [/^(\d+) AC$/, m => `${m[1]} تكييف`], [/^(\d+) WH$/, m => `${m[1]} سخان`], [/^(\d+) sys$/, m => `${m[1]} نظام`], [/^(\d+) comp$/, m => `${m[1]} ضاغط`],
@@ -4182,11 +4284,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
 </script>
 <script>
-/* Spare Parts Catalogue – read-only distributor view: search, USD price, exact stock Dubai / Saudi Arabia, photos, offline cache */
+/* Spare Parts Catalogue v2 – search by part no. / description / model no. / model code, stock labels, parts cart emailed to Rheem.
+   Brand: Rheem brand toolkit 2026 (Rheem Red #E4002B, Dark Blue #1B365D, Cyan #00AEEF, graph-paper texture, confidence dot, accent flags).
+   Only this module and its .p-* styles were changed – report screens and PDFs are untouched. */
 (function () {
   'use strict';
   const { $, $$, el } = HC;
   const PAGE = 40;
+  const LS_CART = 'rheem-parts-cart', LS_CUST = 'rheem-parts-customer';
   /* tiny IndexedDB key/value store (room for thousands of parts, unlike localStorage) */
   const idb = {
     db: null,
@@ -4194,18 +4299,36 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     async get(k) { try { const db = await this.open(); return await new Promise((res) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); } catch (_) { return null; } },
     async set(k, v) { try { const db = await this.open(); await new Promise((res) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = res; }); } catch (_) { } }
   };
+  const ls = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (_) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) { } } };
   const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  const money = v => v == null || isNaN(v) ? null : usd.format(v);
   const fmtUpdated = iso => { if (!iso) return ''; const d = new Date(iso); return `${HC.fmtDate(`${d.getFullYear()}-${HC.pad(d.getMonth() + 1)}-${HC.pad(d.getDate())}`)}, ${HC.pad(d.getHours())}:${HC.pad(d.getMinutes())}`; };
   const photoUrl = u => { if (!u) return ''; const m = String(u).match(/(?:\/d\/|id=)([A-Za-z0-9_-]{20,})/); return /drive\.google\.com/.test(u) && m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w600` : u; };
-  const stockK = q => q == null ? 'none' : q <= 0 ? 'bad' : q <= 5 ? 'att' : 'ok';
+  const split = s => String(s || '').split(/\s*,\s*/).filter(Boolean);
+  const ICON = {
+    search: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>',
+    cart: '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6-1.4 2.4A2 2 0 0 0 7 17h12v-2H7.4a.25.25 0 0 1-.2-.4L8.1 13h7.5a2 2 0 0 0 1.7-1l3.6-6.5A1 1 0 0 0 20 4H5.2l-.9-2H1zm16 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>',
+    box: '<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M21 16.5V7.5a1 1 0 0 0-.5-.87l-8-4.6a1 1 0 0 0-1 0l-8 4.6a1 1 0 0 0-.5.87v9a1 1 0 0 0 .5.87l8 4.6a1 1 0 0 0 1 0l8-4.6a1 1 0 0 0 .5-.87z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>'
+  };
 
-  let data = null, items = [], app = null, state = { q: '', cat: '', stock: '', shown: PAGE }, loading = false, offline = false;
+  /* ---------------- data ---------------- */
+  let data = null, items = [], byNo = {}, app = null, loading = false, offline = false;
+  const state = { q: '', cat: '', fam: '', stock: '', shown: PAGE };
 
   function index(d) {
     data = d;
     const F = d.fields || ['no', 'desc', 'cat', 'models', 'price', 'dxb', 'ksa', 'photo', 'notes'];
-    items = (d.parts || []).map(r => { const o = {}; F.forEach((f, i) => { o[f] = r[i]; }); o.hay = [o.no, o.desc, o.cat, o.models, o.notes].join(' ').toLowerCase(); o.nol = String(o.no).toLowerCase(); return o; });
-    items.sort((a, b) => a.nol < b.nol ? -1 : a.nol > b.nol ? 1 : 0);
+    byNo = {};
+    items = (d.parts || []).map(r => {
+      const o = {}; F.forEach((f, i) => { o[f] = r[i]; });
+      o.no = String(o.no); o.modelList = split(o.models); o.famList = split(o.fam);
+      o.hay = [o.no, o.desc, o.cat, o.models, o.fam, o.alt, o.notes].join(' ').toLowerCase();
+      o.nol = o.no.toLowerCase(); o.altl = String(o.alt || '').toLowerCase();
+      byNo[o.no] = o; return o;
+    });
+    items.sort((a, b) => (stockRank(a) - stockRank(b)) || (!a.desc - !b.desc) || (a.nol < b.nol ? -1 : a.nol > b.nol ? 1 : 0));
   }
   async function loadCache() { const d = await idb.get('parts'); if (d && d.parts) index(d); return !!d; }
   async function fetchFresh(manual) {
@@ -4215,15 +4338,73 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       if (r && r.ok) { index(r); offline = false; await idb.set('parts', { updated: r.updated, currency: r.currency, fields: r.fields, parts: r.parts }); if (manual) HC.toast(`Catalogue updated – ${items.length.toLocaleString()} parts`); }
       else { HC.toast((r && r.error) || 'Could not load parts'); if (r && /access code/i.test(r.error || '')) { HC.setSession(null); location.hash = '#/'; } }
     } catch (_) { offline = true; if (manual) HC.toast('No connection – showing the saved copy'); }
-    loading = false; render();
+    loading = false; render(); renderCart();
   }
 
+  /* ---------------- stock labels ---------------- */
+  // k: ok (in stock) · low (1–5) · order (on order) · out (0, nothing ordered) · ask (no stock data)
+  function stockOf(p) {
+    const d = p.dxb, k = p.ksa, oo = p.onorder > 0;
+    const have = (d > 0) || (k > 0);
+    if (have) {
+      const tot = (d > 0 ? d : 0) + (k > 0 ? k : 0);
+      return { k: tot <= 5 ? 'low' : 'ok', t: tot <= 5 ? 'Low stock' : 'In stock', more: oo ? 'More on order' : '' };
+    }
+    if (oo) return { k: 'order', t: 'On order' };
+    if (d === 0 || k === 0) return { k: 'out', t: 'Out of stock' };
+    return { k: 'ask', t: 'Ask for availability' };
+  }
+  const stockRank = p => ({ ok: 0, low: 1, order: 2, out: 3, ask: 4 })[stockOf(p).k];
+  function stockFlags(p) {
+    const s = stockOf(p);
+    const where = [];
+    if (p.dxb > 0) where.push(el('span', { class: 'p-loc' }, el('small', {}, 'Dubai'), el('b', {}, Number(p.dxb).toLocaleString())));
+    if (p.ksa > 0) where.push(el('span', { class: 'p-loc' }, el('small', {}, 'Saudi Arabia'), el('b', {}, Number(p.ksa).toLocaleString())));
+    return el('div', { class: 'p-stockrow' }, el('span', { class: 'p-flag f-' + s.k }, s.t), where, s.more ? el('span', { class: 'p-flag f-order sm' }, s.more) : null);
+  }
+
+  /* ---------------- cart ---------------- */
+  let cart = ls.get(LS_CART, []);   // [{no, qty, desc, price}] – desc/price kept so the cart still shows offline
+  const saveCart = () => { ls.set(LS_CART, cart); updateCartBadges(); };
+  const cartQty = no => { const l = cart.find(c => c.no === no); return l ? l.qty : 0; };
+  const cartCount = () => cart.reduce((s, c) => s + c.qty, 0);
+  function setQty(p, qty) {
+    qty = Math.max(0, Math.min(99999, Math.floor(qty) || 0));
+    const i = cart.findIndex(c => c.no === p.no);
+    if (!qty) { if (i >= 0) cart.splice(i, 1); }
+    else if (i >= 0) cart[i].qty = qty;
+    else { cart.push({ no: p.no, qty, desc: p.desc || '', price: p.price == null ? null : p.price }); HC.toast(`Added ${p.no} to cart`); }
+    saveCart();
+  }
+  function updateCartBadges() {
+    const n = cartCount();
+    $$('.p-cartbtn').forEach(b => { b.classList.toggle('has', n > 0); const s = b.querySelector('.n'); if (s) s.textContent = n > 99 ? '99+' : n; });
+    const m = $('#partsCartMeta'); if (m) m.textContent = n ? `${n} item${n === 1 ? '' : 's'} in cart` : '';
+  }
+  function qtyCtl(p, onchange) {
+    const q = cartQty(p.no);
+    if (!q) return el('button', { type: 'button', class: 'p-add', onclick: () => { setQty(p, 1); onchange(); } }, el('span', { html: ICON.cart }), 'Add to cart');
+    const inp = el('input', { type: 'number', inputmode: 'numeric', min: '0', value: String(q), 'aria-label': 'Quantity', onchange: e => { setQty(p, +e.target.value); onchange(); } });
+    return el('div', { class: 'p-qty' },
+      el('button', { type: 'button', 'aria-label': 'Less', onclick: () => { setQty(p, q - 1); onchange(); } }, '−'), inp,
+      el('button', { type: 'button', 'aria-label': 'More', onclick: () => { setQty(p, q + 1); onchange(); } }, '+'));
+  }
+
+  /* ---------------- search ---------------- */
   function filtered() {
     const toks = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-    let list = items.filter(p => (!state.cat || p.cat === state.cat) && (!state.stock || (state.stock === 'dxb' ? p.dxb > 0 : p.ksa > 0)) && toks.every(t => p.hay.includes(t)));
-    if (toks.length) { const t0 = toks[0]; list = list.slice().sort((a, b) => (b.nol.startsWith(t0) - a.nol.startsWith(t0))); }
+    let list = items.filter(p => (!state.cat || p.cat === state.cat) && (!state.fam || p.famList.includes(state.fam)) &&
+      (!state.stock || (state.stock === 'in' ? p.dxb > 0 || p.ksa > 0 : state.stock === 'order' ? p.onorder > 0 : state.stock === 'cart' ? cartQty(p.no) > 0 : true)) &&
+      toks.every(t => p.hay.includes(t)));
+    if (toks.length) {
+      const q = state.q.trim().toLowerCase(), t0 = toks[0];
+      const score = p => (p.nol === q || p.altl.split(/\s*,\s*/).includes(q) ? 4 : 0) + (p.nol.startsWith(t0) ? 2 : 0) + (p.modelList.some(m => m.toLowerCase().startsWith(t0)) ? 1 : 0);
+      list = list.map(p => [score(p), p]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    }
     return list;
   }
+
+  /* ---------------- catalogue screen ---------------- */
   function setStatus() {
     const s = $('#pStatus'); if (!s) return; s.innerHTML = '';
     if (!data && loading) { s.textContent = 'Loading catalogue…'; return; }
@@ -4232,70 +4413,218 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       offline ? el('span', { class: 'p-off' }, 'Offline copy') : null,
       el('button', { type: 'button', class: 'linkbtn', disabled: loading, onclick: () => fetchFresh(true) }, loading ? 'Updating…' : 'Refresh')].filter(Boolean));
   }
+  function modelsBlock(p) {
+    if (!p.modelList.length && !p.famList.length) return null;
+    const SHOW = 4, wrap = el('div', { class: 'p-models' });
+    const draw = all => {
+      wrap.innerHTML = '';
+      wrap.append(el('span', { class: 'p-lbl' }, 'Fits:'));
+      if (p.famList.length) wrap.append(...p.famList.map(f => el('button', { type: 'button', class: 'p-chip fam notr', title: 'Show all parts for this model code', onclick: () => { state.fam = f; state.shown = PAGE; syncControls(); render(); window.scrollTo(0, 0); } }, f)));
+      const ms = all ? p.modelList : p.modelList.slice(0, SHOW);
+      wrap.append(...ms.map(m => el('span', { class: 'p-chip notr' }, m)));
+      if (p.modelList.length > SHOW) wrap.append(el('button', { type: 'button', class: 'linkbtn p-morem', onclick: () => draw(!all) }, all ? 'Show fewer' : `+${p.modelList.length - SHOW} more models`));
+    };
+    draw(false); return wrap;
+  }
   function card(p) {
     const ph = photoUrl(p.photo);
-    const stock = (lbl, q) => el('span', { class: 'p-stock k-' + stockK(q) }, el('small', {}, lbl), el('b', {}, q == null ? '-' : q <= 0 ? 'Out of stock' : Number(q).toLocaleString()));
+    const ctlWrap = el('div', { class: 'p-ctl' });
+    const drawCtl = () => { ctlWrap.innerHTML = ''; ctlWrap.append(qtyCtl(p, drawCtl)); };
+    drawCtl();
     return el('article', { class: 'pcard' },
-      ph ? el('button', { type: 'button', class: 'p-img', onclick: () => zoom(ph, p) }, el('img', { src: ph, alt: p.no, loading: 'lazy', onerror: e => { e.target.parentNode.classList.add('noimg'); e.target.remove(); } })) : el('span', { class: 'p-img noimg', html: '<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M21 16.5V7.5a1 1 0 0 0-.5-.87l-8-4.6a1 1 0 0 0-1 0l-8 4.6a1 1 0 0 0-.5.87v9a1 1 0 0 0 .5.87l8 4.6a1 1 0 0 0 1 0l8-4.6a1 1 0 0 0 .5-.87z"/></svg>' }),
+      ph ? el('button', { type: 'button', class: 'p-img', onclick: () => zoom(ph, p) }, el('img', { src: ph, alt: p.no, loading: 'lazy', onerror: e => { e.target.parentNode.classList.add('noimg'); e.target.remove(); } })) : el('span', { class: 'p-img noimg', html: ICON.box }),
       el('div', { class: 'p-body' },
         el('div', { class: 'p-top' },
-          el('button', { type: 'button', class: 'p-no', title: 'Copy part number', onclick: () => { try { navigator.clipboard.writeText(p.no); HC.toast('Copied ' + p.no); } catch (_) { } } }, p.no),
-          el('span', { class: 'p-price' }, p.price == null || isNaN(p.price) ? '-' : usd.format(p.price))),
-        el('div', { class: 'p-desc notr' }, p.desc),
-        p.models ? el('div', { class: 'p-models' }, 'Fits:', ' ', el('span', { class: 'notr' }, p.models)) : null,
-        el('div', { class: 'p-foot' },
-          p.cat ? el('span', { class: 'p-cat notr' }, p.cat) : null,
-          stock('Dubai', p.dxb), stock('Saudi Arabia', p.ksa)),
-        p.notes ? el('div', { class: 'p-notes notr' }, p.notes) : null));
+          el('div', { class: 'p-ids' },
+            el('button', { type: 'button', class: 'p-no notr', title: 'Copy part number', onclick: () => { try { navigator.clipboard.writeText(p.no); HC.toast('Copied ' + p.no); } catch (_) { } } }, p.no),
+            p.alt ? el('span', { class: 'p-alt' }, 'Also: ', el('span', { class: 'notr' }, p.alt)) : null),
+          el('span', { class: 'p-price' + (p.price == null ? ' na' : '') }, money(p.price) || 'Price on request')),
+        el('div', { class: 'p-desc notr' }, p.desc || '—'),
+        el('div', { class: 'p-tags' }, p.cat ? el('span', { class: 'p-cat' }, p.cat) : null, p.rec ? el('span', { class: 'p-rec' }, 'Recommended spare') : null),
+        modelsBlock(p),
+        p.notes ? el('div', { class: 'p-notes notr' }, p.notes) : null,
+        el('div', { class: 'p-foot' }, stockFlags(p), ctlWrap)));
   }
   function zoom(src, p) {
     const ov = el('div', { class: 'p-zoom', onclick: () => ov.remove() }, el('img', { src, alt: p.no }), el('span', {}, `${p.no} – ${p.desc}`));
     document.body.append(ov);
   }
-  function render() {
+  function syncControls() {
     if (!app) return;
-    setStatus();
-    const sel = $('#pCat');
-    if (sel && data) {
-      const cats = [...new Set(items.map(p => p.cat).filter(Boolean))].sort();
-      if (sel.options.length !== cats.length + 1) { sel.innerHTML = ''; sel.append(el('option', { value: '' }, 'All categories'), ...cats.map(c => el('option', { value: c }, c))); sel.value = state.cat; }
+    const fill = (sel, vals, first, cur) => { if (!sel) return; const key = vals.join('|'); if (sel.dataset.k !== key) { sel.innerHTML = ''; sel.append(el('option', { value: '' }, first), ...vals.map(v => el('option', { value: v }, v))); sel.dataset.k = key; } sel.value = cur; };
+    if (data) {
+      fill($('#pCat'), [...new Set(items.map(p => p.cat).filter(Boolean))].sort(), 'All categories', state.cat);
+      fill($('#pFam'), [...new Set(items.flatMap(p => p.famList))].sort(), 'All model codes', state.fam);
     }
     $$('[data-stock]', app).forEach(b => b.classList.toggle('on', b.dataset.stock === state.stock));
+    const q = $('#pQ'); if (q && q.value !== state.q) q.value = state.q;
+    const clr = $('#pClear'); if (clr) clr.hidden = !(state.q || state.cat || state.fam || state.stock);
+  }
+  function render() {
+    if (!app || !$('#pList')) return;
+    setStatus(); syncControls(); updateCartBadges();
     const list = $('#pList'); list.innerHTML = '';
     if (!data) { list.append(el('div', { class: 'p-empty' }, loading ? 'Loading…' : 'Catalogue not loaded yet.')); return; }
     const res = filtered();
-    $('#pCount').textContent = state.q || state.cat || state.stock ? `${res.length.toLocaleString()} match${res.length === 1 ? '' : 'es'}` : '';
-    if (!res.length) { list.append(el('div', { class: 'p-empty' }, 'No parts match your search.')); return; }
+    $('#pCount').textContent = state.q || state.cat || state.fam || state.stock ? `${res.length.toLocaleString()} match${res.length === 1 ? '' : 'es'}` : '';
+    if (!res.length) { list.append(el('div', { class: 'p-empty' }, 'No parts match your search.', el('br'), el('small', {}, 'Try the model number from the unit’s data plate, a part number, or fewer words.'))); return; }
     res.slice(0, state.shown).forEach(p => list.append(card(p)));
     if (res.length > state.shown) list.append(el('button', { type: 'button', class: 'add-btn p-more', onclick: () => { state.shown += PAGE; render(); } }, `Show more (${(res.length - state.shown).toLocaleString()} more)`));
   }
+  const cartBtn = () => el('a', { class: 'p-cartbtn', href: '#/cart', 'aria-label': 'Cart' }, el('span', { html: ICON.cart }), el('span', { class: 'lbl' }, 'Cart'), el('span', { class: 'n notr' }, '0'));
   function build(c) {
     app = c; app.innerHTML = '';
     let t = null;
-    const q = el('input', { type: 'search', id: 'pQ', placeholder: 'Search part no., description or model…', value: state.q, autocomplete: 'off', oninput: e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; render(); }, 150); } });
+    const q = el('input', { type: 'search', id: 'pQ', placeholder: 'Part no., description, model no. or model code…', value: state.q, autocomplete: 'off', enterkeyhint: 'search', oninput: e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; render(); }, 150); } });
     app.append(el('div', { class: 'p-wrap' },
+      el('section', { class: 'p-hero' },
+        el('div', { class: 'p-hero-tx' },
+          el('p', { class: 'p-kicker' }, 'Genuine Rheem spare parts'),
+          el('h2', {}, el('span', { class: 'p-intro' }, 'The right part,'), el('span', { class: 'p-impact' }, 'ready', el('i', { class: 'cdot' }))),
+          el('p', { class: 'p-hero-sub' }, 'Search by part number, description, model number or model code. Add parts to your cart and send the request to Rheem.')),
+        cartBtn()),
       el('div', { class: 'p-bar' },
-        el('div', { class: 'p-search' }, el('span', { html: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>' }), q),
+        el('div', { class: 'p-search' }, el('span', { html: ICON.search }), q),
         el('div', { class: 'p-filters' },
-          el('select', { id: 'pCat', onchange: e => { state.cat = e.target.value; state.shown = PAGE; render(); } }, el('option', { value: '' }, 'All categories')),
-          el('div', { class: 'seg small' }, [['', 'All stock'], ['dxb', 'In stock Dubai'], ['ksa', 'In stock KSA']].map(([v, l]) => el('button', { type: 'button', 'data-stock': v, onclick: () => { state.stock = v; state.shown = PAGE; render(); } }, l)))),
+          el('select', { id: 'pCat', 'aria-label': 'Category', onchange: e => { state.cat = e.target.value; state.shown = PAGE; render(); } }, el('option', { value: '' }, 'All categories')),
+          el('select', { id: 'pFam', 'aria-label': 'Model code', onchange: e => { state.fam = e.target.value; state.shown = PAGE; render(); } }, el('option', { value: '' }, 'All model codes')),
+          el('div', { class: 'seg small' }, [['', 'All'], ['in', 'In stock'], ['order', 'On order'], ['cart', 'In my cart']].map(([v, l]) => el('button', { type: 'button', 'data-stock': v, onclick: () => { state.stock = v; state.shown = PAGE; render(); } }, l))),
+          el('button', { type: 'button', id: 'pClear', class: 'linkbtn', hidden: true, onclick: () => { Object.assign(state, { q: '', cat: '', fam: '', stock: '', shown: PAGE }); render(); } }, 'Clear filters')),
         el('div', { class: 'p-status' }, el('div', { id: 'pStatus' }), el('span', { id: 'pCount' }))),
+      el('div', { class: 'p-key' }, [['ok', 'In stock'], ['low', 'Low stock'], ['order', 'On order'], ['out', 'Out of stock'], ['ask', 'Ask for availability']].map(([k, l]) => el('span', { class: 'p-flag sm f-' + k }, l))),
       el('div', { id: 'pList', class: 'p-list' }),
-      el('p', { class: 'p-legal' }, 'Prices in USD, excluding VAT and delivery. Stock quantities are indicative and updated by the warehouse; please confirm availability before committing to a customer.')));
+      el('p', { class: 'p-legal' }, 'Prices in USD, excluding VAT and delivery. Stock quantities are indicative and updated by the warehouse; please confirm availability before committing to a customer.'),
+      el('a', { class: 'p-fab', href: '#/cart', 'aria-label': 'Cart' }, el('span', { html: ICON.cart }), el('span', { class: 'n notr' }, '0'))));
+    // the fab is also a .p-cartbtn for the badge
+    $('.p-fab', app).classList.add('p-cartbtn');
   }
-  HC.partsMeta = async () => { const m = $('#partsMeta'); if (!m) return; const d = await idb.get('parts'); if (d && d.parts) m.textContent = `${d.parts.length.toLocaleString()} parts · updated ${fmtUpdated(d.updated)}`; };
+
+  /* ---------------- cart screen ---------------- */
+  let cartApp = null, sent = null;
+  function renderCart() {
+    if (!cartApp || !/^#\/cart/.test(location.hash)) return;   // cart and catalogue share #app
+    cartApp.innerHTML = '';
+    if (sent) {
+      cartApp.append(el('div', { class: 'p-wrap' }, el('div', { class: 'c-done' },
+        el('span', { class: 'c-done-ic', html: ICON.ok }),
+        el('h2', {}, 'Request sent', el('i', { class: 'cdot' })),
+        el('p', {}, 'Reference ', el('b', { class: 'notr' }, sent.ref)),
+        el('p', { class: 'c-muted' }, `Rheem has received your parts request. A copy was sent to ${sent.email}. We will confirm availability, price and delivery.`),
+        el('a', { class: 'primary c-btn', href: '#/parts', onclick: () => { sent = null; } }, 'Back to spare parts'))));
+      return;
+    }
+    // refresh descriptions / prices from the latest catalogue
+    cart.forEach(l => { const p = byNo[l.no]; if (p) { l.desc = p.desc || l.desc; l.price = p.price == null ? null : p.price; } });
+    const wrap = el('div', { class: 'p-wrap' });
+    wrap.append(el('section', { class: 'p-hero sm' }, el('div', { class: 'p-hero-tx' }, el('p', { class: 'p-kicker' }, 'Parts request'), el('h2', {}, 'Your cart', el('i', { class: 'cdot' })))));
+    if (!cart.length) {
+      wrap.append(el('div', { class: 'p-empty' }, 'Your cart is empty.', el('br'), el('a', { class: 'primary c-btn', href: '#/parts' }, 'Browse spare parts')));
+      cartApp.append(wrap); return;
+    }
+    let total = 0, unpriced = 0;
+    const lines = el('div', { class: 'c-lines' });
+    cart.forEach(l => {
+      const p = byNo[l.no] || { no: l.no, desc: l.desc, price: l.price };
+      if (l.price == null) unpriced++; else total += l.price * l.qty;
+      lines.append(el('div', { class: 'c-line' },
+        el('div', { class: 'c-info' },
+          el('b', { class: 'p-no notr' }, l.no),
+          el('span', { class: 'c-desc notr' }, l.desc || ''),
+          byNo[l.no] ? stockFlags(byNo[l.no]) : null),
+        el('div', { class: 'c-right' },
+          el('span', { class: 'c-price' }, l.price == null ? 'Price on request' : money(l.price * l.qty)),
+          qtyCtl(p, renderCart),
+          el('button', { type: 'button', class: 'c-rm', 'aria-label': 'Remove', title: 'Remove', html: ICON.x, onclick: () => { setQty(p, 0); renderCart(); } }))));
+    });
+    wrap.append(lines,
+      el('div', { class: 'c-total' }, el('span', {}, `${cart.length} line${cart.length === 1 ? '' : 's'} · ${cartCount()} item${cartCount() === 1 ? '' : 's'}`),
+        el('b', {}, money(total) || usd.format(0)), unpriced ? el('small', {}, `+ ${unpriced} item${unpriced === 1 ? '' : 's'} price on request`) : null),
+      el('div', { class: 'c-row' }, el('a', { class: 'linkbtn', href: '#/parts' }, 'Add more parts'),
+        el('button', { type: 'button', class: 'linkbtn', onclick: () => { if (confirm('Remove all parts from the cart?')) { cart = []; saveCart(); renderCart(); } } }, 'Empty cart')));
+    // customer details
+    const cu = Object.assign({ name: '', company: (HC.session && HC.session.company) || '', email: '', phone: '', ref: '', deliver: '', notes: '' }, ls.get(LS_CUST, {}));
+    const f = (id, label, type, req, extra) => el('label', { class: 'c-field' }, el('span', {}, label, req ? el('em', {}, ' *') : null),
+      el(type === 'textarea' ? 'textarea' : 'input', Object.assign({ id: 'c_' + id, type: type === 'textarea' ? null : type, rows: type === 'textarea' ? 3 : null, autocomplete: extra || 'off' }, type === 'textarea' ? {} : { value: cu[id] || '' })));
+    const form = el('form', { class: 'c-form', novalidate: true, onsubmit: e => { e.preventDefault(); send(); } },
+      el('h3', {}, 'Your details'),
+      el('div', { class: 'c-grid' },
+        f('name', 'Name', 'text', true, 'name'), f('company', 'Company', 'text', false, 'organization'),
+        f('email', 'Email', 'email', true, 'email'), f('phone', 'Phone', 'tel', false, 'tel'),
+        f('ref', 'Project / job reference', 'text'),
+        el('label', { class: 'c-field' }, el('span', {}, 'Deliver / collect from'),
+          el('select', { id: 'c_deliver' }, ['', 'Dubai warehouse – collect', 'Deliver in UAE', 'Saudi Arabia', 'Other GCC country', 'Other'].map(v => el('option', { value: v }, v || 'Select…'))))),
+      f('notes', 'Notes for Rheem', 'textarea'),
+      el('p', { class: 'c-msg', id: 'cMsg' }),
+      el('div', { class: 'c-actions' },
+        el('button', { type: 'submit', class: 'primary c-btn', id: 'cSend' }, 'Send request to Rheem'),
+        el('button', { type: 'button', class: 'ghost dark c-btn', onclick: () => mailFallback() }, 'Send by email app instead')),
+      el('p', { class: 'p-legal' }, 'This is a request, not a confirmed order. Rheem will confirm availability, price and delivery by email.'));
+    wrap.append(form);
+    cartApp.append(wrap);
+    $('#c_notes').value = cu.notes || ''; $('#c_deliver').value = cu.deliver || '';
+  }
+  function readCustomer() {
+    const v = id => ($('#c_' + id) && $('#c_' + id).value || '').trim();
+    const c = { name: v('name'), company: v('company'), email: v('email'), phone: v('phone'), ref: v('ref'), deliver: v('deliver'), notes: v('notes') };
+    ls.set(LS_CUST, Object.assign({}, c, { ref: '', notes: '' }));   // remember contact details, not the job
+    return c;
+  }
+  function check(c) {
+    $$('.c-field.bad').forEach(x => x.classList.remove('bad'));
+    const bad = [];
+    if (!c.name) bad.push('name');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) bad.push('email');
+    bad.forEach(id => $('#c_' + id).closest('.c-field').classList.add('bad'));
+    if (bad.length) { const m = $('#cMsg'); m.className = 'c-msg err'; m.textContent = 'Please enter your name and a valid email address.'; $('#c_' + bad[0]).focus(); }
+    return !bad.length;
+  }
+  async function send() {
+    const c = readCustomer(); if (!check(c)) return;
+    const btn = $('#cSend'), m = $('#cMsg'); btn.disabled = true; m.className = 'c-msg'; m.textContent = 'Sending…';
+    try {
+      const r = await HC.api('order', { customer: c, items: cart.map(l => ({ no: l.no, qty: l.qty })) }, 45000);
+      if (r && r.ok) { sent = { ref: r.ref, email: c.email }; cart = []; saveCart(); renderCart(); window.scrollTo(0, 0); return; }
+      m.className = 'c-msg err'; m.textContent = (r && r.error) || 'Could not send the request.';
+    } catch (_) { m.className = 'c-msg err'; m.textContent = 'No connection. Try again, or use “Send by email app instead”.'; }
+    btn.disabled = false;
+  }
+  function mailFallback() {
+    const c = readCustomer(); if (!check(c)) return;
+    const body = ['Rheem spare parts request', '',
+      ...[['Name', c.name], ['Company', c.company], ['Email', c.email], ['Phone', c.phone], ['Project / job ref.', c.ref], ['Deliver to', c.deliver], ['Notes', c.notes]].filter(r => r[1]).map(r => `${r[0]}: ${r[1]}`), '',
+      ...cart.map((l, i) => `${i + 1}. ${l.no} – ${l.desc || ''} – qty ${l.qty}${l.price == null ? '' : ' – ' + money(l.price) + ' each'}`)].join('\n');
+    location.href = `mailto:${HC.CONTACT}?subject=${encodeURIComponent('Spare parts request – ' + (c.company || c.name))}&body=${encodeURIComponent(body)}`;
+  }
+
+  /* ---------------- register ---------------- */
+  HC.partsMeta = async () => {
+    const m = $('#partsMeta'); if (!m) return;
+    const d = await idb.get('parts'); if (d && d.parts) m.textContent = `${d.parts.length.toLocaleString()} parts · updated ${fmtUpdated(d.updated)}`;
+    const tm = $('.tile-parts .tile-meta'); if (tm && !$('#partsCartMeta')) tm.append(el('em', { id: 'partsCartMeta' }));
+    updateCartBadges();
+  };
+  async function ensureData() {
+    if (!HC.driveOn()) return false;
+    if (!data) await loadCache();
+    return true;
+  }
   HC.register('parts', {
-    title: 'Spare Parts', sub: 'Prices in USD · Stock Dubai & Saudi Arabia', noBar: true,
+    title: 'Spare Parts', sub: 'Search · stock · parts cart', noBar: true,
     async mount(c) {
+      sent = null; cartApp = null;
       build(c);
-      if (!HC.driveOn()) { $('#pList').append(el('div', { class: 'p-empty' }, 'The parts catalogue needs the portal back end (config.js) to be set up.')); return; }
-      if (!data) await loadCache();
+      if (!(await ensureData())) { $('#pList').append(el('div', { class: 'p-empty' }, 'The parts catalogue needs the portal back end (config.js) to be set up.')); return; }
       render();
       fetchFresh(false);
     },
     generate() { }, reset() { }, draftInfo() { return ''; }
   });
-  window.__parts = { get items() { return items; }, fetchFresh };
+  HC.register('cart', {
+    title: 'Parts Cart', sub: 'Send a parts request to Rheem', noBar: true,
+    async mount(c) { cartApp = c; await ensureData(); renderCart(); if (!data && HC.driveOn()) fetchFresh(false); },
+    generate() { }, reset() { }, draftInfo() { return ''; }
+  });
+  window.__parts = { get items() { return items; }, fetchFresh, get cart() { return cart; } };
 })();
 
 </script>
