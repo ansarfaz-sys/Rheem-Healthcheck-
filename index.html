@@ -767,7 +767,109 @@ html[lang=ar] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans 
 .suggest-line{font-size:12px;margin-top:6px}
 .sigs .field > .field{margin-top:6px}
 #sec-result textarea{min-height:52px}
+/* ===== rheem-mea.com look: light grey nav, thin uppercase headlines, red bands, dotted circles ===== */
+:root{--navy:#3A3A3A;--navy-2:#555;--bg:#FFFFFF;--mea-red:#E4002B;--mea-grey:#6D6E71;--mea-line:#E3E3E3;
+  --mea-nav:linear-gradient(180deg,#FAFAFA 0%,#ECECEC 55%,#E2E2E2 100%)}
+html,body,body.is-home,body:not(.x-none),body.is-login{background:#fff;color:#3A3A3A}
+/* header: white with grey nav-bar band, logo + tagline */
+.topbar{background:#fff;color:#3A3A3A;box-shadow:none;border-bottom:1px solid var(--mea-line)}
+.topbar::after{height:0;display:none}
+.topbar .markl{display:flex;flex-direction:column;align-items:center;text-decoration:none}
+.topbar .markl::after{content:"engineered for life\2122";font:400 9.5px/1 var(--font);color:#555;margin-top:2px;white-space:nowrap}
+.topbar .titles h1{color:#3A3A3A;font-weight:400;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.is-home .topbar .titles h1{text-transform:uppercase;font-weight:300;letter-spacing:.06em}
+.topbar .titles p{color:var(--mea-grey)}
+.topbar .ghost{background:var(--mea-nav);border:1px solid #D5D5D5;color:#444;border-radius:3px;box-shadow:inset 0 1px 0 #fff}
+.topbar .ghost:hover{color:var(--mea-red);background:var(--mea-nav)}
+.topbar button:not(.ghost),.topbar a{color:#444}
+.chips a{background:var(--mea-nav);border-color:#D5D5D5;color:#444;border-radius:3px}
+.chips a:hover{color:var(--mea-red)}
+/* home hero */
+.hero{background:#fff;color:#3A3A3A;border-bottom:0;padding:26px 20px 70px;display:flex;align-items:center;gap:18px}
+.hero::before,.hero::after{display:none}
+.hero-tx{flex:1;min-width:0}
+.hero h2.mea-h{margin:0;font:300 31px/1.08 var(--font);text-transform:uppercase;letter-spacing:-.2px;color:#3A3A3A}
+.hero h2.mea-h span{display:block}
+.mea-kick{margin:12px 0 0!important;font:400 15px/1.2 var(--font)!important;letter-spacing:.32em;text-transform:uppercase;color:#3A3A3A!important}
+.hero p{color:#555;font-size:14.5px;line-height:1.5;margin-top:10px}
+.mea-btn{display:inline-block;margin-top:14px;border:2px solid var(--mea-red);color:var(--mea-red);background:#fff;border-radius:999px;padding:9px 24px;font-size:15px;text-decoration:none;transition:background .15s,color .15s}
+.mea-btn:hover,.mea-btn:active{background:var(--mea-red);color:#fff}
+.mea-circle{flex:none;width:200px;height:200px;border-radius:50%;border:4px dotted var(--mea-red);padding:12px;box-sizing:border-box;position:relative}
+.mea-circle svg{width:100%;height:100%;border-radius:50%;background:#F4F4F4;display:block}
+@media (max-width:560px){.hero{padding:20px 16px 64px;position:relative}.hero h2.mea-h{font-size:25px}.mea-circle{position:absolute;right:10px;top:150px;width:120px;height:120px;padding:8px;border-width:3px}.hero-tx{padding-right:0}.hero-tx>p:last-child{padding-right:130px}.mea-kick{letter-spacing:.24em;font-size:13px!important}}
+/* stats */
+.stat{border:1px solid var(--mea-line);border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.stat-ic{background:#F2F2F2;color:#555;border-radius:50%}
+.stat-tx b{color:#3A3A3A}
+/* group headings: solid red band like the site's product menu */
+.tgroup h3{background:var(--mea-red);color:#fff!important;padding:9px 14px;margin:0 0 12px;border-radius:2px;font-weight:500;font-size:13.5px;letter-spacing:.05em;box-shadow:0 3px 0 -1px #B5001F}
+.tgroup h3::after{display:none!important}
+/* tiles: white, grey product icon, red uppercase title like DUCTED / CASSETTE */
+.tile{border:1px solid var(--mea-line);border-radius:4px;box-shadow:none}
+.tile:hover{border-color:#CFCFCF;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.tile-ic,.tile-ic.red,.tg-water-heating .tile-ic,.tg-commercial-heat-pumps .tile-ic{background:#F2F2F2;color:#6D6E71;box-shadow:none;border-radius:6px}
+.tile-tx b{color:var(--mea-red);text-transform:uppercase;font-weight:500;font-size:14px;letter-spacing:.02em}
+.tile-go{color:var(--mea-red)}
+.home-foot{color:var(--mea-grey)}
+/* buttons and report chrome */
+button.primary,.primary{background:var(--mea-red);border-color:var(--mea-red);border-radius:4px}
+.card{border:1px solid var(--mea-line);border-radius:6px;box-shadow:none}
+.card-head h2{color:#3A3A3A}
+.seg button.on,.opts button.on.k-info{background:#555;border-color:#555}
+/* sign-in / language */
+.lang-pick{background:#fff}
+.lang-card,.login-card{border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.10)}
 
+/* ---------- spare parts screens ---------- */
+.p-wrap{--rb-blue:#3A3A3A}
+.p-hero{background:#fff!important;border:0!important;box-shadow:none!important;padding:16px 4px 12px;border-bottom:1px solid var(--mea-line)!important;border-radius:0}
+.p-hero::after{display:none}
+.p-kicker{color:#3A3A3A!important;font-weight:400!important;font-style:normal!important;letter-spacing:.3em!important;font-size:12.5px!important;text-transform:uppercase}
+.p-hero h2{font-weight:300!important;text-transform:uppercase;color:#3A3A3A!important;font-size:28px!important;line-height:1.08!important}
+.p-hero h2 .p-intro,.p-hero h2 .p-impact{display:block;text-transform:uppercase!important;font:inherit!important;color:inherit!important;letter-spacing:-.2px;border:0!important;text-decoration:none!important}
+.p-hero h2 .p-impact::after,.p-hero h2 .p-impact::before{display:none!important}
+.p-hero .cdot{display:none}
+.p-hero-sub{color:#555!important}
+/* tabs: grey nav bar, active tab solid red (like "Products") */
+.p-tabs{background:var(--mea-nav)!important;border:1px solid #D5D5D5;border-radius:3px;padding:0;gap:0;overflow:hidden}
+.p-tabs button{border-radius:0!important;color:#444!important;font-weight:400!important;border:0!important;border-left:1px solid #D5D5D5!important;box-shadow:none!important;background:transparent!important;padding:12px 8px}
+.p-tabs button:first-child{border-left:0!important}
+.p-tabs button.on{background:var(--mea-red)!important;color:#fff!important}
+/* inputs */
+.p-search,.p-filters select{border-radius:3px!important}
+.seg.small button.on{background:#555!important;border-color:#555!important}
+/* product-type sections: red band header, red group titles, "›" link lists */
+.ms-lead{color:#3A3A3A;font-weight:400;letter-spacing:.3em}
+.ms-sec{border:0;border-radius:0;background:transparent}
+.ms-head{background:var(--mea-red);color:#fff;border-radius:2px;padding:11px 14px;box-shadow:0 3px 0 -1px #B5001F}
+.ms-ic,.ms-sec.warm .ms-ic,.ms-sec.acc .ms-ic{background:rgba(255,255,255,.16);border-radius:50%;width:34px;height:34px}
+.ms-head b{font-weight:500;text-transform:uppercase;letter-spacing:.05em;font-size:15px}
+.ms-head small{color:rgba(255,255,255,.85)}
+.ms-chev{color:#fff}
+.ms-body{padding:4px 4px 14px;border:1px solid var(--mea-line);border-top:0}
+.ms-grp{padding:0 10px}
+.ms-grp h4{color:var(--mea-red);font-weight:500;font-size:14px;letter-spacing:.03em;margin:14px 0 6px}
+.ms-grp h4::after{display:none}
+.ms-fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 14px}
+.ms-fam{border:0;background:transparent;color:#444;padding:6px 2px;font-weight:400;font-size:14.5px;border-radius:0;justify-content:flex-start;text-align:left}
+.ms-fam::before{content:"\203A";color:#444;font-size:18px;line-height:1;margin-right:4px}
+.ms-fam:hover{color:var(--mea-red)}
+.ms-fam.on{background:transparent;color:var(--mea-red);font-weight:600}
+.ms-fam.on::before{color:var(--mea-red)}
+.ms-fam small,.ms-fam.on small{color:#9A9A9A}
+.ms-models{background:#F6F6F6;border:0;border-left:3px solid var(--mea-red);border-radius:0}
+.m-fchip{border-radius:3px;color:#444}
+.m-fchip.on{background:var(--mea-red);border-color:var(--mea-red);color:#fff}
+/* parts list cards + buttons */
+.pcard,.m-block,.c-card{border-radius:4px!important;border-color:var(--mea-line)!important;box-shadow:none!important}
+.p-wrap .primary,.p-wrap .p-add,.p-wrap button.add{background:var(--mea-red)!important;border-color:var(--mea-red)!important;border-radius:4px!important}
+.p-cartbtn,.p-wrap .cart-btn{border:2px solid var(--mea-red)!important;color:var(--mea-red)!important;background:#fff!important;border-radius:999px!important;box-shadow:none!important}
+.p-no{color:#3A3A3A}
+
+.p-hero h2{flex:1}.p-hero-tx{flex:1}
+.p-bar,.p-wrap .p-bar,.p-status{background:#fff!important}
+@media (max-width:560px){.p-hero{flex-wrap:wrap;align-items:center}.p-hero-tx{flex-basis:100%}.p-hero h2{font-size:26px!important}.topbar .titles h1{font-size:17px}}
+@media (max-width:560px){body:not(.is-home) .topbar .markl::after{display:none}}
 </style>
 </head>
 <body>
@@ -1669,7 +1771,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       el('span', { class: 'stat-tx' }, el('small', {}, label), el('b', {}, value)));
     app.append(el('div', { class: 'home' },
       el('section', { class: 'hero' },
-        el('div', { class: 'hero-tx' }, el('h2', {}, el('span', { class: 'hero-intro' }, 'Rheem partner portal'), el('span', { class: 'hero-impact' }, 'ready', el('i', { class: 'cdot' }))), el('p', {}, HC.session && HC.session.company ? `Welcome, ${HC.session.company}. Spare parts, inspection & commissioning reports.` : 'Spare parts, inspection & commissioning reports for Rheem air conditioning and water heating.'))),
+        el('div', { class: 'hero-tx' }, el('h2', { class: 'mea-h' }, el('span', {}, 'Total service.'), el('span', {}, 'Genuine parts.'), el('span', {}, 'Total support.')), el('p', { class: 'mea-kick' }, 'Partner portal'), el('a', { class: 'mea-btn', href: '#/parts' }, 'Find spare parts'), el('p', {}, HC.session && HC.session.company ? `Welcome, ${HC.session.company}. Spare parts, inspection & commissioning reports.` : 'Spare parts, inspection & commissioning reports for Rheem air conditioning and water heating.')), el('div', { class: 'mea-circle', html: '<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#8A8C8E" stroke-width="3" stroke-linejoin="round"><rect x="22" y="70" width="104" height="82" rx="6" fill="#fff"/><circle cx="66" cy="111" r="29"/><circle cx="66" cy="111" r="19" stroke-dasharray="3 5"/><circle cx="66" cy="111" r="5" fill="#E4002B" stroke="#E4002B"/><path d="M102 82v58M110 82v58M118 82v58" stroke-width="2"/><path d="M30 152v8M118 152v8"/><rect x="138" y="44" width="40" height="112" rx="20" fill="#fff"/><path d="M146 66h24M146 136h24" stroke-width="2"/><path d="M158 92c6 8 9 13 9 18a9 9 0 0 1-18 0c0-5 3-10 9-18z" fill="#E4002B" stroke="#E4002B"/><path d="M150 156v8M166 156v8"/></g></svg>' })),
       el('div', { class: 'stats' },
         HC.session ? stat('<path fill="currentColor" d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>', 'Company', HC.session.company || '-', '') : null,
         stat('<path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>', 'Technician', T.tech_name ? `${T.tech_name}${T.tech_id ? ' · ' + T.tech_id : ''}` : 'Set in any report', T.tech_name ? '' : 'muted'),
@@ -1886,6 +1988,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     'Setting stage 1 (°C)': 'الضبط – المرحلة 1 (°م)', 'Setting stage 2 (°C)': 'الضبط – المرحلة 2 (°م)', 'Differential stage 1 (°C)': 'الفرق – المرحلة 1 (°م)', 'Differential stage 2 (°C)': 'الفرق – المرحلة 2 (°م)', 'Tick for approval': 'ضع علامة للاعتماد',
     'Thermostat cycle off': 'فصل الثرموستات', 'Thermostat cycle on': 'تشغيل الثرموستات', 'Flow switch on': 'مفتاح التدفق يعمل', 'Flow switch off': 'مفتاح التدفق مفصول', 'Electrical connections, suction & discharge valves re-tightened': 'إعادة شد التوصيلات الكهربائية وصمامات السحب والطرد',
     // ---- parts ----
+    'Total service.': 'خدمة متكاملة.',
+    'Genuine parts.': 'قطع غيار أصلية.',
+    'Total support.': 'دعم متكامل.',
+    'Partner portal': 'بوابة الشركاء',
+    'Find spare parts': 'ابحث عن قطع الغيار',
+    'The right part.': 'القطعة الصحيحة.',
+    'Ready.': 'جاهزة.',
     'Browse by product type': 'تصفح حسب نوع المنتج',
     'Air Conditioning': 'التكييف', 'Accessories': 'الملحقات', 'Water Heating': 'تسخين المياه', 'Ducted Split': 'سبليت مخفي (دكت)', 'Package Units': 'وحدات باكج', 'Wall Split': 'سبليت جداري', 'Cassette': 'كاسيت', 'VRF': 'VRF', 'Other AC': 'تكييف آخر',
     'Thermostats & controls': 'الثرموستات وأجهزة التحكم', 'Heat pump water heaters': 'سخانات المضخة الحرارية', 'Solar': 'الطاقة الشمسية', 'Or browse by product type:': 'أو تصفح حسب نوع المنتج:',
@@ -4680,7 +4789,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       el('section', { class: 'p-hero' },
         el('div', { class: 'p-hero-tx' },
           el('p', { class: 'p-kicker' }, 'Genuine Rheem spare parts'),
-          el('h2', {}, el('span', { class: 'p-intro' }, 'The right part,'), el('span', { class: 'p-impact' }, 'ready', el('i', { class: 'cdot' }))),
+          el('h2', {}, el('span', { class: 'p-intro' }, 'The right part.'), el('span', { class: 'p-impact' }, 'Ready.')),
           el('p', { class: 'p-hero-sub' }, 'Search by part number, description, model number or model code. Add parts to your cart and send the request to Rheem.')),
         cartBtn()),
       el('div', { class: 'p-tabs', role: 'tablist' },
