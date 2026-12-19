@@ -694,6 +694,7 @@ button.p-chip:not(.fam):hover{border-color:var(--rb-blue);color:var(--rb-blue)}
 .p-wrap [hidden]{display:none!important}
 .ms-tt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
 .ms-tt b{font-size:16px}
+.ms-browse{margin-top:4px}
 /* ---------- v8: country / city ---------- */
 .locfield{display:contents}
 .field[hidden]{display:none!important}
@@ -1885,6 +1886,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     'Setting stage 1 (°C)': 'الضبط – المرحلة 1 (°م)', 'Setting stage 2 (°C)': 'الضبط – المرحلة 2 (°م)', 'Differential stage 1 (°C)': 'الفرق – المرحلة 1 (°م)', 'Differential stage 2 (°C)': 'الفرق – المرحلة 2 (°م)', 'Tick for approval': 'ضع علامة للاعتماد',
     'Thermostat cycle off': 'فصل الثرموستات', 'Thermostat cycle on': 'تشغيل الثرموستات', 'Flow switch on': 'مفتاح التدفق يعمل', 'Flow switch off': 'مفتاح التدفق مفصول', 'Electrical connections, suction & discharge valves re-tightened': 'إعادة شد التوصيلات الكهربائية وصمامات السحب والطرد',
     // ---- parts ----
+    'Browse by product type': 'تصفح حسب نوع المنتج',
     'Air Conditioning': 'التكييف', 'Accessories': 'الملحقات', 'Water Heating': 'تسخين المياه', 'Ducted Split': 'سبليت مخفي (دكت)', 'Package Units': 'وحدات باكج', 'Wall Split': 'سبليت جداري', 'Cassette': 'كاسيت', 'VRF': 'VRF', 'Other AC': 'تكييف آخر',
     'Thermostats & controls': 'الثرموستات وأجهزة التحكم', 'Heat pump water heaters': 'سخانات المضخة الحرارية', 'Solar': 'الطاقة الشمسية', 'Or browse by product type:': 'أو تصفح حسب نوع المنتج:',
     'Rheem partner portal': 'بوابة شركاء Rheem',
@@ -4660,6 +4662,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (!app || !$('#pList')) return;
     if (state.view === 'model') { renderModels(); setStatus(); return; }
     setStatus(); syncControls(); updateCartBadges();
+    const br = $('#sBrowse'); if (br) { br.hidden = !!(state.q || state.cat || state.fam || state.stock); if (!br.hidden) drawSections('#sSecs', true); }
     const list = $('#pList'); list.innerHTML = '';
     if (!data) { list.append(el('div', { class: 'p-empty' }, loading ? 'Loading…' : 'Catalogue not loaded yet.')); return; }
     const res = filtered();
@@ -4693,6 +4696,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           el('div', { class: 'seg small' }, [['', 'All'], ['in', 'In stock'], ['order', 'On order'], ['cart', 'In my cart']].map(([v, l]) => el('button', { type: 'button', 'data-stock': v, onclick: () => { state.stock = v; state.shown = PAGE; render(); } }, l))),
           el('button', { type: 'button', id: 'pClear', class: 'linkbtn', hidden: true, onclick: () => { Object.assign(state, { q: '', cat: '', fam: '', stock: '', shown: PAGE }); render(); } }, 'Clear filters')),
         el('div', { class: 'p-status' }, el('div', { id: 'pStatus' }), el('span', { id: 'pCount' }))),
+      el('div', { id: 'sBrowse', class: 'ms-browse' }, el('p', { class: 'ms-lead' }, 'Browse by product type'), el('div', { id: 'sSecs', class: 'ms-wrap' })),
       el('div', { class: 'p-key', id: 'pKey' }, [['ok', 'In stock'], ['low', 'Low stock'], ['order', 'On order'], ['out', 'Out of stock'], ['ask', 'Ask for availability']].map(([k, l]) => el('span', { class: 'p-flag sm f-' + k }, l))),
       el('div', { id: 'pList', class: 'p-list' }),
       el('p', { class: 'p-legal' }, 'Prices in USD, excluding VAT and delivery. Stock quantities are indicative and updated by the warehouse; please confirm availability before committing to a customer.'),
@@ -4707,7 +4711,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     $$('[data-view]', app).forEach(b => { b.classList.toggle('on', b.dataset.view === v); b.setAttribute('aria-selected', b.dataset.view === v); });
     const m = v === 'model';
     $('#pModelUI').hidden = !m; $('#pModels').hidden = !m;
-    $('#pSearchUI').hidden = m; $('#pList').hidden = m; $('#pKey').hidden = m;
+    $('#pSearchUI').hidden = m; $('#pList').hidden = m; $('#pKey').hidden = m; $('#sBrowse').hidden = m || !!(state.q || state.cat || state.fam || state.stock);
     if (m) renderModels(); else if (!quiet) render();
   }
   function openModel(name) {
@@ -4773,8 +4777,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     for (const S of SECTIONS) for (const [g, fs] of S.groups) if (fs.includes(fam)) return [S.t, g];
     return ['Water Heating', 'Other'];
   }
-  function drawSections() {
-    const box = $('#mSecs'); if (!box) return; box.innerHTML = '';
+  function drawSections(sel = '#mSecs', jump = false) {
+    const box = $(sel); if (!box) return; box.innerHTML = '';
+    const redraw = () => { if (jump) { drawSections(sel, true); } else drawSections(); };
     if (!data) return;
     const famModels = {}; models.forEach(m => { (famModels[m.fam] = famModels[m.fam] || []).push(m); });
     const tree = SECTIONS.map(S => ({ S, groups: S.groups.map(([g, fs]) => [g, fs.filter(f => famModels[f])]) }));
@@ -4784,7 +4789,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       const nModels = fams.reduce((n, f) => n + famModels[f].length, 0);
       const open = state.msec === S.t || (state.mfam && fams.includes(state.mfam));
       const sec = el('section', { class: 'ms-sec ' + S.k + (open ? ' open' : '') },
-        el('button', { type: 'button', class: 'ms-head', 'aria-expanded': open ? 'true' : 'false', onclick: () => { state.msec = open ? '' : S.t; if (open) state.mfam = ''; drawSections(); } },
+        el('button', { type: 'button', class: 'ms-head', 'aria-expanded': open ? 'true' : 'false', onclick: () => { state.msec = open ? '' : S.t; if (open) state.mfam = ''; redraw(); } },
           el('span', { class: 'ms-ic', html: `<svg viewBox="0 0 24 24" width="22" height="22">${S.icon}</svg>` }),
           el('span', { class: 'ms-tt' }, el('b', {}, S.t), el('small', {}, `${fams.length} code${fams.length === 1 ? '' : 's'} · ${nModels} model${nModels === 1 ? '' : 's'}`)),
           el('span', { class: 'ms-chev', html: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M9 6l6 6-6 6-1.4-1.4L12.2 12 7.6 7.4z"/></svg>' })));
@@ -4792,8 +4797,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       groups.forEach(([g, fs]) => {
         if (!fs.length) return;
         const grp = el('div', { class: 'ms-grp' }, el('h4', {}, g),
-          el('div', { class: 'ms-fams' }, fs.map(f => el('button', { type: 'button', class: 'ms-fam notr' + (state.mfam === f ? ' on' : ''), onclick: () => { state.mfam = state.mfam === f ? '' : f; state.msec = S.t; drawSections(); } }, f, el('small', {}, String(famModels[f].length))))));
-        if (fs.includes(state.mfam)) {
+          el('div', { class: 'ms-fams' }, fs.map(f => el('button', { type: 'button', class: 'ms-fam notr' + (state.mfam === f ? ' on' : ''), onclick: () => { if (jump) { state.mfam = f; state.msec = S.t; setView('model'); const t = $('#mSecs'); if (t) t.scrollIntoView({ block: 'start' }); return; } state.mfam = state.mfam === f ? '' : f; state.msec = S.t; redraw(); } }, f, el('small', {}, String(famModels[f].length))))));
+        if (!jump && fs.includes(state.mfam)) {
           const ms = famModels[state.mfam].slice().sort((a, b) => a.name.localeCompare(b.name));
           grp.append(el('div', { class: 'ms-models' }, el('div', { class: 'm-famlist' },
             ms.map(m => el('button', { type: 'button', class: 'm-fchip notr' + (state.sel.includes(m.name) ? ' on' : ''), onclick: () => state.sel.includes(m.name) ? removeModel(m.name) : addModel(m.name) }, m.name)),
@@ -5035,6 +5040,17 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     async mount(c) { cartApp = c; await ensureData(); renderCart(); if (!data && HC.driveOn()) fetchFresh(false); },
     generate() { }, reset() { }, draftInfo() { return ''; }
   });
+  /* refresh the signed-in company name (e.g. after it is renamed in the Distributors sheet) */
+  setTimeout(async () => {
+    try {
+      if (!HC.session || !HC.session.code || !HC.driveOn()) return;
+      const r = await HC.api('login', {}, 15000);
+      if (r && r.ok && r.distributor && r.distributor.company && r.distributor.company !== HC.session.company) {
+        HC.setSession(Object.assign({}, HC.session, r.distributor));
+        if (!location.hash || location.hash === '#/' || location.hash === '#') window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }
+    } catch (_) { }
+  }, 1200);
   window.__parts = { get items() { return items; }, get models() { return models; }, fetchFresh, get cart() { return cart; }, findModels, buildPdf };
 })();
 
