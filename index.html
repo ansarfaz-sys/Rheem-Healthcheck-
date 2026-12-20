@@ -903,6 +903,126 @@ button.primary,.primary{background:var(--mea-red);border-color:var(--mea-red);bo
 .p-bar,.p-wrap .p-bar,.p-status{background:#fff!important}
 @media (max-width:560px){.p-hero{flex-wrap:wrap;align-items:center}.p-hero-tx{flex-basis:100%}.p-hero h2{font-size:26px!important}.topbar .titles h1{font-size:17px}}
 @media (max-width:560px){body:not(.is-home) .topbar .markl::after{display:none}}
+
+/* ========== v7: cleaner header, refreshed home page, nameplate scan ========== */
+#pageTitle:empty{display:none}
+body.is-home .topbar .titles p,body.is-login .topbar .titles p{display:block;margin:0;font-size:17px;font-weight:500;line-height:1.25;color:#2F3640;letter-spacing:.01em;white-space:normal;border-left:3px solid var(--mea-red);padding-left:12px}
+@media (max-width:560px){body.is-home .topbar .titles p,body.is-login .topbar .titles p{font-size:14.5px;padding-left:10px}}
+/* hero: navy card with search + scan */
+.hm .hero{margin:16px 0 0;padding:30px 30px 30px;border-radius:16px;background:radial-gradient(circle at 88% 12%,rgba(255,255,255,.10) 0 90px,transparent 91px),radial-gradient(circle at 96% 100%,rgba(228,0,43,.28) 0 120px,transparent 121px),linear-gradient(135deg,#082A55 0%,#0E3F7E 58%,#1556A6 100%);color:#fff;border:0;box-shadow:0 16px 36px rgba(8,42,85,.22);display:flex;align-items:center;gap:26px;position:relative;overflow:hidden}
+.hm .hero::before,.hm .hero::after{display:none}
+.hm .hero-tx{flex:1;min-width:0;max-width:none;padding:0!important}
+.hm .hx-kick{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px!important;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff!important;font:600 11.5px/1 var(--font)!important;letter-spacing:.18em;text-transform:uppercase}
+.hm .hx-kick::before{content:"";width:7px;height:7px;border-radius:50%;background:#FF3B5C;box-shadow:0 0 0 3px rgba(255,59,92,.25)}
+.hm .hero h2.mea-h{margin:0;font:300 34px/1.08 var(--font);text-transform:uppercase;letter-spacing:-.2px;color:#fff}
+.hm .hero h2.mea-h span{display:block}
+.hm .hero h2.mea-h span:nth-child(2){font-weight:700}
+.hm .hero h2.mea-h span:nth-child(2)::after{content:"";display:block;width:54px;height:4px;border-radius:2px;background:var(--mea-red);margin:8px 0 6px}
+.hm .hero p.hx-welcome{margin:14px 0 0!important;padding:0!important;color:#CFDAEB!important;font-size:14.5px;line-height:1.5;max-width:560px}
+.hx-search{display:flex;align-items:center;gap:6px;margin-top:20px;background:#fff;border-radius:12px;padding:5px 5px 5px 14px;box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:600px}
+.hx-sic{color:#8A919C;display:grid;place-items:center;flex:none}
+.hx-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px;padding:11px 4px;color:#1F2A37}
+.hx-go{flex:none;border:0;border-radius:9px;background:var(--mea-red);color:#fff;font:600 15px/1 var(--font);padding:13px 20px;cursor:pointer}
+.hx-go:hover{background:#C4001F}
+.hx-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.hx-scan,.hx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 18px;font:600 14.5px/1 var(--font);cursor:pointer;text-decoration:none;transition:background .15s,transform .1s}
+.hx-scan{background:#fff;color:#0E3F7E;border:0}
+.hx-scan:hover{background:#EAF1FB}
+.hx-scan span{display:grid;place-items:center;color:var(--mea-red)}
+.hx-btn{background:transparent;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)}
+.hx-btn:hover{background:rgba(255,255,255,.10)}
+.hx-scan:active,.hx-btn:active,.hx-go:active{transform:scale(.97)}
+.hm .mea-circle{position:relative;right:auto;top:auto;flex:none;width:210px;height:210px;border:0;border-radius:50%;padding:12px;background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.hm .mea-circle svg{background:#fff;border-radius:50%}
+/* stats */
+.hm .stats{margin:14px 0 0;gap:12px}
+.hm .stat{border:1px solid #E6E9EF;border-radius:12px;box-shadow:0 2px 10px rgba(8,42,85,.05);padding:14px}
+.hm .stat-ic{border-radius:10px;background:#EEF3FA;color:#0E3F7E}
+.hm .stat.ok .stat-ic{background:#E3F4E8;color:#1E8E3E}.hm .stat.warn .stat-ic{background:#FDF3DC;color:#B57E00}
+/* tool cards: three across on wide screens */
+.hm .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.hm .tgroup{margin:0;display:flex;flex-direction:column}
+.hm .tgroup h3{background:none!important;box-shadow:none!important;padding:0!important;margin:0 0 10px 2px!important;color:#6B7380!important;font:600 11.5px/1 var(--font)!important;letter-spacing:.16em!important;text-transform:uppercase;display:flex;align-items:center;gap:8px;border-radius:0}
+.hm .tgroup h3::before{content:"";width:16px;height:3px;border-radius:2px;background:var(--mea-red)}
+.hm .tgroup h3::after{display:none!important}
+.hm .tiles{display:flex;flex:1}
+.hm .tile{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:20px;border:1px solid #E6E9EF;border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(8,42,85,.05);position:relative;transition:transform .15s,box-shadow .15s,border-color .15s}
+.hm .tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(8,42,85,.12);border-color:#D3DAE5}
+.hm .tile-ic,.hm .tile-ic.red{width:54px;height:54px;border-radius:14px;background:#FDE8EC;color:var(--mea-red);box-shadow:none}
+.hm .tgroup:nth-child(2) .tile-ic{background:#E7EEF8;color:#0E3F7E}
+.hm .tgroup:nth-child(3) .tile-ic{background:#FFF1DB;color:#C26A00}
+.hm .tile-tx b{color:#1F2A37;text-transform:none;font-weight:700;font-size:16.5px;letter-spacing:0;line-height:1.3}
+.hm .tile-meta small{color:#6B7380;font-weight:500;font-size:12.5px;line-height:1.45}
+.hm .tile-go{position:absolute;top:18px;right:16px;width:34px;height:34px;border-radius:50%;background:#F3F5F8;color:var(--mea-red);display:grid;place-items:center;transition:background .15s,color .15s}
+.hm .tile:hover .tile-go{background:var(--mea-red);color:#fff}
+@media (max-width:860px){.hm .tgrid{grid-template-columns:1fr;gap:18px}.hm .tile{flex-direction:row;align-items:center;padding:16px 54px 16px 16px}.hm .tile-go{top:50%;margin-top:-17px}}
+@media (max-width:560px){
+  .hm .hero{margin:12px 0 0;padding:22px 18px;border-radius:14px;display:block}
+  .hm .mea-circle{display:none}
+  .hm .hero h2.mea-h{font-size:25px}
+  .hm .hero p.hx-welcome{font-size:13.5px;padding-right:0!important}
+  .hx-search{margin-top:16px;padding-left:10px}
+  .hx-go{padding:12px 14px}
+  .hx-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hx-scan,.hx-btn{padding:12px 8px;font-size:14px}
+  .hm .stats{gap:8px}
+  .hm .stat{padding:10px}
+}
+.p-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto}
+.p-dl{display:inline-flex;align-items:center;gap:6px}
+.p-dl-l{font-size:12.5px;color:#6B7380}
+.p-dl button{display:inline-flex;align-items:center;gap:4px;border:1px solid #D3D9E1;background:#fff;color:#0E3F7E;border-radius:6px;padding:5px 9px;font:600 12.5px/1 var(--font);cursor:pointer}
+.p-dl button span{display:grid;color:var(--mea-red)}
+.p-dl button:hover{border-color:#0E3F7E}
+@media (max-width:520px){.p-right{margin-left:0;width:100%;justify-content:space-between}.m-hbtn .m-print{display:none}}
+/* parts search: scan button */
+.p-scan{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-left:1px solid #E1E4E8;background:transparent;color:var(--mea-red);font:600 14px/1 var(--font);padding:8px 2px 8px 12px;margin-left:4px;cursor:pointer}
+.p-scan:hover{color:#B5001F}
+@media (max-width:520px){.p-scan .lbl{display:none}}
+/* scan sheet */
+body.scan-open{overflow:hidden}
+.scan-ov{position:fixed;inset:0;z-index:1000;background:rgba(10,20,35,.55);display:flex;align-items:flex-end;justify-content:center;animation:scanFade .15s ease}
+.scan-box{background:#fff;width:100%;max-width:520px;max-height:92vh;display:flex;flex-direction:column;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:scanUp .2s ease}
+@media (min-width:600px){.scan-ov{align-items:center}.scan-box{border-radius:18px}}
+@keyframes scanFade{from{opacity:0}}@keyframes scanUp{from{transform:translateY(40px);opacity:.4}}
+.scan-hd{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid #EEF0F3}
+.scan-hd b{flex:1;font-size:17px;color:#1F2A37}
+.scan-hic{width:34px;height:34px;border-radius:10px;background:#FDE8EC;color:var(--mea-red);display:grid;place-items:center}
+.scan-x{border:0;background:#F3F5F8;color:#444;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.scan-bd{padding:16px 18px 22px;overflow:auto}
+.scan-intro{text-align:center}
+.scan-art svg{width:150px;height:100px;display:block;margin:4px auto 10px}
+.scan-intro p{color:#4A5260;font-size:14.5px;line-height:1.5;margin:0 0 12px}
+.scan-tips{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.scan-tips li{background:#F3F5F8;border-radius:999px;padding:6px 11px;font-size:12.5px;color:#4A5260}
+.scan-main,.scan-alt{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:14px;font:600 15.5px/1 var(--font);cursor:pointer}
+.scan-main{border:0;background:var(--mea-red);color:#fff}
+.scan-main span{display:grid;color:#fff}
+.scan-alt{margin-top:14px;background:#fff;color:#0E3F7E;border:1.5px solid #CBD5E3}
+.scan-alt span{display:grid;color:var(--mea-red)}
+.scan-busy{text-align:center;padding:6px 0}
+.scan-busy p{color:#4A5260;margin:12px 0 0}
+.scan-img{display:block;max-width:100%;max-height:220px;margin:0 auto;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.scan-img.sm{max-height:120px;margin-bottom:14px}
+.scan-spin{width:34px;height:34px;margin:16px auto 0;border-radius:50%;border:3px solid #E6E9EF;border-top-color:var(--mea-red);animation:scanRot .8s linear infinite}
+@keyframes scanRot{to{transform:rotate(360deg)}}
+.scan-err{background:#FFF6E5;color:#7A5200;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45;margin:0 0 14px}
+.scan-grp{margin:0 0 14px}
+.scan-grp h4{margin:0 0 8px;font:600 11.5px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#6B7380}
+.scan-hit{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit}
+.scan-hit:hover{border-color:#0E3F7E}
+.scan-hit.best{border:2px solid var(--mea-red);background:#FFF8F9}
+.scan-hit-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.scan-hit-tx b{font-size:16px;color:#1F2A37}
+.scan-hit-tx small{font-size:12.5px;color:#6B7380;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scan-hit-go{flex:none;background:var(--mea-red);color:#fff;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600}
+.scan-hit:not(.best) .scan-hit-go{background:#F3F5F8;color:#0E3F7E}
+.scan-words{display:flex;flex-wrap:wrap;gap:8px}
+.scan-word{border:1px solid #CBD5E3;background:#fff;color:#0E3F7E;border-radius:999px;padding:8px 14px;font:600 14px/1 var(--font);cursor:pointer}
+.scan-txt{margin-top:4px;font-size:13px;color:#6B7380}
+.scan-txt summary{cursor:pointer;padding:6px 0}
+.scan-txt pre{white-space:pre-wrap;word-break:break-word;background:#F6F7F9;border-radius:8px;padding:10px;font-size:12px;color:#333;max-height:180px;overflow:auto}
+.hm .tile-meta em:empty{display:none}
 </style>
 </head>
 <body>
@@ -1802,14 +1922,14 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     const stat = (icon, label, value, cls, onclick) => el(onclick ? 'button' : 'div', { class: 'stat ' + (cls || ''), type: onclick ? 'button' : null, onclick },
       el('span', { class: 'stat-ic', html: `<svg viewBox="0 0 24 24" width="20" height="20">${icon}</svg>` }),
       el('span', { class: 'stat-tx' }, el('small', {}, label), el('b', {}, value)));
-    app.append(el('div', { class: 'home' },
+    app.append(el('div', { class: 'home hm' },
       el('section', { class: 'hero' },
-        el('div', { class: 'hero-tx' }, el('h2', { class: 'mea-h' }, el('span', {}, 'Total service.'), el('span', {}, 'Genuine parts.'), el('span', {}, 'Total support.')), el('p', { class: 'mea-kick' }, 'Partner portal'), el('a', { class: 'mea-btn', href: '#/parts' }, 'Find spare parts'), el('p', {}, HC.session && HC.session.company ? `Welcome, ${HC.session.company}. Spare parts, inspection & commissioning reports.` : 'Spare parts, inspection & commissioning reports for Rheem air conditioning and water heating.')), el('div', { class: 'mea-circle', html: '<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#8A8C8E" stroke-width="3" stroke-linejoin="round"><rect x="22" y="70" width="104" height="82" rx="6" fill="#fff"/><circle cx="66" cy="111" r="29"/><circle cx="66" cy="111" r="19" stroke-dasharray="3 5"/><circle cx="66" cy="111" r="5" fill="#E4002B" stroke="#E4002B"/><path d="M102 82v58M110 82v58M118 82v58" stroke-width="2"/><path d="M30 152v8M118 152v8"/><rect x="138" y="44" width="40" height="112" rx="20" fill="#fff"/><path d="M146 66h24M146 136h24" stroke-width="2"/><path d="M158 92c6 8 9 13 9 18a9 9 0 0 1-18 0c0-5 3-10 9-18z" fill="#E4002B" stroke="#E4002B"/><path d="M150 156v8M166 156v8"/></g></svg>' })),
+        el('div', { class: 'hero-tx' }, el('p', { class: 'hx-kick' }, 'Partner portal'), el('h2', { class: 'mea-h' }, el('span', {}, 'Total service.'), el('span', {}, 'Genuine parts.'), el('span', {}, 'Total support.')), el('p', { class: 'hx-welcome' }, HC.session && HC.session.company ? `Welcome, ${HC.session.company}. Spare parts, inspection & commissioning reports.` : 'Spare parts, inspection & commissioning reports for Rheem air conditioning and water heating.'), el('form', { class: 'hx-search', role: 'search', onsubmit: e => { e.preventDefault(); const v = e.target.elements.q.value.trim(); if (HC.partsSearch) HC.partsSearch(v); else location.hash = '#/parts'; } }, el('span', { class: 'hx-sic', html: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>' }), el('input', { name: 'q', type: 'search', placeholder: 'Part or model number', autocomplete: 'off', enterkeyhint: 'search', 'aria-label': 'Search spare parts' }), el('button', { type: 'submit', class: 'hx-go' }, 'Search')), el('div', { class: 'hx-actions' }, el('button', { type: 'button', class: 'hx-scan', onclick: () => { if (HC.partsScan) HC.partsScan(); } }, el('span', { html: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>' }), 'Scan nameplate'), el('a', { class: 'hx-btn', href: '#/parts' }, 'Find spare parts'))), el('div', { class: 'mea-circle', html: '<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#8A8C8E" stroke-width="3" stroke-linejoin="round"><rect x="22" y="70" width="104" height="82" rx="6" fill="#fff"/><circle cx="66" cy="111" r="29"/><circle cx="66" cy="111" r="19" stroke-dasharray="3 5"/><circle cx="66" cy="111" r="5" fill="#E4002B" stroke="#E4002B"/><path d="M102 82v58M110 82v58M118 82v58" stroke-width="2"/><path d="M30 152v8M118 152v8"/><rect x="138" y="44" width="40" height="112" rx="20" fill="#fff"/><path d="M146 66h24M146 136h24" stroke-width="2"/><path d="M158 92c6 8 9 13 9 18a9 9 0 0 1-18 0c0-5 3-10 9-18z" fill="#E4002B" stroke="#E4002B"/><path d="M150 156v8M166 156v8"/></g></svg>' })),
       el('div', { class: 'stats' },
         HC.session ? stat('<path fill="currentColor" d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>', 'Company', HC.session.company || '-', '') : null,
         stat('<path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>', 'Technician', T.tech_name ? `${T.tech_name}${T.tech_id ? ' · ' + T.tech_id : ''}` : 'Set in any report', T.tech_name ? '' : 'muted'),
         stat('<path fill="currentColor" d="M19.4 10A7.5 7.5 0 0 0 5.1 8 6 6 0 0 0 6 20h13a5 5 0 0 0 .4-10zM10 17l-3.5-3.5 1.4-1.4L10 14.2l5.6-5.6L17 10l-7 7z"/>', 'Report sync', !drive ? 'Not set up' : nQ ? `${nQ} pending – retry` : 'All uploaded', !drive ? 'muted' : nQ ? 'warn' : 'ok', nQ ? () => { HC.toast('Retrying upload…'); flushQ().then(renderHome); } : null)),
-      el('section', { class: 'tgroup' }, el('h3', {}, 'Spare parts'), el('div', { class: 'tiles' },
+      el('div', { class: 'tgrid' }, el('section', { class: 'tgroup' }, el('h3', {}, 'Spare parts'), el('div', { class: 'tiles' },
         el('a', { class: 'tile tile-parts', href: '#/parts' },
           el('span', { class: 'tile-ic red', html: '<svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M21 16.5V7.5a1 1 0 0 0-.5-.87l-8-4.6a1 1 0 0 0-1 0l-8 4.6a1 1 0 0 0-.5.87v9a1 1 0 0 0 .5.87l8 4.6a1 1 0 0 0 1 0l8-4.6a1 1 0 0 0 .5-.87zM12 4.15L18.04 7.6 12 11.05 5.96 7.6 12 4.15zM5 9.33l6 3.45v6.9l-6-3.45v-6.9zm8 10.35v-6.9l6-3.45v6.9l-6 3.45z"/></svg>' }),
           el('span', { class: 'tile-tx' }, el('b', {}, 'Spare Parts Catalogue'), el('span', { class: 'tile-meta' }, el('small', { id: 'partsMeta' }, 'Search by part or model no. · stock · parts cart'))),
@@ -1823,7 +1943,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         el('a', { class: 'tile', href: '#/errors' },
           el('span', { class: 'tile-ic', html: '<svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>' }),
           el('span', { class: 'tile-tx' }, el('b', {}, 'Error Codes & Fault Finder'), el('span', { class: 'tile-meta' }, el('small', {}, HC.errMeta ? `${HC.errMeta.codes} codes · ${HC.errMeta.series} product series · causes & corrective action` : 'Search error codes by model'))),
-          el('span', { class: 'tile-go', html: '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M9 6l6 6-6 6-1.4-1.4L12.2 12 7.6 7.4z"/></svg>' })))),
+          el('span', { class: 'tile-go', html: '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M9 6l6 6-6 6-1.4-1.4L12.2 12 7.6 7.4z"/></svg>' }))))),
       el('footer', { class: 'home-foot' }, el('span', {}, 'Reports are saved on this phone', drive ? ' and uploaded to Google Drive automatically.' : '.'),
         HC.installAvailable && HC.installAvailable() ? el('button', { type: 'button', class: 'install-link', onclick: () => HC.installPrompt() }, el('span', { html: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 18H7V5h10v14zm-5-1l4-4h-3V8h-2v6H8l4 4z"/></svg>' }), 'Install app') : null,
         el('span', { class: 'corp' }, el('b', {}, 'Rheem'), ' · ', HC.COMPANY, ' · ', el('a', { href: 'mailto:' + HC.CONTACT }, HC.CONTACT)),
@@ -1872,10 +1992,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     $('#pdfModal').hidden = true;
     document.body.classList.toggle('is-login', needLogin);
     document.body.classList.toggle('no-bar', !!(mod && mod.noBar));
-    if (needLogin) { current = null; $('#pageTitle').textContent = 'Rheem'; $('#pageSub').textContent = 'Partner Portal'; document.title = 'Sign in | Rheem Partner Portal'; renderLogin(); return; }
+    if (needLogin) { current = null; $('#pageTitle').textContent = ''; $('#pageSub').textContent = 'Partner Portal'; document.title = 'Sign in | Rheem Partner Portal'; renderLogin(); return; }
     document.body.classList.toggle('is-home', !mod);
     current = mod || null;
-    $('#pageTitle').textContent = mod ? mod.title : 'Rheem';
+    $('#pageTitle').textContent = mod ? mod.title : '';
     $('#pageSub').textContent = mod ? mod.sub : 'Air conditioning & water heating';
     document.title = (mod ? mod.title + ' | ' : '') + 'Rheem Partner Portal';
     if (mod) mod.mount($('#app')); else { renderHome(); if (HC.partsMeta) HC.partsMeta(); }
@@ -1910,6 +2030,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   'use strict';
   const AR = {
     // ---- general UI ----
+    // v7: home search + nameplate scan
+    'Download list:': 'تنزيل القائمة:', 'Excel': 'Excel', 'Excel file downloaded': 'تم تنزيل ملف Excel', 'Download this list as PDF': 'تنزيل هذه القائمة بصيغة PDF', 'Download this list as Excel': 'تنزيل هذه القائمة بصيغة Excel', 'Excel parts list': 'قائمة القطع بصيغة Excel', 'No parts to download': 'لا توجد قطع للتنزيل', 'Scan nameplate': 'مسح لوحة البيانات', 'Scan': 'مسح', 'Search': 'بحث', 'Part or model number': 'رقم القطعة أو الموديل', 'Search spare parts': 'ابحث عن قطع الغيار', 'Take a clear photo of the unit’s data plate (rating label). We read the model and part numbers and show the matching spare parts.': 'التقط صورة واضحة للوحة بيانات الوحدة. سنقرأ رقم الموديل وأرقام القطع ونعرض قطع الغيار المطابقة.', 'Fill the frame with the label': 'اجعل الملصق يملأ الإطار', 'Avoid glare and shadows': 'تجنب الانعكاس والظلال', 'Hold the phone straight and steady': 'أمسك الهاتف بشكل مستقيم وثابت', 'Take or choose photo': 'التقط صورة أو اخترها', 'Reading the nameplate…': 'جارٍ قراءة لوحة البيانات…', 'Try again': 'حاول مرة أخرى', 'Could not read the photo – please try another one.': 'تعذرت قراءة الصورة – يرجى تجربة صورة أخرى.', 'No connection – nameplate scan needs the internet.': 'لا يوجد اتصال – يحتاج مسح لوحة البيانات إلى الإنترنت.', 'Nameplate scan is not switched on yet – the portal back end needs updating.': 'مسح لوحة البيانات غير مفعّل بعد – يجب تحديث الخادم.', 'Could not read the photo – please try again.': 'تعذرت قراءة الصورة – يرجى المحاولة مرة أخرى.', 'Model found': 'تم العثور على الموديل', 'Matching models': 'الموديلات المطابقة', 'Show parts': 'عرض القطع', 'Part numbers found': 'أرقام القطع التي تم العثور عليها', 'No model or part number from the catalogue was found on this label.': 'لم يتم العثور على رقم موديل أو قطعة من الدليل في هذا الملصق.', 'No text could be read – try a sharper photo with less glare.': 'تعذرت قراءة أي نص – جرّب صورة أوضح مع انعكاس أقل.', 'Search for': 'ابحث عن', 'Text read from the label': 'النص المقروء من الملصق', 'Scan another': 'مسح لوحة أخرى',
     'Partner Portal': 'بوابة الشركاء', 'Service Reports': 'تقارير الخدمة', 'Air conditioning & water heating': 'التكييف وتسخين المياه',
     'Spare parts, inspection & commissioning reports. Enter the access code provided to your company.': 'قطع الغيار وتقارير الفحص والتشغيل. أدخل رمز الدخول الخاص بشركتك.',
     'Spare parts, inspection & commissioning reports for Rheem air conditioning and water heating.': 'قطع الغيار وتقارير الفحص والتشغيل لأجهزة Rheem للتكييف وتسخين المياه.',
@@ -4649,6 +4771,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     list: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 5h2v2H3V5zm4 0h14v2H7V5zM3 11h2v2H3v-2zm4 0h14v2H7v-2zm-4 6h2v2H3v-2zm4 0h14v2H7v-2z"/></svg>',
     pdf: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 13h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>',
     print: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 8H5a3 3 0 0 0-3 3v6h4v4h12v-4h4v-6a3 3 0 0 0-3-3zm-3 11H8v-5h8v5zm3-7a1 1 0 1 1 0-2 1 1 0 0 1 0 2zM18 3H6v4h12V3z"/></svg>',
+    xls: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8.2 11h2.1l1.2 2 1.2-2h2.1l-2.2 3.3 2.3 3.7h-2.1l-1.3-2.2-1.3 2.2H8.1l2.3-3.7L8.2 11z"/></svg>',
     ok: '<svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>'
   };
 
@@ -4860,13 +4983,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       el('div', { class: 'p-bar p-mbar', id: 'pModelUI', hidden: true }, modelPicker()),
       el('div', { id: 'pModels', class: 'm-list', hidden: true }),
       el('div', { class: 'p-bar', id: 'pSearchUI' },
-        el('div', { class: 'p-search' }, el('span', { html: ICON.search }), q),
+        el('div', { class: 'p-search' }, el('span', { html: ICON.search }), q, el('button', { type: 'button', class: 'p-scan', title: 'Scan nameplate', 'aria-label': 'Scan nameplate', onclick: () => HC.partsScan() }, el('span', { html: ICON.cam }), el('span', { class: 'lbl' }, 'Scan'))),
         el('div', { class: 'p-filters' },
           el('select', { id: 'pCat', 'aria-label': 'Category', onchange: e => { state.cat = e.target.value; state.shown = PAGE; render(); } }, el('option', { value: '' }, 'All categories')),
           el('select', { id: 'pFam', 'aria-label': 'Model code', onchange: e => { state.fam = e.target.value; state.shown = PAGE; render(); } }, el('option', { value: '' }, 'All model codes')),
           el('div', { class: 'seg small' }, [['', 'All'], ['in', 'In stock'], ['order', 'On order'], ['cart', 'In my cart']].map(([v, l]) => el('button', { type: 'button', 'data-stock': v, onclick: () => { state.stock = v; state.shown = PAGE; render(); } }, l))),
           el('button', { type: 'button', id: 'pClear', class: 'linkbtn', hidden: true, onclick: () => { Object.assign(state, { q: '', cat: '', fam: '', stock: '', shown: PAGE }); render(); } }, 'Clear filters')),
-        el('div', { class: 'p-status' }, el('div', { id: 'pStatus' }), el('span', { id: 'pCount' }))),
+        el('div', { class: 'p-status' }, el('div', { id: 'pStatus' }), el('div', { class: 'p-right' }, el('span', { id: 'pCount' }), el('span', { class: 'p-dl', id: 'pDl' }, el('span', { class: 'p-dl-l' }, 'Download list:'), el('button', { type: 'button', title: 'Download this list as PDF', onclick: () => resultsPdf() }, el('span', { html: ICON.pdf }), 'PDF'), el('button', { type: 'button', title: 'Download this list as Excel', onclick: () => resultsXlsx() }, el('span', { html: ICON.xls }), 'Excel'))))),
       el('div', { id: 'sBrowse', class: 'ms-browse' }, el('p', { class: 'ms-lead' }, 'Browse by product type'), el('div', { id: 'sSecs', class: 'ms-wrap' })),
       el('div', { class: 'p-key', id: 'pKey' }, [['ok', 'In stock'], ['low', 'Low stock'], ['order', 'On order'], ['out', 'Out of stock'], ['ask', 'Ask for availability']].map(([k, l]) => el('span', { class: 'p-flag sm f-' + k }, l))),
       el('div', { id: 'pList', class: 'p-list' }),
@@ -4907,7 +5030,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       oninput: e => { clearTimeout(t); t = setTimeout(() => { state.mq = e.target.value; drawSug(); }, 120); },
       onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); const f = findModels(state.mq)[0]; if (f) { addModel(f.name); state.mq = ''; e.target.value = ''; drawSug(); } } } });
     return el('div', { class: 'm-pick' },
-      el('div', { class: 'p-search' }, el('span', { html: ICON.search }), inp),
+      el('div', { class: 'p-search' }, el('span', { html: ICON.search }), inp, el('button', { type: 'button', class: 'p-scan', title: 'Scan nameplate', 'aria-label': 'Scan nameplate', onclick: () => HC.partsScan() }, el('span', { html: ICON.cam }), el('span', { class: 'lbl' }, 'Scan'))),
       el('div', { id: 'mSug', class: 'm-sug' }),
       el('div', { id: 'mSel', class: 'm-sel' }),
       el('p', { class: 'ms-lead' }, 'Or browse by product type:'),
@@ -4937,6 +5060,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           el('label', {}, el('input', { type: 'checkbox', checked: state.withStock, onchange: e => { state.withStock = e.target.checked; } }), 'Stock')),
         el('div', { class: 'm-actions' },
           el('button', { type: 'button', class: 'primary', onclick: () => pdfFor(chosen, false) }, el('span', { html: ICON.pdf }), chosen.length > 1 ? `PDF – all ${chosen.length} models` : 'PDF parts list'),
+          el('button', { type: 'button', class: 'ghost dark', onclick: () => xlsxFor(chosen) }, el('span', { html: ICON.xls }), chosen.length > 1 ? `Excel – all ${chosen.length} models` : 'Excel'),
           el('button', { type: 'button', class: 'ghost dark', onclick: () => pdfFor(chosen, true) }, el('span', { html: ICON.print }), 'Print')));
     }
     const out = $('#pModels'); out.innerHTML = '';
@@ -4997,18 +5121,114 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         el('div', {}, el('small', { class: 'notr' }, m.fam), el('h3', { class: 'notr' }, m.name), el('span', {}, `${m.parts.length} parts`)),
         el('div', { class: 'm-hbtn' },
           el('button', { type: 'button', title: 'PDF parts list', onclick: () => pdfFor([m], false) }, el('span', { html: ICON.pdf }), 'PDF'),
-          el('button', { type: 'button', title: 'Print', onclick: () => pdfFor([m], true) }, el('span', { html: ICON.print }), 'Print'),
+          el('button', { type: 'button', title: 'Excel parts list', onclick: () => xlsxFor([m]) }, el('span', { html: ICON.xls }), 'Excel'),
+          el('button', { type: 'button', title: 'Print', class: 'm-print', onclick: () => pdfFor([m], true) }, el('span', { html: ICON.print }), 'Print'),
           el('button', { type: 'button', class: 'm-x', 'aria-label': 'Remove', html: ICON.x, onclick: () => removeModel(m.name) }))),
       rows);
   }
 
+  /* ---------------- Excel (.xlsx) parts lists – built in the browser, no library needed ---------------- */
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function zip(files) {   // files: [[name, string]] -> Blob (stored, no compression)
+    const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+    const u16 = v => [v & 255, (v >>> 8) & 255], u32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+    files.forEach(([name, text]) => {
+      const nb = enc.encode(name), db = enc.encode(text), crc = crc32(db);
+      const common = [...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(db.length), ...u32(db.length), ...u16(nb.length), ...u16(0)];
+      const loc = new Uint8Array([...u32(0x04034b50), ...common]);
+      parts.push(loc, nb, db);
+      cen.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...common, ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nb);
+      off += loc.length + nb.length + db.length;
+    });
+    const cenLen = cen.reduce((s, a) => s + a.length, 0);
+    const end = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cenLen), ...u32(off), ...u16(0)]);
+    return new Blob([...parts, ...cen, end], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+  const xesc = s => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const colL = i => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  // sheet: {name, title, sub, cols:[{t, w, num, money}], rows:[[...]]}; styles: 0 normal, 1 bold header, 2 title, 3 money, 4 muted
+  function sheetXml(sh) {
+    const H = 4, last = colL(sh.cols.length - 1);
+    const cell = (v, r, c, st) => {
+      const ref = colL(c) + r;
+      if (v == null || v === '') return st ? `<c r="${ref}" s="${st}"/>` : '';
+      if (typeof v === 'number' && isFinite(v)) return `<c r="${ref}"${st ? ` s="${st}"` : ''}><v>${v}</v></c>`;
+      return `<c r="${ref}" t="inlineStr"${st ? ` s="${st}"` : ''}><is><t xml:space="preserve">${xesc(v)}</t></is></c>`;
+    };
+    const rows = [`<row r="1">${cell(sh.title, 1, 0, 2)}</row>`, `<row r="2">${cell(sh.sub, 2, 0, 4)}</row>`,
+      `<row r="${H}">${sh.cols.map((c, i) => cell(c.t, H, i, 1)).join('')}</row>`];
+    sh.rows.forEach((r, ri) => { const n = H + 1 + ri; rows.push(`<row r="${n}">${r.map((v, i) => cell(v, n, i, sh.cols[i].money && typeof v === 'number' ? 3 : 0)).join('')}</row>`); });
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
+      `<sheetViews><sheetView workbookViewId="0"><pane ySplit="${H}" topLeftCell="A${H + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` +
+      `<cols>${sh.cols.map((c, i) => `<col min="${i + 1}" max="${i + 1}" width="${c.w}" customWidth="1"/>`).join('')}</cols>` +
+      `<sheetData>${rows.join('')}</sheetData><autoFilter ref="A${H}:${last}${H + Math.max(sh.rows.length, 1)}"/></worksheet>`;
+  }
+  function workbook(sheets) {
+    const used = new Set();
+    sheets.forEach(s => { let n = String(s.name || 'Parts').replace(/[\[\]:*?\/\\]/g, '-').slice(0, 31) || 'Parts', b = n, i = 2; while (used.has(n.toLowerCase())) { const suf = ` (${i++})`; n = b.slice(0, 31 - suf.length) + suf; } used.add(n.toLowerCase()); s.name = n; });
+    const files = [
+      ['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+      ['_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${xesc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><definedNames>${sheets.map((s, i) => `<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${xesc(s.name.replace(/'/g, "''"))}'!$A$4:$${colL(s.cols.length - 1)}$${4 + Math.max(s.rows.length, 1)}</definedName>`).join('')}</definedNames></workbook>`],
+      ['xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+      ['xl/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts>` +
+        `<fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="14"/><color rgb="FF0E3F7E"/><name val="Calibri"/></font><font><sz val="10"/><color rgb="FF6B7380"/><name val="Calibri"/></font></fonts>` +
+        `<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE4002B"/><bgColor indexed="64"/></patternFill></fill></fills>` +
+        `<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>` +
+        `<cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>` +
+        `<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`]
+    ];
+    sheets.forEach((s, i) => files.push([`xl/worksheets/sheet${i + 1}.xml`, sheetXml(s)]));
+    return zip(files);
+  }
+  const stockCells = p => { const s = stockOf(p); return [s.t, p.dxb === '' || p.dxb == null ? null : +p.dxb, p.ksa === '' || p.ksa == null ? null : +p.ksa, p.onorder > 0 ? +p.onorder : null]; };
+  const genStamp = () => { const d = new Date(); return `Generated ${HC.fmtDate(HC.todayISO())}, ${HC.pad(d.getHours())}:${HC.pad(d.getMinutes())} · Rheem Partner Portal · ${HC.COMPANY}`; };
+  function saveBlob(blob, name) {
+    const url = URL.createObjectURL(blob), a = el('a', { href: url, download: name, style: 'display:none' });
+    document.body.append(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 30000);
+  }
+  function xlsxFor(list, opt) {
+    try {
+      const o = opt || { price: state.withPrice, stock: state.withStock };
+      const cols = [{ t: '#', w: 5 }, { t: 'Part no.', w: 18 }, { t: 'Description', w: 46 }, { t: 'Category', w: 22 }, { t: 'Qty/unit', w: 9 }];
+      if (o.price) cols.push({ t: 'Price USD', w: 12, money: true });
+      if (o.stock) cols.push({ t: 'Stock', w: 16 }, { t: 'Qty Dubai', w: 10 }, { t: 'Qty Saudi', w: 10 }, { t: 'On order', w: 10 });
+      const sheets = list.map(m => ({ name: m.name, title: `Rheem spare parts list – ${m.name}`, sub: `Model code ${m.fam} · ${m.parts.length} parts · ${genStamp()}`, cols,
+        rows: m.parts.map(({ p, qty }, i) => [i + 1, p.no, p.desc || '', p.cat || '', qty == null ? null : qty].concat(o.price ? [p.price == null ? 'On request' : +p.price] : [], o.stock ? stockCells(p) : [])) }));
+      const name = (list.length === 1 ? HC.fileName(['Rheem_Parts_List', list[0].name]) : HC.fileName(['Rheem_Parts_Lists', list.length + '_models'])).replace(/\.pdf$/, '.xlsx');
+      saveBlob(workbook(sheets), name); HC.toast('Excel file downloaded');
+    } catch (e) { console.error(e); HC.toast('Could not create the Excel file: ' + (e.message || e)); }
+  }
+  // search results (whatever is filtered on the Search parts tab) as Excel or PDF
+  function resultsLabel() {
+    const f = [state.q && `"${state.q.trim()}"`, state.cat, state.fam && `model code ${state.fam}`, state.stock && { in: 'in stock', order: 'on order', cart: 'in my cart' }[state.stock]].filter(Boolean);
+    return f.length ? f.join(' · ') : 'All parts';
+  }
+  function resultsXlsx() {
+    const res = filtered(); if (!res.length) return HC.toast('No parts to download');
+    try {
+      const cols = [{ t: '#', w: 5 }, { t: 'Part no.', w: 18 }, { t: 'Description', w: 46 }, { t: 'Category', w: 22 }, { t: 'Price USD', w: 12, money: true }, { t: 'Stock', w: 16 }, { t: 'Qty Dubai', w: 10 }, { t: 'Qty Saudi', w: 10 }, { t: 'On order', w: 10 }, { t: 'Model codes', w: 22 }, { t: 'Fits models', w: 60 }];
+      const lbl = resultsLabel();
+      const sh = { name: 'Parts', title: `Rheem spare parts – ${lbl}`, sub: `${res.length} parts · ${genStamp()}`, cols,
+        rows: res.map((p, i) => [i + 1, p.no, p.desc || '', p.cat || '', p.price == null ? 'On request' : +p.price].concat(stockCells(p), [p.famList.join(', '), p.modelList.join(', ')])) };
+      saveBlob(workbook([sh]), HC.fileName(['Rheem_Parts', lbl === 'All parts' ? 'All' : lbl]).replace(/\.pdf$/, '.xlsx')); HC.toast('Excel file downloaded');
+    } catch (e) { console.error(e); HC.toast('Could not create the Excel file: ' + (e.message || e)); }
+  }
+  function resultsPdf() {
+    const res = filtered(); if (!res.length) return HC.toast('No parts to download');
+    const lbl = resultsLabel();
+    pdfFor([{ name: lbl === 'All parts' ? 'All parts' : 'Search: ' + lbl, fam: '', sub: `${res.length} parts`, file: ['Rheem_Parts', lbl === 'All parts' ? 'All' : lbl], parts: res.map(p => ({ p, qty: null })) }], false, { price: true, stock: true });
+  }
+  window.__xlsx = { workbook, xlsxFor, resultsXlsx };
+
   /* ---------------- PDF parts list (one model per section, new page per model) ---------------- */
-  async function pdfFor(list, print) {
+  async function pdfFor(list, print, popt) {
     if (!window.jspdf) return HC.toast('PDF library did not load – refresh the page and try again');
     HC.toast('Preparing PDF…');
     try {
-      const doc = await buildPdf(list, { price: state.withPrice, stock: state.withStock });
-      const name = list.length === 1 ? HC.fileName(['Rheem_Parts_List', list[0].name]) : HC.fileName(['Rheem_Parts_Lists', list.length + '_models']);
+      const doc = await buildPdf(list, popt || { price: state.withPrice, stock: state.withStock });
+      const name = list.length === 1 ? HC.fileName(list[0].file || ['Rheem_Parts_List', list[0].name]) : HC.fileName(['Rheem_Parts_Lists', list.length + '_models']);
       const summary = list.length === 1 ? `${list[0].name} - ${list[0].parts.length} parts` : `${list.length} models - ${list.map(m => m.name).join(', ')}`;
       if (print && !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
         const url = URL.createObjectURL(doc.output('blob'));
@@ -5032,6 +5252,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     const cols = [{ k: 'i', t: '#', w: 7 }, { k: 'no', t: 'Part no.', w: 29 }, { k: 'desc', t: 'Description', w: 0 }, { k: 'cat', t: 'Category', w: 31 }, { k: 'qty', t: 'Qty/unit', w: 13, al: 'right' }];
     if (opt.price) cols.push({ k: 'price', t: 'Price USD', w: 19, al: 'right' });
     if (opt.stock) cols.push({ k: 'stock', t: 'Stock', w: 24 });
+    if (list.every(m => m.parts.every(x => x.qty == null))) cols.splice(cols.findIndex(c => c.k === 'qty'), 1);
     cols.find(c => c.k === 'desc').w = CW - cols.reduce((s, c) => s + c.w, 0);
     let x0 = M; cols.forEach(c => { c.x = x0; x0 += c.w; });
     const stockTxt = p => { const s = stockOf(p); return { t: s.k === 'ok' || s.k === 'low' ? `${s.t} (${(p.dxb > 0 ? p.dxb : 0) + (p.ksa > 0 ? p.ksa : 0)})` : s.t, c: C[s.k] || C.muted }; };
@@ -5045,7 +5266,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       else {
         txt('SPARE PARTS LIST', tx, 9.5, { b: true, fs: 9, c: C.sub });
         txt(m.name, tx, 16.5, { b: true, fs: 16, c: C.white });
-        txt(`Model code ${m.fam}  -  ${m.parts.length} parts`, tx, 21, { fs: 8, c: C.sub });
+        txt(m.sub || `Model code ${m.fam}  -  ${m.parts.length} parts`, tx, 21, { fs: 8, c: C.sub });
         txt('GENERATED', W - M, 9.5, { fs: 6.5, c: C.sub, al: 'right' }); txt(dstr, W - M, 14.5, { b: true, fs: 9, c: C.white, al: 'right' });
         txt('Genuine Rheem spare parts', W - M, 20, { fs: 7.5, c: C.sub, al: 'right' });
       }
@@ -5184,6 +5405,142 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   }
 
   /* ---------------- register ---------------- */
+  /* ---------------- nameplate scan (v1) ----------------
+     Photo of the unit's data plate -> back end "scan" (Google Drive OCR) -> text is matched here against model numbers and part numbers.
+     Matching allows for the usual OCR mix-ups (O/0, I/L/1, Z/2, S/5, B/8, G/6), missing dashes and one or two wrong characters. */
+  const CAM = '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>';
+  ICON.cam = CAM;
+  const OCRMAP = { O: '0', Q: '0', I: '1', L: '1', Z: '2', S: '5', B: '8', G: '6' };
+  const fold = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/[OQILZSBG]/g, c => OCRMAP[c]);
+  function lev(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let best = i;
+      for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (cur[j] < best) best = cur[j]; }
+      if (best > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  // candidate codes from the OCR text: single tokens, neighbours joined ("RIAL 018 THK"), and whatever follows MODEL / P/N labels
+  function candidates(text) {
+    const single = new Set(), out = new Map(), add = (s, w) => { const k = String(s).toUpperCase().replace(/[^A-Z0-9]/g, ''); if (k.length >= 5 && k.length <= 24 && /\d/.test(k) && /[A-Z]/.test(k.replace(/[OIL]/g, '')) || (k.length >= 6 && /^\d+$/.test(k))) out.set(k, Math.max(out.get(k) || 0, w)); };
+    String(text || '').split(/\r?\n/).forEach(line => {
+      const lab = line.match(/\b(?:MODEL|MOD|TYPE|P\/?N|PART|ITEM)\b[^:A-Z0-9]*(?:N[O0]\.?|NUMBER|CODE)?\s*[:.#-]?\s*([A-Z0-9][A-Z0-9 \-\/.]{3,30})/i);
+      if (lab) { add(lab[1], 3); add(lab[1].split(/\s{2,}/)[0], 3); }
+      const toks = line.split(/[^A-Za-z0-9\-\/]+/).filter(Boolean);
+      toks.forEach((t, i) => { add(t, 1); single.add(t.toUpperCase().replace(/[^A-Z0-9]/g, '')); if (toks[i + 1]) add(t + toks[i + 1], 1); if (toks[i + 2]) add(t + toks[i + 1] + toks[i + 2], 1); });
+    });
+    return [...out.entries()].map(([k, w]) => ({ k, f: fold(k), w, one: single.has(k) }));
+  }
+  let foldIdx = null;
+  function buildFold() {
+    if (foldIdx && foldIdx.n === models.length + items.length) return foldIdx;
+    foldIdx = { n: models.length + items.length, m: models.filter(m => !m.pseudo).map(m => ({ m, f: fold(m.name) })).filter(x => x.f.length >= 5), p: new Map() };
+    items.forEach(p => { const f = fold(p.no); if (f.length >= 5) { const a = foldIdx.p.get(f) || []; a.push(p); foldIdx.p.set(f, a); } });
+    return foldIdx;
+  }
+  function matchText(text) {
+    const C = candidates(text), X = buildFold(), ms = new Map(), ps = new Map();
+    C.forEach(c => {
+      X.m.forEach(({ m, f }) => {
+        let s = 0;
+        if (c.f === f) s = 100;
+        else if (c.f.length >= 6 && f.length >= 6 && (c.f.startsWith(f) || f.startsWith(c.f))) s = 82 - Math.abs(c.f.length - f.length) * 2;
+        else if (f.length >= 6 && c.f.includes(f)) s = 74 - (c.f.length - f.length);
+        else if (f.length >= 7 && Math.abs(c.f.length - f.length) <= 2) { const d = lev(c.f, f, 2); if (d <= 2) s = 70 - d * 12; }
+        if (s > 0) { s += c.w; if (!ms.has(m.name) || ms.get(m.name).s < s) ms.set(m.name, { m, s, from: c.k }); }
+      });
+      (X.p.get(c.f) || []).forEach(p => { const s = 95 + c.w; if (!ps.has(p.no) || ps.get(p.no).s < s) ps.set(p.no, { p, s }); });
+    });
+    const mm = [...ms.values()].sort((a, b) => b.s - a.s || a.m.name.length - b.m.name.length);
+    const top = mm.length ? mm[0].s : 0;
+    return { models: mm.filter(x => x.s >= Math.min(top, 100) - 18).slice(0, 5), parts: [...ps.values()].sort((a, b) => b.s - a.s).slice(0, 5),
+      words: C.filter(c => (c.w > 1 || c.one) && /\d/.test(c.k) && !/^\d+(HZ|V|PH|KG|W|A)$/.test(c.k) && !/^(MODEL|TYPE|PN|PART|ITEM)/.test(c.k)).sort((a, b) => b.w - a.w || b.k.length - a.k.length).slice(0, 4).map(c => c.k) };
+  }
+  function shrink(file) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
+        const cv = document.createElement('canvas'); cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+        res(cv.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Could not read the photo')); };
+      img.src = url;
+    });
+  }
+  function goModel(name) {
+    closeScan();
+    if (!state.sel.includes(name)) state.sel.push(name);
+    ls.set(LS_MODELS, state.sel); state.view = 'model';
+    if (/^#\/parts/.test(location.hash) && app && document.body.contains(app)) { setView('model'); window.scrollTo(0, 0); }
+    else location.hash = '#/parts';
+  }
+  function goSearch(q) {
+    closeScan();
+    Object.assign(state, { q: q || '', cat: '', fam: '', stock: '', shown: PAGE, view: 'search' });
+    if (/^#\/parts/.test(location.hash) && app && document.body.contains(app)) { const i = $('#pQ'); if (i) i.value = state.q; setView('search'); window.scrollTo(0, 0); }
+    else location.hash = '#/parts';
+  }
+  HC.partsSearch = goSearch;
+  function closeScan() { const s = $('#scanSheet'); if (s) s.remove(); document.body.classList.remove('scan-open'); }
+  function sheet(...kids) {
+    closeScan(); document.body.classList.add('scan-open');
+    const s = el('div', { id: 'scanSheet', class: 'scan-ov', onclick: e => { if (e.target === s) closeScan(); } },
+      el('div', { class: 'scan-box', role: 'dialog', 'aria-label': 'Scan nameplate' },
+        el('div', { class: 'scan-hd' }, el('span', { class: 'scan-hic', html: CAM }), el('b', {}, 'Scan nameplate'), el('button', { type: 'button', class: 'scan-x', 'aria-label': 'Close', html: ICON.x, onclick: closeScan })),
+        el('div', { class: 'scan-bd' }, ...kids)));
+    document.body.append(s); return s;
+  }
+  function pick() {
+    const inp = el('input', { type: 'file', accept: 'image/*', style: 'position:fixed;left:-999px;top:0;opacity:0' });
+    inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.remove(); if (f) runScan(f); });
+    document.body.append(inp); inp.click();
+  }
+  function intro() {
+    sheet(el('div', { class: 'scan-intro' },
+      el('div', { class: 'scan-art', html: '<svg viewBox="0 0 120 80" aria-hidden="true"><rect x="8" y="8" width="104" height="64" rx="6" fill="#fff" stroke="#C9CDD3" stroke-width="2"/><rect x="18" y="20" width="44" height="6" rx="3" fill="#E4002B"/><rect x="18" y="33" width="80" height="4" rx="2" fill="#B8BDC4"/><rect x="18" y="43" width="64" height="4" rx="2" fill="#B8BDC4"/><rect x="18" y="53" width="72" height="4" rx="2" fill="#B8BDC4"/><path d="M2 18V4h14M104 4h14v14M118 62v14h-14M16 76H2V62" fill="none" stroke="#0E3F7E" stroke-width="3"/></svg>' }),
+      el('p', {}, 'Take a clear photo of the unit’s data plate (rating label). We read the model and part numbers and show the matching spare parts.'),
+      el('ul', { class: 'scan-tips' }, el('li', {}, 'Fill the frame with the label'), el('li', {}, 'Avoid glare and shadows'), el('li', {}, 'Hold the phone straight and steady')),
+      el('button', { type: 'button', class: 'scan-main', onclick: pick }, el('span', { html: CAM }), 'Take or choose photo')));
+  }
+  async function runScan(file) {
+    let b64;
+    try { b64 = await shrink(file); } catch (e) { sheet(el('p', { class: 'scan-err' }, 'Could not read the photo – please try another one.'), el('button', { type: 'button', class: 'scan-main', onclick: pick }, el('span', { html: CAM }), 'Try again')); return; }
+    sheet(el('div', { class: 'scan-busy' }, el('img', { class: 'scan-img', src: b64, alt: '' }), el('div', { class: 'scan-spin' }), el('p', {}, 'Reading the nameplate…')));
+    const [, r] = await Promise.all([(async () => { if (!data) { await ensureData(); if (!data) await fetchFresh(false); } })(), HC.api('scan', { image: b64.split(',')[1] }, 90000).catch(() => null)]);
+    if (!$('#scanSheet')) return;   // closed meanwhile
+    if (!r || !r.ok) {
+      const old = r && /unknown action/i.test(r.error || '');
+      sheet(el('img', { class: 'scan-img sm', src: b64, alt: '' }),
+        el('p', { class: 'scan-err' }, !r ? 'No connection – nameplate scan needs the internet.' : old ? 'Nameplate scan is not switched on yet – the portal back end needs updating.' : 'Could not read the photo – please try again.'),
+        el('button', { type: 'button', class: 'scan-main', onclick: pick }, el('span', { html: CAM }), 'Try again'));
+      return;
+    }
+    showResult(b64, r.text || '');
+  }
+  function showResult(b64, text) {
+    const res = data ? matchText(text) : { models: [], parts: [], words: [] };
+    const none = !res.models.length && !res.parts.length;
+    sheet(
+      el('img', { class: 'scan-img sm', src: b64, alt: '' }),
+      res.models.length ? el('div', { class: 'scan-grp' }, el('h4', {}, res.models.length === 1 ? 'Model found' : 'Matching models'),
+        res.models.map((x, i) => el('button', { type: 'button', class: 'scan-hit' + (i === 0 ? ' best' : ''), onclick: () => goModel(x.m.name) },
+          el('span', { class: 'scan-hit-tx' }, el('b', { class: 'notr' }, x.m.name), el('small', {}, el('span', { class: 'notr' }, x.m.fam), ` · ${x.m.parts.length} parts`)),
+          el('span', { class: 'scan-hit-go' }, 'Show parts')))) : null,
+      res.parts.length ? el('div', { class: 'scan-grp' }, el('h4', {}, 'Part numbers found'),
+        res.parts.map(x => el('button', { type: 'button', class: 'scan-hit', onclick: () => goSearch(x.p.no) },
+          el('span', { class: 'scan-hit-tx' }, el('b', { class: 'notr' }, x.p.no), el('small', {}, x.p.desc || '')), el('span', { class: 'scan-hit-go' }, 'Open')))) : null,
+      none ? el('p', { class: 'scan-err' }, text.trim() ? 'No model or part number from the catalogue was found on this label.' : 'No text could be read – try a sharper photo with less glare.') : null,
+      none && res.words.length ? el('div', { class: 'scan-grp' }, el('h4', {}, 'Search for'), el('div', { class: 'scan-words' }, res.words.map(w => el('button', { type: 'button', class: 'scan-word notr', onclick: () => goSearch(w) }, w)))) : null,
+      text.trim() ? el('details', { class: 'scan-txt' }, el('summary', {}, 'Text read from the label'), el('pre', { class: 'notr' }, text.trim().slice(0, 1500))) : null,
+      el('button', { type: 'button', class: 'scan-alt', onclick: pick }, el('span', { html: CAM }), 'Scan another'));
+  }
+  HC.partsScan = intro;
+  window.__scan = { matchText, candidates, fold };
   HC.partsMeta = async () => {
     const m = $('#partsMeta'); if (!m) return;
     const d = await idb.get('parts'); if (d && d.parts) m.textContent = `${d.parts.length.toLocaleString()} parts · updated ${fmtUpdated(d.updated)}`;
