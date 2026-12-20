@@ -908,73 +908,113 @@ button.primary,.primary{background:var(--mea-red);border-color:var(--mea-red);bo
 #pageTitle:empty{display:none}
 body.is-home .topbar .titles p,body.is-login .topbar .titles p{display:block;margin:0;font-size:17px;font-weight:500;line-height:1.25;color:#2F3640;letter-spacing:.01em;white-space:normal;border-left:3px solid var(--mea-red);padding-left:12px}
 @media (max-width:560px){body.is-home .topbar .titles p,body.is-login .topbar .titles p{font-size:14.5px;padding-left:10px}}
-/* hero: navy card with search + scan */
-.hm .hero{margin:16px 0 0;padding:30px 30px 30px;border-radius:16px;background:radial-gradient(circle at 88% 12%,rgba(255,255,255,.10) 0 90px,transparent 91px),radial-gradient(circle at 96% 100%,rgba(228,0,43,.28) 0 120px,transparent 121px),linear-gradient(135deg,#082A55 0%,#0E3F7E 58%,#1556A6 100%);color:#fff;border:0;box-shadow:0 16px 36px rgba(8,42,85,.22);display:flex;align-items:center;gap:26px;position:relative;overflow:hidden}
-.hm .hero::before,.hm .hero::after{display:none}
-.hm .hero-tx{flex:1;min-width:0;max-width:none;padding:0!important}
-.hm .hx-kick{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px!important;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff!important;font:600 11.5px/1 var(--font)!important;letter-spacing:.18em;text-transform:uppercase}
-.hm .hx-kick::before{content:"";width:7px;height:7px;border-radius:50%;background:#FF3B5C;box-shadow:0 0 0 3px rgba(255,59,92,.25)}
-.hm .hero h2.mea-h{margin:0;font:300 34px/1.08 var(--font);text-transform:uppercase;letter-spacing:-.2px;color:#fff}
-.hm .hero h2.mea-h span{display:block}
-.hm .hero h2.mea-h span:nth-child(2){font-weight:700}
-.hm .hero h2.mea-h span:nth-child(2)::after{content:"";display:block;width:54px;height:4px;border-radius:2px;background:var(--mea-red);margin:8px 0 6px}
-.hm .hero p.hx-welcome{margin:14px 0 0!important;padding:0!important;color:#CFDAEB!important;font-size:14.5px;line-height:1.5;max-width:560px}
-.hx-search{display:flex;align-items:center;gap:6px;margin-top:20px;background:#fff;border-radius:12px;padding:5px 5px 5px 14px;box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:600px}
-.hx-sic{color:#8A919C;display:grid;place-items:center;flex:none}
-.hx-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px;padding:11px 4px;color:#1F2A37}
-.hx-go{flex:none;border:0;border-radius:9px;background:var(--mea-red);color:#fff;font:600 15px/1 var(--font);padding:13px 20px;cursor:pointer}
-.hx-go:hover{background:#C4001F}
-.hx-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.hx-scan,.hx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 18px;font:600 14.5px/1 var(--font);cursor:pointer;text-decoration:none;transition:background .15s,transform .1s}
-.hx-scan{background:#fff;color:#0E3F7E;border:0}
-.hx-scan:hover{background:#EAF1FB}
-.hx-scan span{display:grid;place-items:center;color:var(--mea-red)}
-.hx-btn{background:transparent;color:#fff!important;border:1.5px solid rgba(255,255,255,.55)}
-.hx-btn:hover{background:rgba(255,255,255,.10)}
-.hx-scan:active,.hx-btn:active,.hx-go:active{transform:scale(.97)}
-.hm .mea-circle{position:relative;right:auto;top:auto;flex:none;width:210px;height:210px;border:0;border-radius:50%;padding:12px;background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
-.hm .mea-circle svg{background:#fff;border-radius:50%}
-/* stats */
-.hm .stats{margin:14px 0 0;gap:12px}
-.hm .stat{border:1px solid #E6E9EF;border-radius:12px;box-shadow:0 2px 10px rgba(8,42,85,.05);padding:14px}
-.hm .stat-ic{border-radius:10px;background:#EEF3FA;color:#0E3F7E}
-.hm .stat.ok .stat-ic{background:#E3F4E8;color:#1E8E3E}.hm .stat.warn .stat-ic{background:#FDF3DC;color:#B57E00}
-/* tool cards: three across on wide screens */
-.hm .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-.hm .tgroup{margin:0;display:flex;flex-direction:column}
-.hm .tgroup h3{background:none!important;box-shadow:none!important;padding:0!important;margin:0 0 10px 2px!important;color:#6B7380!important;font:600 11.5px/1 var(--font)!important;letter-spacing:.16em!important;text-transform:uppercase;display:flex;align-items:center;gap:8px;border-radius:0}
-.hm .tgroup h3::before{content:"";width:16px;height:3px;border-radius:2px;background:var(--mea-red)}
-.hm .tgroup h3::after{display:none!important}
-.hm .tiles{display:flex;flex:1}
-.hm .tile{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:20px;border:1px solid #E6E9EF;border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(8,42,85,.05);position:relative;transition:transform .15s,box-shadow .15s,border-color .15s}
-.hm .tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(8,42,85,.12);border-color:#D3DAE5}
-.hm .tile-ic,.hm .tile-ic.red{width:54px;height:54px;border-radius:14px;background:#FDE8EC;color:var(--mea-red);box-shadow:none}
-.hm .tgroup:nth-child(2) .tile-ic{background:#E7EEF8;color:#0E3F7E}
-.hm .tgroup:nth-child(3) .tile-ic{background:#FFF1DB;color:#C26A00}
-.hm .tile-tx b{color:#1F2A37;text-transform:none;font-weight:700;font-size:16.5px;letter-spacing:0;line-height:1.3}
-.hm .tile-meta small{color:#6B7380;font-weight:500;font-size:12.5px;line-height:1.45}
-.hm .tile-go{position:absolute;top:18px;right:16px;width:34px;height:34px;border-radius:50%;background:#F3F5F8;color:var(--mea-red);display:grid;place-items:center;transition:background .15s,color .15s}
-.hm .tile:hover .tile-go{background:var(--mea-red);color:#fff}
-@media (max-width:860px){.hm .tgrid{grid-template-columns:1fr;gap:18px}.hm .tile{flex-direction:row;align-items:center;padding:16px 54px 16px 16px}.hm .tile-go{top:50%;margin-top:-17px}}
+/* home hero: Rheem MEA look – white, light uppercase headline, red pill buttons */
+.hm .hero{padding:30px 16px 28px;border-bottom:1px solid var(--mea-line)}
+.hm .stats{margin:18px 0 6px}
+.hm .hx-kick{margin:0 0 12px!important;font:400 13px/1.2 var(--font)!important;letter-spacing:.32em;text-transform:uppercase;color:var(--mea-red)!important}
+.hm .hero p.hx-welcome{color:#555;padding-right:0!important;max-width:560px}
+.hx-search{display:flex;align-items:center;gap:8px;margin-top:18px;max-width:560px;background:#fff;border:1px solid #CFCFCF;border-radius:3px;padding:4px 4px 4px 12px}
+.hx-search:focus-within{border-color:#8A8C8E;box-shadow:0 0 0 3px rgba(0,0,0,.05)}
+.hx-sic{color:#8A8C8E;display:grid;place-items:center;flex:none}
+.hx-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px;padding:10px 2px;color:#3A3A3A}
+.hx-go{flex:none;border:0;border-radius:999px;background:var(--mea-red);color:#fff;font:500 14px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;padding:11px 22px;cursor:pointer;transition:background .15s}
+.hx-go:hover{background:#B5001F}
+.hx-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hx-scan,.hx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--mea-red);border-radius:999px;padding:9px 22px;font:400 15px/1.2 var(--font);text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.hx-scan{background:var(--mea-red);color:#fff}
+.hx-scan:hover{background:#B5001F;border-color:#B5001F}
+.hx-scan span{display:grid;place-items:center}
+.hx-btn{background:#fff;color:var(--mea-red)!important}
+.hx-btn:hover{background:var(--mea-red);color:#fff!important}
+/* tool tiles: same white MEA tiles, three across on wide screens */
+.hm .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hm .tgroup{display:flex;flex-direction:column}
+.hm .tiles{flex:1;grid-template-columns:1fr}
+.hm .tile{height:100%;box-sizing:border-box;align-items:flex-start}
+.hm .tile-meta em:empty{display:none}
+@media (max-width:860px){.hm .tgrid{grid-template-columns:1fr;gap:0}.hm .tile{align-items:center}}
 @media (max-width:560px){
-  .hm .hero{margin:12px 0 0;padding:22px 18px;border-radius:14px;display:block}
+  .hm .hero{padding:20px 16px 22px;display:block}
   .hm .mea-circle{display:none}
-  .hm .hero h2.mea-h{font-size:25px}
-  .hm .hero p.hx-welcome{font-size:13.5px;padding-right:0!important}
-  .hx-search{margin-top:16px;padding-left:10px}
-  .hx-go{padding:12px 14px}
+  .hx-search{margin-top:14px}
+  .hx-go{padding:11px 14px}
   .hx-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .hx-scan,.hx-btn{padding:12px 8px;font-size:14px}
-  .hm .stats{gap:8px}
-  .hm .stat{padding:10px}
+  .hx-scan,.hx-btn{padding:9px 8px;font-size:14px}
 }
-.p-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto}
-.p-dl{display:inline-flex;align-items:center;gap:6px}
-.p-dl-l{font-size:12.5px;color:#6B7380}
-.p-dl button{display:inline-flex;align-items:center;gap:4px;border:1px solid #D3D9E1;background:#fff;color:#0E3F7E;border-radius:6px;padding:5px 9px;font:600 12.5px/1 var(--font);cursor:pointer}
-.p-dl button span{display:grid;color:var(--mea-red)}
-.p-dl button:hover{border-color:#0E3F7E}
-@media (max-width:520px){.p-right{margin-left:0;width:100%;justify-content:space-between}.m-hbtn .m-print{display:none}}
+/* ---------- Sales Analytics (restricted) ---------- */
+.sa-lockbox{max-width:440px;margin:40px auto 20px;background:#fff;border:1px solid var(--mea-line);border-top:4px solid var(--mea-red);border-radius:6px;padding:30px 26px 22px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.sa-lockic{width:60px;height:60px;border-radius:50%;background:#F2F2F2;color:var(--mea-red);display:grid;place-items:center;margin:0 auto 12px}
+.sa-lockic svg{width:28px;height:28px}
+.sa-kick{margin:0;color:var(--mea-red);letter-spacing:.32em;text-transform:uppercase;font-size:12.5px}
+.sa-lockbox h2{margin:6px 0 8px;font:300 28px/1.1 var(--font);text-transform:uppercase;color:#3A3A3A}
+.sa-lead{color:#555;font-size:14.5px;line-height:1.5;margin:0 0 18px}
+.sa-form{display:flex;flex-direction:column;gap:12px}
+.sa-form .p-search{text-align:left}
+.sa-unlock,.sa-go,.sa-lockbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--mea-red);background:var(--mea-red);color:#fff;border-radius:999px;padding:11px 22px;font:500 15px/1 var(--font);cursor:pointer}
+.sa-unlock:disabled{opacity:.6}
+.sa-unlock span,.sa-lockbtn span{display:grid}.sa-unlock svg,.sa-lockbtn svg{width:18px;height:18px}
+.sa-lockbtn{background:#fff;color:var(--mea-red);padding:8px 16px;font-size:14px;flex:none}
+.sa-lockbtn:hover{background:var(--mea-red);color:#fff}
+.sa-go{padding:8px 18px;font-size:14px;margin:4px 0}
+.sa-err{background:#FDECEE;color:#B5001F;border-radius:4px;padding:10px 12px;font-size:14px;margin:12px 0 0}
+.sa-note{font-size:12px;color:#8A8C8E;margin:16px 0 0}
+.sa-bar{position:relative;margin-top:14px}
+.sa-sug{position:absolute;left:0;right:0;top:100%;z-index:20;background:#fff;border:1px solid var(--mea-line);border-top:0;box-shadow:0 10px 24px rgba(0,0,0,.10);max-height:340px;overflow:auto}
+.sa-sug:empty{display:none}
+.sa-sopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;border:0;border-bottom:1px solid #F0F0F0;background:#fff;padding:10px 14px;text-align:left;cursor:pointer;font:inherit}
+.sa-sopt:hover{background:#FAFAFA}.sa-sopt b{color:var(--mea-red)}.sa-sopt small{color:#6B7380;font-size:12.5px}
+.sa-phead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:22px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--mea-line)}
+.sa-phead h3{margin:0;font-size:24px;color:var(--mea-red);font-weight:500}
+.sa-phead p{margin:2px 0;color:#3A3A3A;font-size:15px}.sa-phead small{color:#8A8C8E;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.sa-f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sa-f small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6B7380}
+.sa-f select{border:1px solid #CFCFCF;border-radius:3px;padding:9px 10px;font-size:14.5px;background:#fff;max-width:100%;min-width:180px}
+.sa-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px;align-items:end;padding:14px;background:#FAFAFA;border:1px solid var(--mea-line);border-radius:4px}
+.sa-filters .sa-f select{min-width:0;width:100%}
+.sa-clear{justify-self:start}
+.sa-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.sa-kpi{background:#fff;border:1px solid var(--mea-line);border-left:4px solid var(--mea-red);border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.sa-kpi small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6B7380}
+.sa-kpi b{font-size:22px;font-weight:500;color:#3A3A3A}
+.sa-card{background:#fff;border:1px solid var(--mea-line);border-radius:4px;padding:16px;margin-bottom:14px;min-width:0}
+.sa-card h4{margin:0 0 12px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#3A3A3A;font-weight:600;display:flex;align-items:center;gap:8px}
+.sa-card h4::before{content:"";width:16px;height:3px;background:var(--mea-red);border-radius:2px}
+.sa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.sa-wide{grid-column:1/-1}
+.sa-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sa-t{width:100%;border-collapse:collapse;font-size:14px}
+.sa-t th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B7380;font-weight:600;padding:8px 10px;border-bottom:2px solid #E6E6E6;white-space:nowrap;background:#FAFAFA}
+.sa-t td{padding:9px 10px;border-bottom:1px solid #F0F0F0;vertical-align:top;color:#3A3A3A}
+.sa-t .r{text-align:right;white-space:nowrap}
+.sa-t.sm td{font-size:13px;padding:7px 10px}
+.sa-t tbody tr:hover{background:#FAFAFA}
+.sa-click{cursor:pointer}.sa-click:hover td b{color:var(--mea-red)}
+.sa-sub{display:block;color:#8A8C8E;font-size:11.5px;margin-top:2px}
+.sa-link{border:0;background:none;padding:0;color:var(--mea-red);font:inherit;text-align:left;cursor:pointer}
+.sa-link:hover{text-decoration:underline}
+.sa-hint{font-size:12.5px;color:#8A8C8E;margin:10px 0 0}
+.sa-blist{display:flex;flex-direction:column;gap:2px}
+.sa-brow{display:flex;align-items:center;gap:10px;border:0;background:none;padding:7px 4px;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:3px;width:100%}
+.sa-brow:hover:not(:disabled){background:#FAFAFA}.sa-brow:disabled{cursor:default}
+.sa-bn{width:20px;color:#8A8C8E;font-size:12.5px;flex:none;text-align:right}
+.sa-bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sa-bt b{font-weight:500;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sa-bt small{font-size:11.5px;color:#8A8C8E}
+.sa-bt i{display:block;height:5px;border-radius:3px;background:var(--mea-red)}
+.sa-bv{flex:none;display:flex;flex-direction:column;align-items:flex-end;min-width:76px}
+.sa-bv b{font-size:13.5px;font-weight:600}.sa-bv small{font-size:11px;color:#8A8C8E}
+.sa-chart svg{width:100%;height:auto;display:block}
+.sa-chart .ax{font-size:11px;fill:#8A8C8E}.sa-chart .lb{font-size:12.5px;fill:#3A3A3A;font-weight:600}
+.sa-chart .bv{font-size:11px;fill:#B5001F;font-weight:600}.sa-chart .bv.in{fill:#fff}.sa-chart .lv{font-size:11px;fill:#3A3A3A;font-weight:600}
+.sa-leg{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#555;margin-bottom:6px}
+.sa-leg .k{display:inline-block;width:14px;height:10px;border-radius:2px;background:var(--mea-red)}
+.sa-leg .k.line{height:3px;background:#3A3A3A;margin-left:12px}
+.sa-did{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.sa-chip{border:1px solid #CFCFCF;background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--mea-red);font:500 13px/1 var(--font)}
+.sa-wrap .p-hero{align-items:center}
+.tile-sales .tile-ic{color:var(--mea-red)!important}
+@media (max-width:860px){.sa-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.sa-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.sa-filters{grid-template-columns:1fr 1fr;gap:10px;padding:10px}.sa-phead .sa-f select{min-width:0;width:100%}.sa-phead .sa-f{width:100%}.sa-kpi b{font-size:18px}.sa-lockbox{margin-top:20px;padding:24px 18px}}
 /* parts search: scan button */
 .p-scan{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-left:1px solid #E1E4E8;background:transparent;color:var(--mea-red);font:600 14px/1 var(--font);padding:8px 2px 8px 12px;margin-left:4px;cursor:pointer}
 .p-scan:hover{color:#B5001F}
@@ -982,12 +1022,12 @@ body.is-home .topbar .titles p,body.is-login .topbar .titles p{display:block;mar
 /* scan sheet */
 body.scan-open{overflow:hidden}
 .scan-ov{position:fixed;inset:0;z-index:1000;background:rgba(10,20,35,.55);display:flex;align-items:flex-end;justify-content:center;animation:scanFade .15s ease}
-.scan-box{background:#fff;width:100%;max-width:520px;max-height:92vh;display:flex;flex-direction:column;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:scanUp .2s ease}
-@media (min-width:600px){.scan-ov{align-items:center}.scan-box{border-radius:18px}}
+.scan-box{background:#fff;width:100%;max-width:520px;max-height:92vh;display:flex;flex-direction:column;border-radius:6px 6px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:scanUp .2s ease}
+@media (min-width:600px){.scan-ov{align-items:center}.scan-box{border-radius:6px}}
 @keyframes scanFade{from{opacity:0}}@keyframes scanUp{from{transform:translateY(40px);opacity:.4}}
 .scan-hd{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid #EEF0F3}
 .scan-hd b{flex:1;font-size:17px;color:#1F2A37}
-.scan-hic{width:34px;height:34px;border-radius:10px;background:#FDE8EC;color:var(--mea-red);display:grid;place-items:center}
+.scan-hic{width:34px;height:34px;border-radius:50%;background:#FDE8EC;color:var(--mea-red);display:grid;place-items:center}
 .scan-x{border:0;background:#F3F5F8;color:#444;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
 .scan-bd{padding:16px 18px 22px;overflow:auto}
 .scan-intro{text-align:center}
@@ -995,10 +1035,10 @@ body.scan-open{overflow:hidden}
 .scan-intro p{color:#4A5260;font-size:14.5px;line-height:1.5;margin:0 0 12px}
 .scan-tips{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .scan-tips li{background:#F3F5F8;border-radius:999px;padding:6px 11px;font-size:12.5px;color:#4A5260}
-.scan-main,.scan-alt{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:14px;font:600 15.5px/1 var(--font);cursor:pointer}
+.scan-main,.scan-alt{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px;font:600 15.5px/1 var(--font);cursor:pointer}
 .scan-main{border:0;background:var(--mea-red);color:#fff}
 .scan-main span{display:grid;color:#fff}
-.scan-alt{margin-top:14px;background:#fff;color:#0E3F7E;border:1.5px solid #CBD5E3}
+.scan-alt{margin-top:14px;background:#fff;color:var(--mea-red);border:2px solid var(--mea-red)}
 .scan-alt span{display:grid;color:var(--mea-red)}
 .scan-busy{text-align:center;padding:6px 0}
 .scan-busy p{color:#4A5260;margin:12px 0 0}
@@ -1009,16 +1049,16 @@ body.scan-open{overflow:hidden}
 .scan-err{background:#FFF6E5;color:#7A5200;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45;margin:0 0 14px}
 .scan-grp{margin:0 0 14px}
 .scan-grp h4{margin:0 0 8px;font:600 11.5px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#6B7380}
-.scan-hit{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit}
-.scan-hit:hover{border-color:#0E3F7E}
+.scan-hit{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1px solid var(--mea-line);border-radius:4px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit}
+.scan-hit:hover{border-color:#3A3A3A}
 .scan-hit.best{border:2px solid var(--mea-red);background:#FFF8F9}
 .scan-hit-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .scan-hit-tx b{font-size:16px;color:#1F2A37}
 .scan-hit-tx small{font-size:12.5px;color:#6B7380;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.scan-hit-go{flex:none;background:var(--mea-red);color:#fff;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600}
-.scan-hit:not(.best) .scan-hit-go{background:#F3F5F8;color:#0E3F7E}
+.scan-hit-go{flex:none;background:var(--mea-red);color:#fff;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600}
+.scan-hit:not(.best) .scan-hit-go{background:#F3F5F8;color:#3A3A3A}
 .scan-words{display:flex;flex-wrap:wrap;gap:8px}
-.scan-word{border:1px solid #CBD5E3;background:#fff;color:#0E3F7E;border-radius:999px;padding:8px 14px;font:600 14px/1 var(--font);cursor:pointer}
+.scan-word{border:1px solid #CFCFCF;background:#fff;color:#3A3A3A;border-radius:999px;padding:8px 14px;font:600 14px/1 var(--font);cursor:pointer}
 .scan-txt{margin-top:4px;font-size:13px;color:#6B7380}
 .scan-txt summary{cursor:pointer;padding:6px 0}
 .scan-txt pre{white-space:pre-wrap;word-break:break-word;background:#F6F7F9;border-radius:8px;padding:10px;font-size:12px;color:#333;max-height:180px;overflow:auto}
@@ -1944,6 +1984,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           el('span', { class: 'tile-ic', html: '<svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>' }),
           el('span', { class: 'tile-tx' }, el('b', {}, 'Error Codes & Fault Finder'), el('span', { class: 'tile-meta' }, el('small', {}, HC.errMeta ? `${HC.errMeta.codes} codes · ${HC.errMeta.series} product series · causes & corrective action` : 'Search error codes by model'))),
           el('span', { class: 'tile-go', html: '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M9 6l6 6-6 6-1.4-1.4L12.2 12 7.6 7.4z"/></svg>' }))))),
+      HC.session && HC.session.sales ? el('section', { class: 'tgroup tg-sales' }, el('h3', {}, 'Sales Analytics'), el('div', { class: 'tiles' },
+        el('a', { class: 'tile tile-sales', href: '#/sales' }, el('span', { class: 'tile-ic', html: '<svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M3 3h2v16h16v2H3V3zm4 10h3v5H7v-5zm5-6h3v11h-3V7zm5 3h3v8h-3v-8z"/></svg>' }),
+          el('span', { class: 'tile-tx' }, el('b', {}, 'Sales Analytics'), el('span', { class: 'tile-meta' }, el('small', {}, 'Restricted · password required · sales history by part, customer and region'))),
+          el('span', { class: 'tile-go', html: '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M9 6l6 6-6 6-1.4-1.4L12.2 12 7.6 7.4z"/></svg>' })))) : null,
       el('footer', { class: 'home-foot' }, el('span', {}, 'Reports are saved on this phone', drive ? ' and uploaded to Google Drive automatically.' : '.'),
         HC.installAvailable && HC.installAvailable() ? el('button', { type: 'button', class: 'install-link', onclick: () => HC.installPrompt() }, el('span', { html: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 18H7V5h10v14zm-5-1l4-4h-3V8h-2v6H8l4 4z"/></svg>' }), 'Install app') : null,
         el('span', { class: 'corp' }, el('b', {}, 'Rheem'), ' · ', HC.COMPANY, ' · ', el('a', { href: 'mailto:' + HC.CONTACT }, HC.CONTACT)),
@@ -2031,7 +2075,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   const AR = {
     // ---- general UI ----
     // v7: home search + nameplate scan
-    'Download list:': 'تنزيل القائمة:', 'Excel': 'Excel', 'Excel file downloaded': 'تم تنزيل ملف Excel', 'Download this list as PDF': 'تنزيل هذه القائمة بصيغة PDF', 'Download this list as Excel': 'تنزيل هذه القائمة بصيغة Excel', 'Excel parts list': 'قائمة القطع بصيغة Excel', 'No parts to download': 'لا توجد قطع للتنزيل', 'Scan nameplate': 'مسح لوحة البيانات', 'Scan': 'مسح', 'Search': 'بحث', 'Part or model number': 'رقم القطعة أو الموديل', 'Search spare parts': 'ابحث عن قطع الغيار', 'Take a clear photo of the unit’s data plate (rating label). We read the model and part numbers and show the matching spare parts.': 'التقط صورة واضحة للوحة بيانات الوحدة. سنقرأ رقم الموديل وأرقام القطع ونعرض قطع الغيار المطابقة.', 'Fill the frame with the label': 'اجعل الملصق يملأ الإطار', 'Avoid glare and shadows': 'تجنب الانعكاس والظلال', 'Hold the phone straight and steady': 'أمسك الهاتف بشكل مستقيم وثابت', 'Take or choose photo': 'التقط صورة أو اخترها', 'Reading the nameplate…': 'جارٍ قراءة لوحة البيانات…', 'Try again': 'حاول مرة أخرى', 'Could not read the photo – please try another one.': 'تعذرت قراءة الصورة – يرجى تجربة صورة أخرى.', 'No connection – nameplate scan needs the internet.': 'لا يوجد اتصال – يحتاج مسح لوحة البيانات إلى الإنترنت.', 'Nameplate scan is not switched on yet – the portal back end needs updating.': 'مسح لوحة البيانات غير مفعّل بعد – يجب تحديث الخادم.', 'Could not read the photo – please try again.': 'تعذرت قراءة الصورة – يرجى المحاولة مرة أخرى.', 'Model found': 'تم العثور على الموديل', 'Matching models': 'الموديلات المطابقة', 'Show parts': 'عرض القطع', 'Part numbers found': 'أرقام القطع التي تم العثور عليها', 'No model or part number from the catalogue was found on this label.': 'لم يتم العثور على رقم موديل أو قطعة من الدليل في هذا الملصق.', 'No text could be read – try a sharper photo with less glare.': 'تعذرت قراءة أي نص – جرّب صورة أوضح مع انعكاس أقل.', 'Search for': 'ابحث عن', 'Text read from the label': 'النص المقروء من الملصق', 'Scan another': 'مسح لوحة أخرى',
+    'Sales Analytics': 'تحليلات المبيعات', 'Restricted': 'مقيّد', 'Restricted · Rheem internal': 'مقيّد · داخلي لريم', 'Unlock': 'فتح', 'Lock': 'قفل', 'Sales password': 'كلمة مرور المبيعات', 'Sales history by part, customer and region. Enter the sales password to continue.': 'سجل المبيعات حسب القطعة والعميل والمنطقة. أدخل كلمة مرور المبيعات للمتابعة.', 'Every unlock is logged. The section locks itself after 30 minutes without use.': 'يتم تسجيل كل عملية فتح. يُقفل هذا القسم تلقائياً بعد 30 دقيقة دون استخدام.', 'Enter the password.': 'أدخل كلمة المرور.', 'Wrong password.': 'كلمة مرور خاطئة.', 'Part history': 'سجل القطعة', 'Top sellers': 'الأكثر مبيعاً', 'Show': 'عرض', 'Customer': 'العميل', 'Year': 'السنة', 'Region': 'المنطقة', 'Division': 'القسم', 'Product class': 'فئة المنتج', 'Rank by': 'الترتيب حسب', 'Revenue': 'الإيرادات', 'Qty sold': 'الكمية المباعة', 'Avg unit price': 'متوسط سعر الوحدة', 'Order lines': 'بنود الطلبات', 'Customers': 'العملاء', 'Parts': 'القطع', 'By year': 'حسب السنة', 'Top customers': 'أهم العملاء', 'By region': 'حسب المنطقة', 'By country': 'حسب الدولة', 'By product class': 'حسب فئة المنتج', 'Quantity and average price per year': 'الكمية ومتوسط السعر لكل سنة', 'By customer – qty @ average price': 'حسب العميل – الكمية @ متوسط السعر', 'Enter a part number to see who bought it, how many and at what price – year by year.': 'أدخل رقم القطعة لمعرفة من اشتراها وكم الكمية وبأي سعر – سنة بسنة.', 'Tap a part to see its full history by customer and year.': 'اضغط على قطعة لعرض سجلها الكامل حسب العميل والسنة.', 'No sales match these filters.': 'لا توجد مبيعات تطابق هذه الفلاتر.', 'All years': 'كل السنوات', 'All regions': 'كل المناطق', 'All countries': 'كل الدول', 'All customers': 'كل العملاء', 'All divisions': 'كل الأقسام', 'All classes': 'كل الفئات', 'Restricted · password required · sales history by part, customer and region': 'مقيّد · يتطلب كلمة مرور · سجل المبيعات حسب القطعة والعميل والمنطقة', 'Sales analytics is not available for this access code.': 'تحليلات المبيعات غير متاحة لرمز الدخول هذا.', 'Excel': 'Excel', 'Excel file downloaded': 'تم تنزيل ملف Excel', 'Excel parts list': 'قائمة القطع بصيغة Excel', 'Select a model first': 'اختر موديلاً أولاً', 'Scan nameplate': 'مسح لوحة البيانات', 'Scan': 'مسح', 'Search': 'بحث', 'Part or model number': 'رقم القطعة أو الموديل', 'Search spare parts': 'ابحث عن قطع الغيار', 'Take a clear photo of the unit’s data plate (rating label). We read the model and part numbers and show the matching spare parts.': 'التقط صورة واضحة للوحة بيانات الوحدة. سنقرأ رقم الموديل وأرقام القطع ونعرض قطع الغيار المطابقة.', 'Fill the frame with the label': 'اجعل الملصق يملأ الإطار', 'Avoid glare and shadows': 'تجنب الانعكاس والظلال', 'Hold the phone straight and steady': 'أمسك الهاتف بشكل مستقيم وثابت', 'Take or choose photo': 'التقط صورة أو اخترها', 'Reading the nameplate…': 'جارٍ قراءة لوحة البيانات…', 'Try again': 'حاول مرة أخرى', 'Could not read the photo – please try another one.': 'تعذرت قراءة الصورة – يرجى تجربة صورة أخرى.', 'No connection – nameplate scan needs the internet.': 'لا يوجد اتصال – يحتاج مسح لوحة البيانات إلى الإنترنت.', 'Nameplate scan is not switched on yet – the portal back end needs updating.': 'مسح لوحة البيانات غير مفعّل بعد – يجب تحديث الخادم.', 'Could not read the photo – please try again.': 'تعذرت قراءة الصورة – يرجى المحاولة مرة أخرى.', 'Model found': 'تم العثور على الموديل', 'Matching models': 'الموديلات المطابقة', 'Show parts': 'عرض القطع', 'Part numbers found': 'أرقام القطع التي تم العثور عليها', 'No model or part number from the catalogue was found on this label.': 'لم يتم العثور على رقم موديل أو قطعة من الدليل في هذا الملصق.', 'No text could be read – try a sharper photo with less glare.': 'تعذرت قراءة أي نص – جرّب صورة أوضح مع انعكاس أقل.', 'Search for': 'ابحث عن', 'Text read from the label': 'النص المقروء من الملصق', 'Scan another': 'مسح لوحة أخرى',
     'Partner Portal': 'بوابة الشركاء', 'Service Reports': 'تقارير الخدمة', 'Air conditioning & water heating': 'التكييف وتسخين المياه',
     'Spare parts, inspection & commissioning reports. Enter the access code provided to your company.': 'قطع الغيار وتقارير الفحص والتشغيل. أدخل رمز الدخول الخاص بشركتك.',
     'Spare parts, inspection & commissioning reports for Rheem air conditioning and water heating.': 'قطع الغيار وتقارير الفحص والتشغيل لأجهزة Rheem للتكييف وتسخين المياه.',
@@ -4989,7 +5033,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
           el('select', { id: 'pFam', 'aria-label': 'Model code', onchange: e => { state.fam = e.target.value; state.shown = PAGE; render(); } }, el('option', { value: '' }, 'All model codes')),
           el('div', { class: 'seg small' }, [['', 'All'], ['in', 'In stock'], ['order', 'On order'], ['cart', 'In my cart']].map(([v, l]) => el('button', { type: 'button', 'data-stock': v, onclick: () => { state.stock = v; state.shown = PAGE; render(); } }, l))),
           el('button', { type: 'button', id: 'pClear', class: 'linkbtn', hidden: true, onclick: () => { Object.assign(state, { q: '', cat: '', fam: '', stock: '', shown: PAGE }); render(); } }, 'Clear filters')),
-        el('div', { class: 'p-status' }, el('div', { id: 'pStatus' }), el('div', { class: 'p-right' }, el('span', { id: 'pCount' }), el('span', { class: 'p-dl', id: 'pDl' }, el('span', { class: 'p-dl-l' }, 'Download list:'), el('button', { type: 'button', title: 'Download this list as PDF', onclick: () => resultsPdf() }, el('span', { html: ICON.pdf }), 'PDF'), el('button', { type: 'button', title: 'Download this list as Excel', onclick: () => resultsXlsx() }, el('span', { html: ICON.xls }), 'Excel'))))),
+        el('div', { class: 'p-status' }, el('div', { id: 'pStatus' }), el('span', { id: 'pCount' }))),
       el('div', { id: 'sBrowse', class: 'ms-browse' }, el('p', { class: 'ms-lead' }, 'Browse by product type'), el('div', { id: 'sSecs', class: 'ms-wrap' })),
       el('div', { class: 'p-key', id: 'pKey' }, [['ok', 'In stock'], ['low', 'Low stock'], ['order', 'On order'], ['out', 'Out of stock'], ['ask', 'Ask for availability']].map(([k, l]) => el('span', { class: 'p-flag sm f-' + k }, l))),
       el('div', { id: 'pList', class: 'p-list' }),
@@ -5127,6 +5171,9 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       rows);
   }
 
+  /* Downloads are for chosen models only (no full-catalogue export), at most MAX_DL models at a time */
+  const MAX_DL = 10;
+  function dlOk(list) { if (!list || !list.length) { HC.toast('Select a model first'); return false; } if (list.length > MAX_DL) { HC.toast(`Downloads are limited to ${MAX_DL} models at a time – remove some models and try again`); return false; } return true; }
   /* ---------------- Excel (.xlsx) parts lists – built in the browser, no library needed ---------------- */
   const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
   const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
@@ -5189,6 +5236,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     document.body.append(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 30000);
   }
   function xlsxFor(list, opt) {
+    if (!dlOk(list)) return;
     try {
       const o = opt || { price: state.withPrice, stock: state.withStock };
       const cols = [{ t: '#', w: 5 }, { t: 'Part no.', w: 18 }, { t: 'Description', w: 46 }, { t: 'Category', w: 22 }, { t: 'Qty/unit', w: 9 }];
@@ -5200,30 +5248,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       saveBlob(workbook(sheets), name); HC.toast('Excel file downloaded');
     } catch (e) { console.error(e); HC.toast('Could not create the Excel file: ' + (e.message || e)); }
   }
-  // search results (whatever is filtered on the Search parts tab) as Excel or PDF
-  function resultsLabel() {
-    const f = [state.q && `"${state.q.trim()}"`, state.cat, state.fam && `model code ${state.fam}`, state.stock && { in: 'in stock', order: 'on order', cart: 'in my cart' }[state.stock]].filter(Boolean);
-    return f.length ? f.join(' · ') : 'All parts';
-  }
-  function resultsXlsx() {
-    const res = filtered(); if (!res.length) return HC.toast('No parts to download');
-    try {
-      const cols = [{ t: '#', w: 5 }, { t: 'Part no.', w: 18 }, { t: 'Description', w: 46 }, { t: 'Category', w: 22 }, { t: 'Price USD', w: 12, money: true }, { t: 'Stock', w: 16 }, { t: 'Qty Dubai', w: 10 }, { t: 'Qty Saudi', w: 10 }, { t: 'On order', w: 10 }, { t: 'Model codes', w: 22 }, { t: 'Fits models', w: 60 }];
-      const lbl = resultsLabel();
-      const sh = { name: 'Parts', title: `Rheem spare parts – ${lbl}`, sub: `${res.length} parts · ${genStamp()}`, cols,
-        rows: res.map((p, i) => [i + 1, p.no, p.desc || '', p.cat || '', p.price == null ? 'On request' : +p.price].concat(stockCells(p), [p.famList.join(', '), p.modelList.join(', ')])) };
-      saveBlob(workbook([sh]), HC.fileName(['Rheem_Parts', lbl === 'All parts' ? 'All' : lbl]).replace(/\.pdf$/, '.xlsx')); HC.toast('Excel file downloaded');
-    } catch (e) { console.error(e); HC.toast('Could not create the Excel file: ' + (e.message || e)); }
-  }
-  function resultsPdf() {
-    const res = filtered(); if (!res.length) return HC.toast('No parts to download');
-    const lbl = resultsLabel();
-    pdfFor([{ name: lbl === 'All parts' ? 'All parts' : 'Search: ' + lbl, fam: '', sub: `${res.length} parts`, file: ['Rheem_Parts', lbl === 'All parts' ? 'All' : lbl], parts: res.map(p => ({ p, qty: null })) }], false, { price: true, stock: true });
-  }
-  window.__xlsx = { workbook, xlsxFor, resultsXlsx };
+  window.__xlsx = { workbook, xlsxFor };
 
   /* ---------------- PDF parts list (one model per section, new page per model) ---------------- */
   async function pdfFor(list, print, popt) {
+    if (!dlOk(list)) return;
     if (!window.jspdf) return HC.toast('PDF library did not load – refresh the page and try again');
     HC.toast('Preparing PDF…');
     try {
@@ -5573,7 +5602,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     try {
       if (!HC.session || !HC.session.code || !HC.driveOn()) return;
       const r = await HC.api('login', {}, 15000);
-      if (r && r.ok && r.distributor && r.distributor.company && r.distributor.company !== HC.session.company) {
+      if (r && r.ok && r.distributor && r.distributor.company && (r.distributor.company !== HC.session.company || !!r.distributor.sales !== !!HC.session.sales)) {
         HC.setSession(Object.assign({}, HC.session, r.distributor));
         if (!location.hash || location.hash === '#/' || location.hash === '#') window.dispatchEvent(new HashChangeEvent('hashchange'));
       }
@@ -5582,6 +5611,230 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   window.__parts = { get items() { return items; }, get models() { return models; }, fetchFresh, get cart() { return cart; }, findModels, buildPdf };
 })();
 
+</script>
+<script>
+/* Sales Analytics v1 – locked section for Rheem staff.
+   Only access codes allowed in the back end (Script property SALES_CODES) see it, and it needs the sales password every time.
+   The unlock token is kept in memory only (never saved on the phone); nothing from the sales sheet is stored on the device.
+   The back end sends only the totals for the screen being viewed – never the whole sales sheet. Locks after 30 min without use. */
+(function () {
+  'use strict';
+  const { $, el } = HC;
+  const IDLE_MS = 30 * 60 * 1000;
+  let token = null, lastUse = 0, meta = null, app = null, busy = false;
+  const S = { view: 'part', part: '', cust: '', pdata: null, f: { year: '', region: '', country: '', customer: '', division: '', cls: '', metric: 'rev', n: 15 }, tdata: null };
+  const nf0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }), nf2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const n0 = v => v == null ? '–' : nf0.format(v), n2 = v => v == null ? '–' : nf2.format(v);
+  const short = v => v >= 1e6 ? +(v / 1e6).toFixed(v >= 1e7 ? 0 : 2) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'k' : v % 1 ? String(+v.toFixed(2)) : n0(v);
+  const ICON = {
+    lock: '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 1a5 5 0 0 0-5 5v3H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V11a2 2 0 0 0-2-2h-2V6a5 5 0 0 0-5-5zm-3 8V6a3 3 0 1 1 6 0v3H9zm3 4a2 2 0 0 1 1 3.7V19h-2v-2.3A2 2 0 0 1 12 13z"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 3h2v16h16v2H3V3zm4 10h3v5H7v-5zm5-6h3v11h-3V7zm5 3h3v8h-3v-8z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 4h-2V2H7v2H5a2 2 0 0 0-2 2v1a5 5 0 0 0 4.4 5A5 5 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5 5 0 0 0 3.6-3.9A5 5 0 0 0 21 7V6a2 2 0 0 0-2-2zM5 7V6h2v4a3 3 0 0 1-2-3zm14 0a3 3 0 0 1-2 3V6h2v1z"/></svg>'
+  };
+  const allowed = () => !!(HC.session && HC.session.sales);
+  function lock(msg) {
+    if (token) { const t = token; HC.api('sales', { token: t, q: 'lock' }, 15000).catch(() => { }); }
+    token = null; meta = null; S.pdata = null; S.tdata = null;
+    if (app && /^#\/sales/.test(location.hash)) renderLock(msg);
+  }
+  setInterval(() => { if (token && Date.now() - lastUse > IDLE_MS) lock('Locked after 30 minutes without use.'); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) HC._salesHidden = Date.now(); else if (token && HC._salesHidden && Date.now() - HC._salesHidden > 5 * 60 * 1000) lock('Locked while the app was in the background.'); });
+  async function api(q, p) {
+    if (!token) { renderLock(); return null; }
+    lastUse = Date.now();
+    let r = null;
+    try { r = await HC.api('sales', Object.assign({ token, q }, p || {}), 60000); } catch (_) { HC.toast('No connection – sales analytics needs the internet'); return null; }
+    if (r && r.locked) { lock(r.error); return null; }
+    if (!r || !r.ok) { HC.toast((r && r.error) || 'Could not load sales data'); return null; }
+    return r;
+  }
+
+  /* ---------------- lock screen ---------------- */
+  function renderLock(msg) {
+    if (!app) return;
+    app.innerHTML = '';
+    const pw = el('input', { type: 'password', id: 'saPw', placeholder: 'Sales password', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
+    const err = el('p', { class: 'sa-err', hidden: !msg }, msg || '');
+    const btn = el('button', { type: 'submit', class: 'sa-unlock' }, el('span', { html: ICON.lock }), 'Unlock');
+    app.append(el('div', { class: 'p-wrap sa-wrap' }, el('div', { class: 'sa-lockbox' },
+      el('span', { class: 'sa-lockic', html: ICON.lock }),
+      el('p', { class: 'sa-kick' }, 'Restricted'),
+      el('h2', {}, 'Sales Analytics'),
+      el('p', { class: 'sa-lead' }, 'Sales history by part, customer and region. Enter the sales password to continue.'),
+      el('form', { class: 'sa-form', onsubmit: async e => {
+        e.preventDefault(); if (busy) return;
+        const v = pw.value; pw.value = '';
+        if (!v) { err.hidden = false; err.textContent = 'Enter the password.'; return; }
+        busy = true; btn.disabled = true; btn.lastChild.textContent = 'Checking…'; err.hidden = true;
+        let r = null; try { r = await HC.api('salesLogin', { password: v }, 30000); } catch (_) { }
+        busy = false; btn.disabled = false; btn.lastChild.textContent = 'Unlock';
+        if (!r) { err.hidden = false; err.textContent = 'No connection – try again.'; return; }
+        if (!r.ok) { err.hidden = false; err.textContent = r.error || 'Wrong password.'; pw.focus(); return; }
+        token = r.token; lastUse = Date.now();
+        const m = await api('meta'); if (!m) return;
+        meta = m; render();
+      } }, el('div', { class: 'p-search' }, el('span', { html: ICON.lock }), pw), btn),
+      err,
+      el('p', { class: 'sa-note' }, 'Every unlock is logged. The section locks itself after 30 minutes without use.'))));
+    setTimeout(() => pw.focus(), 50);
+  }
+
+  /* ---------------- main screen ---------------- */
+  function render() {
+    if (!app) return;
+    app.innerHTML = '';
+    app.append(el('div', { class: 'p-wrap sa-wrap' },
+      el('section', { class: 'p-hero' },
+        el('div', { class: 'p-hero-tx' },
+          el('p', { class: 'p-kicker' }, 'Restricted · Rheem internal'),
+          el('h2', {}, el('span', { class: 'p-intro' }, 'Sales'), el('span', { class: 'p-impact' }, 'Analytics')),
+          el('p', { class: 'p-hero-sub' }, `Live from the sales sheet · ${n0(meta.lines)} order lines · ${meta.years[0] || ''}–${meta.years[meta.years.length - 1] || ''}`)),
+        el('button', { type: 'button', class: 'sa-lockbtn', onclick: () => lock('Locked.') }, el('span', { html: ICON.lock }), 'Lock')),
+      el('div', { class: 'p-tabs', role: 'tablist' },
+        el('button', { type: 'button', class: S.view === 'part' ? 'on' : '', onclick: () => { S.view = 'part'; render(); } }, el('span', { html: ICON.search }), 'Part history'),
+        el('button', { type: 'button', class: S.view === 'top' ? 'on' : '', onclick: () => { S.view = 'top'; render(); } }, el('span', { html: ICON.trophy }), 'Top sellers')),
+      el('div', { id: 'saBody' })));
+    if (S.view === 'part') partView(); else topView();
+  }
+  const sel = (label, value, opts, onchange, all = 'All') => el('label', { class: 'sa-f' }, el('small', {}, label),
+    el('select', { onchange: e => onchange(e.target.value) }, el('option', { value: '' }, all), opts.map(o => { const [v, t] = Array.isArray(o) ? o : [o, o]; return el('option', { value: v, selected: String(v) === String(value) }, t); })));
+  const kpi = (label, value) => el('div', { class: 'sa-kpi' }, el('small', {}, label), el('b', { class: 'notr' }, value));
+  const table = (head, rows, cls) => el('div', { class: 'sa-tw' }, el('table', { class: 'sa-t ' + (cls || '') }, el('thead', {}, el('tr', {}, head.map(h => el('th', { class: /^(\d{4}|Qty|Revenue|Avg|Price|Unit|Min|Orders|Lines|Customers|Share)/.test(h) ? 'r' : '' }, h)))), el('tbody', {}, rows)));
+
+  /* ---------- part history ---------- */
+  function partView() {
+    const body = $('#saBody'); body.innerHTML = '';
+    let t = null;
+    const sug = el('div', { class: 'sa-sug' });
+    const inp = el('input', { type: 'search', placeholder: 'Part number, e.g. 002003F', value: S.part, autocomplete: 'off', enterkeyhint: 'search',
+      oninput: e => { clearTimeout(t); const v = e.target.value.trim(); t = setTimeout(async () => { if (v.length < 3) { sug.innerHTML = ''; return; } const r = await api('find', { part: v }); if (r && inp.value.trim() === v && v !== S.part) drawSug(r.list); }, 350); },
+      onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); sug.innerHTML = ''; loadPart(inp.value.trim(), ''); } } });
+    const drawSug = list => { sug.innerHTML = ''; list.slice(0, 8).forEach(x => sug.append(el('button', { type: 'button', class: 'sa-sopt', onclick: () => { inp.value = x.part; sug.innerHTML = ''; loadPart(x.part, ''); } }, el('b', { class: 'notr' }, x.part), el('small', { class: 'notr' }, x.desc)))); };
+    body.append(el('div', { class: 'sa-bar' }, el('div', { class: 'p-search' }, el('span', { html: ICON.search }), inp, el('button', { type: 'button', class: 'sa-go', onclick: () => { sug.innerHTML = ''; loadPart(inp.value.trim(), ''); } }, 'Show')), sug),
+      el('div', { id: 'saPart' }));
+    if (S.pdata) drawPart(); else $('#saPart').append(el('div', { class: 'p-empty' }, 'Enter a part number to see who bought it, how many and at what price – year by year.'));
+  }
+  async function loadPart(part, cust) {
+    if (!part) return;
+    S.part = part; S.cust = cust || '';
+    const box = $('#saPart'); if (box) { box.innerHTML = ''; box.append(el('div', { class: 'p-empty' }, 'Loading…')); }
+    const r = await api('part', { part, customer: S.cust || undefined }); if (!r) return;
+    if (!r.found) {
+      S.pdata = null; box.innerHTML = '';
+      box.append(el('div', { class: 'p-empty' }, `No sales found for “${part}”.`, r.list && r.list.length ? el('div', { class: 'sa-did' }, el('small', {}, 'Did you mean:'), r.list.slice(0, 6).map(x => el('button', { type: 'button', class: 'sa-chip notr', onclick: () => loadPart(x.part, '') }, x.part))) : null));
+      return;
+    }
+    S.pdata = r; drawPart();
+  }
+  function drawPart() {
+    const r = S.pdata, box = $('#saPart'); if (!box) return; box.innerHTML = '';
+    const years = meta.years.slice(); r.years.forEach(y => { if (!years.includes(y.year)) years.push(y.year); }); years.sort();
+    const byY = {}; r.years.forEach(y => { byY[y.year] = y; });
+    const tq = r.years.reduce((s, y) => s + y.qty, 0), tr = r.years.reduce((s, y) => s + y.rev, 0);
+    box.append(
+      el('div', { class: 'sa-phead' }, el('div', {}, el('h3', { class: 'notr' }, r.part), el('p', { class: 'notr' }, r.desc), el('small', { class: 'notr' }, [r.cls, r.division].filter(Boolean).join(' · '))),
+        sel('Customer', S.cust, r.customers, v => loadPart(r.part, v), `All customers (${r.customers.length})`)),
+      el('div', { class: 'sa-kpis' }, kpi('Qty sold', n0(tq)), kpi('Revenue', n0(tr)), kpi('Avg unit price', tq ? n2(tr / tq) : '–'), kpi('Order lines', n0(r.total))),
+      el('div', { class: 'sa-card' }, el('h4', {}, 'Quantity and average price per year'),
+        chart(years.map(String), years.map(y => byY[y] ? byY[y].qty : 0), years.map(y => byY[y] ? byY[y].avg : null), 'Qty', 'Avg unit price')),
+      el('div', { class: 'sa-card' }, el('h4', {}, 'By year'),
+        table(['Year', 'Qty', 'Revenue', 'Avg price', 'Min – max price', 'Orders'], years.filter(y => byY[y]).map(y => { const v = byY[y]; return el('tr', {}, el('td', {}, String(y)), el('td', { class: 'r' }, n0(v.qty)), el('td', { class: 'r' }, n2(v.rev)), el('td', { class: 'r' }, n2(v.avg)), el('td', { class: 'r' }, v.min == null ? '–' : v.min === v.max ? n2(v.min) : `${n2(v.min)} – ${n2(v.max)}`), el('td', { class: 'r' }, n0(v.lines))); }))),
+      custTable(r, years),
+      el('div', { class: 'sa-card' }, el('h4', {}, `Order lines${r.total > r.lines.length ? ` (latest ${r.lines.length} of ${n0(r.total)})` : ''}`),
+        table(['Month', 'Customer', 'Country', 'Qty', 'Unit price', 'Revenue', 'Invoice', 'Status'], r.lines.map(l => el('tr', {}, el('td', {}, l.month), el('td', { class: 'notr' }, l.customer), el('td', {}, l.country), el('td', { class: 'r' }, n0(l.qty)), el('td', { class: 'r' }, n2(l.price)), el('td', { class: 'r' }, n2(l.rev)), el('td', { class: 'notr' }, l.invoice), el('td', {}, l.status))), 'sm')));
+  }
+  function custTable(r, years) {
+    const m = {}; r.byCustomer.forEach(c => { (m[c.customer] = m[c.customer] || { country: c.country, y: {} }).y[c.year] = c; });
+    const ys = years.filter(y => r.byCustomer.some(c => c.year === y));
+    return el('div', { class: 'sa-card' }, el('h4', {}, 'By customer – qty @ average price'),
+      table(['Customer'].concat(ys.map(String)), Object.keys(m).map(k => el('tr', {},
+        el('td', {}, el('button', { type: 'button', class: 'sa-link notr', onclick: () => loadPart(r.part, k) }, k), el('small', { class: 'sa-sub' }, m[k].country)),
+        ys.map(y => { const c = m[k].y[y]; return el('td', { class: 'r' }, c ? el('span', {}, el('b', {}, n0(c.qty)), el('small', { class: 'sa-sub' }, '@ ' + n2(c.qty ? c.rev / c.qty : null))) : '–'); })))));
+  }
+
+  /* ---------- top sellers ---------- */
+  function topView() {
+    const body = $('#saBody'); body.innerHTML = '';
+    const f = S.f, set = (k, v) => { f[k] = v; loadTop(); };
+    body.append(el('div', { class: 'sa-filters' },
+      sel('Year', f.year, meta.years, v => set('year', v), 'All years'),
+      sel('Region', f.region, meta.regions, v => set('region', v), 'All regions'),
+      sel('Country', f.country, meta.countries, v => set('country', v), 'All countries'),
+      sel('Customer', f.customer, meta.customers, v => set('customer', v), 'All customers'),
+      sel('Division', f.division, meta.divisions, v => set('division', v), 'All divisions'),
+      sel('Product class', f.cls, meta.classes, v => set('cls', v), 'All classes'),
+      el('label', { class: 'sa-f' }, el('small', {}, 'Rank by'), el('div', { class: 'seg small' }, [['rev', 'Revenue'], ['qty', 'Quantity']].map(([v, l]) => el('button', { type: 'button', class: f.metric === v ? 'on' : '', onclick: () => set('metric', v) }, l)))),
+      sel('Show', f.n, [[10, 'Top 10'], [15, 'Top 15'], [25, 'Top 25'], [50, 'Top 50']], v => set('n', +v || 15), 'Top 15'),
+      Object.keys(f).some(k => !['metric', 'n'].includes(k) && f[k]) ? el('button', { type: 'button', class: 'linkbtn sa-clear', onclick: () => { Object.assign(f, { year: '', region: '', country: '', customer: '', division: '', cls: '' }); loadTop(); } }, 'Clear filters') : null),
+      el('div', { id: 'saTop' }));
+    if (S.tdata) drawTop(); else loadTop();
+  }
+  async function loadTop() {
+    const box = $('#saTop'); if (box) { box.innerHTML = ''; box.append(el('div', { class: 'p-empty' }, 'Loading…')); }
+    const p = {}; Object.keys(S.f).forEach(k => { if (S.f[k] !== '') p[k] = S.f[k]; });
+    const r = await api('top', p); if (!r) return;
+    S.tdata = r; topView();
+  }
+  function drawTop() {
+    const r = S.tdata, f = S.f, box = $('#saTop'); if (!box) return; box.innerHTML = '';
+    const m = f.metric === 'qty' ? 'qty' : 'rev', fmt = m === 'qty' ? n0 : n0, mLabel = m === 'qty' ? 'Qty' : 'Revenue';
+    if (!r.totals.lines) { box.append(el('div', { class: 'p-empty' }, 'No sales match these filters.')); return; }
+    const bars = (list, key, onclick, sub) => { const max = Math.max(...list.map(x => x[m]), 1), tot = m === 'qty' ? r.totals.qty : r.totals.rev;
+      return el('div', { class: 'sa-blist' }, list.map((x, i) => el('button', { type: 'button', class: 'sa-brow', onclick: onclick ? () => onclick(x) : null, disabled: !onclick },
+        el('span', { class: 'sa-bn' }, String(i + 1)), el('span', { class: 'sa-bt' }, el('b', { class: 'notr' }, x[key]), sub ? el('small', { class: 'notr' }, sub(x)) : null, el('i', { style: `width:${Math.max(2, x[m] / max * 100)}%` })),
+        el('span', { class: 'sa-bv' }, el('b', {}, fmt(x[m])), el('small', {}, tot ? (x[m] / tot * 100).toFixed(1) + '%' : '')))));
+    };
+    const ys = r.yearly;
+    box.append(
+      el('div', { class: 'sa-kpis' }, kpi('Revenue', n0(r.totals.rev)), kpi('Qty sold', n0(r.totals.qty)), kpi('Order lines', n0(r.totals.lines)), kpi('Customers', n0(r.totals.customers)), kpi('Parts', n0(r.totals.parts))),
+      el('div', { class: 'sa-grid' },
+        el('div', { class: 'sa-card sa-wide' }, el('h4', {}, `${mLabel} per year`), chart(ys.map(y => String(y.key)), ys.map(y => y[m]), null, mLabel)),
+        el('div', { class: 'sa-card sa-wide' }, el('h4', {}, `Top ${r.parts.length} parts by ${mLabel.toLowerCase()}`),
+          table(['#', 'Part no.', 'Description', 'Qty', 'Revenue', 'Avg price', 'Customers'], r.parts.map((p, i) => el('tr', { class: 'sa-click', onclick: () => { S.view = 'part'; render(); loadPart(p.key, f.customer); } },
+            el('td', {}, String(i + 1)), el('td', { class: 'notr' }, el('b', {}, p.key)), el('td', { class: 'notr' }, p.desc, el('small', { class: 'sa-sub' }, p.cls)),
+            el('td', { class: 'r' }, n0(p.qty)), el('td', { class: 'r' }, n0(p.rev)), el('td', { class: 'r' }, p.qty ? n2(p.rev / p.qty) : '–'), el('td', { class: 'r' }, n0(p.customers))))),
+          el('p', { class: 'sa-hint' }, 'Tap a part to see its full history by customer and year.')),
+        el('div', { class: 'sa-card' }, el('h4', {}, 'Top customers'), bars(r.customers, 'key', x => { f.customer = x.key; loadTop(); }, x => x.country)),
+        el('div', { class: 'sa-card' }, el('h4', {}, 'By region'), bars(r.regions, 'key', x => { f.region = x.key; f.country = ''; loadTop(); })),
+        el('div', { class: 'sa-card' }, el('h4', {}, 'By country'), bars(r.countries, 'key', x => { f.country = x.key; loadTop(); }, x => x.region)),
+        el('div', { class: 'sa-card' }, el('h4', {}, 'By product class'), bars(r.classes, 'key', x => { f.cls = x.key; loadTop(); })),
+        null));
+  }
+
+  /* ---------- SVG chart: bars (left axis) + optional line (right axis) ---------- */
+  function chart(labels, bars, line, barLabel, lineLabel) {
+    const W = window.innerWidth < 560 ? 360 : 640, H = window.innerWidth < 560 ? 220 : 250, L = 44, R = line ? 46 : 12, T = 18, B = 34, cw = W - L - R, ch = H - T - B;
+    const nice = v => { if (v <= 0) return 1; if (v < 1) return v <= .25 ? .25 : v <= .5 ? .5 : 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const k = v / p; return (k <= 1 ? 1 : k <= 2 ? 2 : k <= 5 ? 5 : 10) * p; };
+    const bmax = nice(Math.max(...bars, 0) * 1.1 / 4) * 4, lv = (line || []).filter(v => v != null), lmax = lv.length ? nice(Math.max(...lv) * 1.15 / 4) * 4 : 4;
+    const step = cw / Math.max(labels.length, 1), bw = Math.min(56, step * .6);
+    let g = '';
+    for (let i = 0; i <= 4; i++) { const y = T + ch - ch * i / 4; g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#E6E6E6"/><text x="${L - 6}" y="${y + 4}" text-anchor="end" class="ax">${short(bmax * i / 4)}</text>`; if (line) g += `<text x="${W - R + 6}" y="${y + 4}" class="ax">${short(lmax * i / 4)}</text>`; }
+    labels.forEach((lb, i) => { const x = L + step * i + step / 2, h = bars[i] / bmax * ch;
+      g += `<rect x="${x - bw / 2}" y="${T + ch - h}" width="${bw}" height="${Math.max(h, bars[i] ? 1 : 0)}" rx="2" fill="#E4002B"/><text x="${x}" y="${H - 12}" text-anchor="middle" class="lb">${lb}</text>`;
+      if (bars[i]) g += h > 22 ? `<text x="${x}" y="${T + ch - h + 15}" text-anchor="middle" class="bv in">${short(bars[i])}</text>` : `<text x="${x}" y="${T + ch - h - 5}" text-anchor="middle" class="bv">${short(bars[i])}</text>`; });
+    if (line) {
+      const pts = labels.map((_, i) => line[i] == null ? null : [L + step * i + step / 2, T + ch - line[i] / lmax * ch]);
+      let d = '', pen = false; pts.forEach(p => { if (!p) { pen = false; return; } d += (pen ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); pen = true; });
+      g += `<path d="${d}" fill="none" stroke="#3A3A3A" stroke-width="2.5"/>` + pts.filter(Boolean).map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#fff" stroke="#3A3A3A" stroke-width="2.5"/>`).join('');
+      pts.forEach((p, i) => { if (p) g += `<text x="${p[0] + 8}" y="${p[1] - 8}" class="lv">${n2(line[i])}</text>`; });
+    }
+    return el('div', { class: 'sa-chart' },
+      el('div', { class: 'sa-leg' }, el('span', { class: 'k bar' }), barLabel, line ? el('span', { class: 'k line' }) : null, line ? lineLabel : null),
+      el('div', { html: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${barLabel} per year">${g}</svg>` }));
+  }
+
+  HC.register('sales', {
+    title: 'Sales Analytics', sub: 'Restricted · Rheem internal', noBar: true,
+    mount(c) {
+      app = c;
+      if (!allowed()) { c.innerHTML = ''; c.append(el('div', { class: 'p-wrap' }, el('div', { class: 'p-empty' }, 'Sales analytics is not available for this access code.'))); return; }
+      if (!token || Date.now() - lastUse > IDLE_MS) { token = null; renderLock(); } else render();
+    },
+    generate() { }, reset() { }, draftInfo() { return ''; }
+  });
+  HC.salesAllowed = allowed;
+})();
 </script>
 <script>
 /* Error Codes & Fault Finder v1 – searchable error codes by model series with causes and corrective actions.
